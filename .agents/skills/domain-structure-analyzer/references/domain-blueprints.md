@@ -1,6 +1,6 @@
 # Domain Architecture Blueprints (`A–I`)
 
-เอกสารอ้างอิงสำหรับ Skill `domain-structure-analyzer`: สรุปโครงสร้าง ขอบเขต Ownership และจุดที่ยังต้องเคาะของทั้ง **9 Domains (56 ระบบย่อย)** ใน *Harvest Syndicate* *(ตัด `A4` Safe Hibernation ออกแล้ว)*
+เอกสารอ้างอิงสำหรับ Skill `domain-structure-analyzer`: สรุปโครงสร้าง ขอบเขต Ownership และจุดที่ยังต้องเคาะของทั้ง **9 Domains (57 ระบบย่อย)** ใน *Harvest Syndicate* *(ตัด `A4` Safe Hibernation ออกแล้ว และเพิ่ม `E5` เสนอใหม่)*
 
 ---
 
@@ -41,67 +41,66 @@
 
 ## Domain D: Risk-Reward, Crime, Defense & Jail *(7 ระบบ: `D1–D7`)*
 - **เอกสารหลัก:** `docs/game-design/09-crime-defense-and-jail.md`, `docs/game-design/04-risk-social-world.md`, `docs/core/14-time-and-core-decisions.md`
-- **สถานะปัจจุบัน:** `D3` (Light PvP Knockback+Slow), `D5` (สายขาว/มืดจากการกระทำ) = `ชัดระดับแนวคิด` | **ค้าง:** `D1` (ขโมย Anytime ช้า — ปิด `Q4` แล้วว่าเพดาน `25%` นับรวมต่อฟาร์มเหยื่อ, Shipping Bin & แผงหน้าฟาร์มแยกเพดาน, แอบตัดกิ่งโคลนได้, เหลือนิยามฐานเพดาน/จูนเวลาร่าย), `D2` (หมาสัญญาจ้าง/รั้ว/กับดัก — ฝน/พายุลดระยะตรวจจับ), `D4` (ร่องรอย/ค่าหัว — ปิด `Q4` หักค่าธรรมเนียมรางวัล `30–50%` + ห้ามเพื่อนสหกรณ์รับ + ตัวหลักยังติดคุกและจ่ายส่วนต่างเต็ม), `D6` (ขโมย NPC & ของร้อน), `D7` (ตำรวจ & ระบบคุก)
+- **สถานะปัจจุบัน (ครบทุกตัว `ชัดระดับแนวคิด` · `Q2`/`Q4` ปิดครบ 100% · มติเจ้าของงาน รอทีมรีวิว/ยืนยัน):** `D1` (ร่ายผัก `20 วิ`, Shipping Bin `45 วิ`, แผงหน้าฟาร์ม/ตัดกิ่ง/ผลผลิตปศุสัตว์ที่ยังไม่เก็บ/ของในลอบดักปลาขโมยได้ แต่ห้ามขโมยตัวสัตว์/ตัวลอบ/โกดัง Silo-Barn; เพดาน `25%`/ฟาร์มเหยื่อ/`24 ชม.จริง` นับรวมทุกไอดี + เกราะ `4–6 ชม.` นับตอนออฟไลน์), `D2` (หมาสัญญาจ้างรัศมี/รั้ว/กับดัก; เพดานป้องกัน 4 ขั้น: ปกติ `65%` · เงิน `45%` · ทอง `30%` · แรร์/ยีนเทพ `15%` ทำงานภายในกรอบเพดาน `25%`), `D3` (Light PvP ตีกันได้ทุกที่ — ป้องกันตัวในแปลงหรือตีคนที่เพิ่งร่ายขโมยใน `60 วินาที` ไม่ขึ้นค่าหัว; เปิดก่อนในเมือง/หน้าสถานีตำรวจขึ้นค่าหัวและตำรวจไล่จับทันที), `D4` (ค่าหัว 3 ระดับ เบา/กลาง/หนัก, ไม่ลดเอง, ล้างค่าหัว `1.5–2.0x` มูลค่าเสียหาย หรือติดคุกครบกำหนดล้างหมด; รางวัลค่าหัวหักค่าธรรมเนียม `30–50%` + ห้ามเพื่อนสหกรณ์รับ + ตัวหลักยังติดคุกและจ่ายส่วนต่างเต็ม), `D5` (สายขาว/มืดจากการกระทำ), `D6` (เพดานรายได้ขโมย NPC/`24 ชม.จริง`, งัดร้าน/โกดัง NPC กลางคืนร่าย `1–3 นาที`, ของร้อน `60 นาทีจริง` นับเฉพาะตอนออนไลน์ต่อล็อต), `D7` (ตำรวจ Cone of Vision; ไม่จับตอนออฟไลน์ค่าหัวค้างรอจับ; ติดคุก `3–15 นาทีจริง`; งานในคุกลดโทษอย่างเดียวไม่จ่ายเงินสด; ประกันตัวทวีคูณเมื่อโดนจับซ้ำใน `24 ชม.` สารวัตรปรับได้ `±5–10%`; แหกคุก `5 รอบ`/ครั้ง พลาดเพิ่มโทษในเพดาน `15 นาที`, สำเร็จค่าหัวเพิ่ม)
 - **Ownership:**
-  - `src/shared/`: Steal Channeling Config, Damage Cap (`25%`/victim farm) & Post-Raid Shield Rules, Knockback/Slow Combat Constants, Stolen/Hot Tag & Bounty Anti-Alt Rules
-  - `src/server/`: Colyseus AI (หมาเฝ้าแปลง, ตำรวจ Cone of Vision & Chase + Weather Penalty), Channeling Validation & Interrupt, Jail Timer & Prison Labor Sync
+  - `src/shared/`: Steal Channeling Config, Damage Cap (`25%`/victim farm) & Defense Rarity Cap (`65/45/30/15%`), Self-Defense Window (`60s`), Knockback/Slow Combat Constants, Stolen/Hot Online-Only Timer (`60m`), Jail (`3–15m`) & Bounty Anti-Alt Rules
+  - `src/server/`: Colyseus AI (หมาเฝ้าแปลง, ตำรวจ Cone of Vision & Chase + Weather Penalty), Channeling Validation & Interrupt, NPC Heist Daily Cap, Jail Timer & Prison Labor Sync
   - `src/client/`: Stealth Tint/Indicator, Channeling Progress Bar, Raid Toast Alerts, Cone of Vision ไฟฉายตำรวจ
   - `Art`: `Sneak`, `Channel_Interact`, `Hurt_Knockback`, Rope Trap, Guard Dog, Police Officer, Jail Cells
-- **เคาะแล้ว (รอทีมยืนยัน):** เวลาร่าย `20 วินาที`/Shipping Bin `45 วินาที`, เพดาน `25%`/ฟาร์มเหยื่อ/`24 ชม.จริง` นับรวมทุกไอดี (Shipping Bin & แผงหน้าฟาร์มแยกเพดาน), หมาใช้รัศมี/ตำรวจใช้ Cone of Vision (ฝน/พายุลดระยะ), รางวัลค่าหัวหักค่าธรรมเนียม `30–50%` + ห้ามสหกรณ์รับ, ของร้อนฟอก `60 นาที`, ติดคุกสูงสุด `15 นาที`, แหกคุก `5 รอบ`/ครั้ง
-- **Blockers ที่ต้องเคาะ:** อัตราค่าหัว, ราคาล้างค่าหัว/ประกันตัว, เพดานรายได้ขโมย NPC ต่อวัน, ระดับความหายากและ % ป้องกัน, กฎโกดัง NPC (`D6`), ผู้เล่นออฟไลน์กับการจับกุม, Prison Labor, นิยามฐานเพดาน `25%` — ดู `docs/09` หัวข้อ 6
+- **จุดที่เปิดไว้จูนตอนเทส:** ตัวเลขค่าหัวตั้งต้น 3 ระดับ, ตัวเลขเพดานรายได้ขโมย NPC/`24 ชม.`, ตัวคูณประกันตัวทวีคูณ, นิยามฐาน/หน้าต่างเพดาน `25%`, เวลาร่ายย่อย (แผงหน้าฟาร์ม/ตัดกิ่ง/ลอบดักปลา/ผลผลิตปศุสัตว์) และ `%` ลดระยะตรวจจับตอนฝน/พายุ
 
 ---
 
-## Domain E: Character Status, Dressing & Forest Quests *(4 ระบบ: `E1–E4`)*
-- **เอกสารหลัก:** `docs/game-design/04-risk-social-world.md`, `docs/05-art-controls-ui-spec.md`, `docs/game-design/08-fishing-and-foraging.md`
-- **สถานะปัจจุบัน:** `E2` (แต่งตัว/บ้าน/คฤหาสน์ Modular Sprites) = `ชัดระดับแนวคิด` | **ค้าง:** `E1` (Action Status Progression), `E3` (ของป่าลึก & Secret Quest — `Q6`)
+## Domain E: Character Status, Dressing, Decoration & Forest Quests *(5 ระบบ: `E1–E5`)*
+- **เอกสารหลัก:** `docs/game-design/04-risk-social-world.md`, `docs/05-art-controls-ui-spec.md`, `docs/game-design/08-fishing-and-foraging.md`, `docs/game-design/18-home-and-building-decoration.md`
+- **สถานะปัจจุบัน (มติเจ้าของงาน รอทีมรีวิว/ยืนยัน · ปิด `Q10` ครบ 100%):** `E1` (`ชัดระดับแนวคิด`: คุมเพดานโบนัสเบาๆ ลด Stamina ≤ `20–30%` + เพิ่มโอกาสคุณภาพสูง ไม่คูณผลผลิตหลายเท่า + รีเซ็ตทุก `36 วันจริง`), `E2` (`ชัดระดับแนวคิด`: แต่งตัว/บ้าน/คฤหาสน์ Modular Sprites), `E3` (`ชัดระดับแนวคิด`: ป่าลึกพลาดท่าหล่นเฉพาะของรอบนั้นและเสบียง ไม่เสียเครื่องมือหลัก/สัตว์คู่ใจ; แลกซื้อขายชิ้นส่วนเบาะแสได้ + เปลี่ยน/รีเซ็ตเควสต์ลับทุก `36 วันจริง` เก็บฉายา/พิพิธภัณฑ์ถาวร), `E4` (`ชัดระดับแนวคิด`: Cosmetic เป็นหลัก + Comfort Item จำกัดเพดานซื้อร้านช่างราคาคงที่; ตั้งสิทธิ์เยี่ยมบ้านได้ห้ามโจรหลบตำรวจ; ของหายากกิจกรรมติดตัวถาวรเมื่อวาง/รับครั้งแรก เฟอร์นิเจอร์ทั่วไปขายตลาดได้) | **ค้าง (`เสนอเพิ่ม` · `Q11`):** `E5` (สุขภาพผู้เล่น & เจ็บป่วยจากสภาพอากาศ — รอเคาะ)
 - **Ownership:**
-  - `src/shared/`: Skill XP Curves (Farming, Mining, Foraging, Fishing, Combat, Stealth, Animal Care), Stamina Reduction Caps, Secret Quest Clue Flags
-  - `src/server/`: Player Profile & Cosmetic Ownership (PG), Expedition Loot & Clue State
-  - `src/client/`: Modular Paper-Doll Layer Composer (`32x32 px`), Status/Skill Window, Cosmetic Wardrobe
-  - `Art`: `32x32 px` Modular Layers (`Body`, `Pants`, `Shirt`, `Hair`, `Hat`, `Tool`)
-- **Blockers ที่ต้องเคาะ:** ตัวคูณของ `E1` ไม่ให้ผู้เล่นเก่าผูกขาดตลาด, การเชื่อมของป่าเข้าวัตถุดิบจำเป็นของฟาร์ม/เมือง (`Q6`)
+  - `src/shared/`: Skill XP Curves & Stamina Reduction Caps (`≤ 20–30%`), Secret Quest Clue Flags, Decoration/Comfort Item Caps & Binding Rules
+  - `src/server/`: Player Profile & Cosmetic/Placed Items Ownership (PG), Visit Permission & Police Pursuit Guard, Expedition Loot & Clue State
+  - `src/client/`: Modular Paper-Doll Layer Composer (`32x32 px`), Status/Skill Window, Cosmetic Wardrobe, Decoration Edit UI
+  - `Art`: `32x32 px` Modular Layers (`Body`, `Pants`, `Shirt`, `Hair`, `Hat`, `Tool`), Furniture & Comfort Sprites (`16x16` multiples + Palette Swap)
+- **Blockers ที่ต้องเคาะ:** `E5` / `Q11` (สุขภาพผู้เล่น & เจ็บป่วยจากสภาพอากาศ + โรงพยาบาล/NPC หมอ); *จุดเปิดไว้จูน:* เส้นโค้ง XP ของ `E1`, เพดาน Comfort Item ของ `E4`, อัตราของหล่นในป่าลึก `E3`
 
 ---
 
 ## Domain F: Town Hub, Society, Politics & Events *(9 ระบบ: `F1–F9`)*
 - **เอกสารหลัก:** `docs/game-design/10-town-shops-and-events.md`, `docs/game-design/11-endgame-systems.md`, `docs/game-design/04-risk-social-world.md`
-- **สถานะปัจจุบัน:** `F4` (Living Records & Chronicle), `F6` (Town Hub & Facilities) = `ชัดระดับแนวคิด`; `F5` (Derby/Valley), `F7` (Events Calendar), `F9` (Museum & Monuments) = `เสนอเพิ่ม` | **ค้าง:** `F1` (สหกรณ์/แก๊ง/สัญญาจ้าง/ปล่อยกู้), `F2` (ตำแหน่งเมือง), `F3` (Town Eras), `F8` (สายลับ/คว่ำบาตร/ถอดถอน)
+- **สถานะปัจจุบัน (ครบทุกตัว `ชัดระดับแนวคิด` · มติเจ้าของงาน รอทีมรีวิว/ยืนยัน):** `F1` (สหกรณ์จำกัด `10–20 คน`, สัญญาจ้าง `Escrow`, ปล่อยกู้กัน Alt 5 ชั้น: เกณฑ์บัญชี `Q4`, ค่าธรรมเนียมเมือง `5–10%`+กรอบดอกเบี้ย, เพดานตามทรัพย์สิน/รายได้, เบี้ยวหนี้ NPC ยึดเข้าลานประมูล `-25%`+ค่าปรับจ่ายเงินสดคืนเจ้าหนี้ ห้ามโอนของตรง, เพดานคู่บัญชี/24 ชม.+Telemetry), `F2` (เลือกตั้งจากผู้เล่น Active วาระ `12 วันจริง`/3 วาระต่อยุค 36 วัน, ปรับภาษี/ค่าประกันได้ในกรอบแคบ `±5–10%`), `F3` (Town Eras ปลดล็อกท่าเรือ/สะพาน/อาคารร่วมกันทั้งเซิร์ฟและรีเซ็ตทุก `36 วันจริง`), `F4` (Living Records & Chronicle), `F5` (แข่งสหกรณ์รายฤดู — หลัง MVP), `F6` (Town Hub & Facilities), `F7` (เทศกาล 4 ฤดู & World Events — หลัง MVP), `F8` (เอาครบ 3 ระบบ: สายลับ, คว่ำบาตรขึ้นค่าธรรมเนียม, โหวตถอดถอนกลางวาระ), `F9` (Museum สลักชื่อถาวรข้ามยุค & Founder Monuments — หลัง MVP)
 - **Ownership:**
-  - `src/shared/`: Contract/Loan Schemas, Town Era Thresholds, Election/Term Rules, Event Calendar Definitions
-  - `src/server/`: Persistent Town Hub Colyseus Room, Contract Escrow & Loan Enforcement (PG), Town Era Pool, Chronicle Recorder
-  - `src/client/`: Tiled Map ของ Town Hub (`F6`), Notice Board / Guild / Election / Museum UI Overlays
-- **Blockers ที่ต้องเคาะ:** ขอบเขตอำนาจของนายก/สารวัตร/เจ้าตลาด (`F2`) และกลไกถอดถอน (`F8`), สัญญาจ้างกัน Alt-Account (`Q4`)
+  - `src/shared/`: Coop Size (`10–20`), Contract Escrow & 5-Layer Loan Schemas, Town Era Thresholds, Election Term (`12d`) & Policy Bounds (`±5–10%`), Event Calendar Definitions
+  - `src/server/`: Persistent Town Hub Colyseus Room, Contract Escrow & Loan Seizure-to-Auction Enforcement (PG), Town Era Pool & Reset Job, Chronicle Recorder
+  - `src/client/`: Tiled Map ของ Town Hub (`F6`), Notice Board / Guild / Election / Impeachment / Museum UI Overlays
+- **จุดที่เปิดไว้จูนตอนเทส:** เกณฑ์จำนวนรายชื่อโหวตถอดถอน (`F8`), กรอบดอกเบี้ยและเพดานคู่บัญชี/24 ชม. (`F1`), งบและจำนวนวัสดุอัปเกรด Town Era (`F3`)
 
 ---
 
 ## Domain G: Web 2D Multiplayer Infrastructure, Actions & UX *(4 ระบบ: `G1–G4`)*
 - **เอกสารหลัก:** `docs/05-art-controls-ui-spec.md`, `docs/tech/12-tech-stack-and-art-pipeline.md`, `docs/game-design/16-character-actions-and-crafting.md`
-- **สถานะปัจจุบัน:** `G1` (Single Node/Colyseus App + PG, No Redis, No Menu-Pause), `G2` (Phaser 3 + Hybrid Thai HUD), `G4` (Action/Tool Matrix & Animation States) = `ชัดระดับแนวคิด`; `G3` (Edit Mode / QoL) = `เสนอเพิ่ม`
+- **สถานะปัจจุบัน (ครบทุกตัว `ชัดระดับแนวคิด` · มติเจ้าของงาน รอทีมรีวิว/ยืนยัน):** `G1` (Single Node/Colyseus App + PG, No Redis, No Menu-Pause), `G2` (Phaser 3 + Hybrid Thai HUD), `G3` (เอาครบทั้งหมด — **ยืนยันธุรกรรม 2 ครั้งลงตั้งแต่ MVP**; Farm Edit Mode, ค้นหาไอเทม, Scenic Mode ทยอยลงหลัง MVP), `G4` (Action/Tool Matrix & Animation States)
 - **Ownership:**
   - `src/shared/`: Input Intent Payloads, Validation Helpers, Shared Tile/Map Constants
   - `src/server/`: Embedded Colyseus Room Lifecycle, Zone Teleport/Handshake (Town ↔ Farm District ↔ Wilds), Rate Limiter, Weekly Telemetry Views
-  - `src/client/`: Phaser 3 Boot/Scene Pipeline, Camera Pixel-Perfect (`pixelArt: true`), Hotbar/HUD Preact Overlay, Mobile Fallback Controls
-- **สถานะ Blockers:** Scope ของ **MVP Vertical Slice (`Q7`)** และเงื่อนไขกัน Alt-Account (`Q4`) **ปิดครบแล้ว ✅** — พร้อมเดินหน้า Milestone 1+ หลังทีมรีวิวยืนยันมติ Domain A/B/C
+  - `src/client/`: Phaser 3 Boot/Scene Pipeline, Camera Pixel-Perfect (`pixelArt: true`), Hotbar/HUD Preact Overlay, 2-Step Confirm Modals (MVP), Edit/Search/Scenic UI (Post-MVP)
+- **สถานะ Blockers:** Scope ของ **MVP Vertical Slice (`Q7`)** และเงื่อนไขกัน Alt-Account (`Q4`) **ปิดครบแล้ว ✅** — พร้อมเดินหน้าหลังทีมรีวิวยืนยันมติและปิดข้อ Design Review / `Q11`
 
 ---
 
 ## Domain H: Productive Livestock & Companion Pets *(7 ระบบ: `H1–H7`)*
-- **เอกสารหลัก:** `docs/game-design/06-livestock-and-pets.md`, `docs/game-design/17-dynamic-market-and-economy-spec.md`
-- **สถานะปัจจุบัน:** `H1` (โรงเรือน/ทุ่งหญ้า), `H2` (สูตรอาหารสัตว์ `Fresh 1:1 / Stale 1.35:1` vs NPC `1.15x`), `H4` (สัตว์เลี้ยงคู่ใจ: หมา/แมว/หนู/นก — Cozy/Cosmetics) = `ชัดระดับแนวคิด` | **ค้าง:** `H3` (`ยังไม่กลม` สุขภาพ/ตาย/โดนขโมย-ยึดไหม — `Q5`), `H5` (ความสามารถเฉพาะ หมา/แมว/หนู — ส่วนนกเคาะเป็น Price Alert แล้ว), `H6` (`ยังไม่กลม` การได้มา/ผสมพันธุ์/กฎคุ้มครองสัตว์คู่ใจ)
+- **เอกสารหลัก:** `docs/game-design/06-livestock-and-pets.md`, `docs/game-design/17-dynamic-market-and-economy-spec.md`, `docs/game-design/18-home-and-building-decoration.md`
+- **สถานะปัจจุบัน (ครบทุกตัว `ชัดระดับแนวคิด` · ปิด `Q5` & `Q10` ครบ 100% · มติเจ้าของงาน รอทีมรีวิว/ยืนยัน):** `H1` (โรงเรือน/ทุ่งหญ้า Upkeep ต่อเนื่อง รีเซ็ตทุกยุค `36 วันจริง`), `H2` (สูตรอาหารสัตว์ `Fresh 1:1 / Stale 1.35:1` vs NPC `1.15x`), `H3` (โจรขโมยได้เฉพาะผลผลิตที่ยังไม่เก็บ ขโมยตัวสัตว์ไม่ได้; NPC ยึดตัวปศุสัตว์เข้าลานประมูลได้; ละเลยอาหาร/ตากฝนหนาว → เครียด → ผลผลิตตก → ป่วยซื้อยา → ปล่อยป่วยเกิน `48–72 ชม.จริง` ตาย; รีเซ็ตทุกยุค `36 วันจริง`), `H4` (สัตว์เลี้ยงคู่ใจ Cozy/Cosmetics ติดตัวถาวร), `H5` (Light Utility เฉพาะพันธุ์: หมาเห่าเตือนไม่กัดไม่ทับ `D2`, แมวลดของเน่าโกดังเล็กน้อย, หนูเก็บเศษของตก, นกแจ้งเตือนราคาข้ามแผนที่; เลี้ยงได้สูงสุด `3–4 ตัว`/คน พาเดินตามทีละ 1 ตัว), `H6` (เปิดครบ 3 ช่องทาง ร้านเมือง/ผสมพันธุ์แรร์/เชื่องสัตว์ป่าแรร์, สัตว์แรร์ผสมขายตลาดผู้เล่นได้มีค่าธรรมเนียม+เกณฑ์ `Q4`; ห้ามฆ่า/ขโมย ค้างดูแลย้ายศูนย์พักพิงจ่ายค่าไถ่รับกลับ), `H7` (ม้า & คอกม้า: เริ่มจากเลี้ยงอวด/แต่งอาน + ช่วยเพิ่มน้ำหนัก/ช่องขนของตอนส่งสินค้า ห้ามขี่หนีในแปลงคนอื่น/ป่าลึก; ม้าและอานตกแต่งเก็บข้ามยุค `36 วันจริง` ได้)
 - **Ownership:**
-  - `src/shared/`: Animal Types (Coop/Barn/Apiary vs Companion), Feed & Production Timers (`12–24h` feed trough!), Pet Bond & Cosmetic Slots
-  - `src/server/`: Livestock Health/Hunger Job, Pet Follow/Emote State, Shelter Recovery Logic (`H6`)
-  - `src/client/` & `Art`: Animal Sprites (`8x8`–`32x32 px`), Shoulder-Pet Layer (หนู/นก), Pet Hats/Collars
-- **Blockers ที่ต้องเคาะ:** ตอบ `Q5` ข้อ 2–4 (ข้อ 1 เรื่องอาหาร/ความหิวปิดแล้ว ✅) — โดยเฉพาะการแยกบทบาทหมาคู่ใจ (`H5`) กับหมาเฝ้าแปลง (`D2`) และปศุสัตว์โดนยึด/ขโมยได้ไหม (`H3`)
+  - `src/shared/`: Animal Types (Coop/Barn/Apiary vs Companion vs Horse), Feed & Sickness Timers (`48–72h` untreated lethal), Pet Cap (`3–4`, active follower `1`), Pet Bond & Horse Saddle Carry-Over Rules
+  - `src/server/`: Livestock Health/Hunger/Seizure Job, Pet Follow/Emote/Utility State, Shelter Recovery Logic (`H6`), Horse Cargo Bonus Validator
+  - `src/client/` & `Art`: Animal Sprites (`8x8`–`32x32 px`), Shoulder-Pet Layer (หนู/นก), Pet Hats/Collars, Horse & Stable Palette Variants
+- **จุดที่เปิดไว้จูนตอนเทส:** ค่ายาปศุสัตว์และอัตราเครียด (`H3`), ตัวเลขบัฟเบาๆ ของแมว/หนู/หมา (`H5`), ค่าไถ่ศูนย์พักพิงและค่าธรรมเนียมขายสัตว์แรร์ (`H6`), จำนวนช่อง/น้ำหนักขนของที่ม้าเพิ่ม (`H7`)
 
 ---
 
 ## Domain I: Fishing, Foraging, Mining & Gathering *(6 ระบบ: `I1–I6`)*
 - **เอกสารหลัก:** `docs/game-design/08-fishing-and-foraging.md`, `docs/benchmarks/07-stardew-benchmark.md`, `docs/game-design/11-endgame-systems.md`
-- **สถานะปัจจุบัน:** `I1` (ตกปลา Stardew-style ไม่หยุดเวลา) = `ชัดระดับแนวคิด`; `I2` (Crab Pot/Panning/Fish Pond), `I3` (Casual Foraging/Mushroom Log/Green Rain), `I4` (Fish Smoker/Dehydrator) = `เสนอเพิ่ม` | **ค้าง:** `I5` (ความเสี่ยงบึงป่าลึก, ขโมย Crab Pot, Tent Kit — `Q6`), `I6` (เหมือง & โบราณสถาน PvE+PvP)
+- **สถานะปัจจุบัน (ครบทุกตัว `ชัดระดับแนวคิด` · ปิด `Q6` ครบ 100% · มติเจ้าของงาน รอทีมรีวิว/ยืนยัน):** `I1` (ตกปลา Stardew-style ไม่หยุดเวลา + เชื่อมวัตถุดิบหลักปุ๋ยปลา/อาหาร/Town Era), `I2` (Crab Pot/Panning/Fish Pond — เอาครบทยอยลงหลัง MVP; ลอบดักในแม่น้ำสาธารณะแอบขโมยของข้างในได้ร่ายช้า+ทิ้งร่องรอย แต่ขโมย/ทำลายตัวลอบไม่ได้), `I3` (Casual Foraging/Mushroom Log/Green Rain — เอาครบทยอยลงหลัง MVP; สมุนไพรเป็นวัตถุดิบยาโรคสัตว์/พืชและ Town Era), `I4` (Fish Smoker/Dehydrator — เอาครบทยอยลงหลัง MVP), `I5` (แม่น้ำเมืองปลอดภัย; บึงป่าลึกและเต็นท์ค้างคืนดักปล้นได้ หล่นเฉพาะของรอบนั้นและเสบียง ไม่เสียเครื่องมือหลัก; ท่าเรือทะเลและสะพานป่าลึกปลดล็อกร่วมผ่าน Town Era และรีเซ็ตทุก `36 วันจริง`), `I6` (เหมืองเมืองปลอดภัย vs โบราณสถานใต้ป่าเปิดปะทะ `24/7` — กฎเดียวกับป่าลึก โดนตี/หมดแรงทำแร่และโบราณวัตถุที่ขุดรอบนั้นหล่นบางส่วนหรือทั้งหมด ไม่เสียเครื่องมือหลักและสัตว์คู่ใจ)
 - **Ownership:**
-  - `src/shared/`: Fish/Forage/Ore Loot Tables (Season + Weather + Time), Fishing Minigame Params, Node Respawn Rules
-  - `src/server/`: Server-Authoritative Loot & Spawn Nodes, Crab Pot Ownership/Theft Check, Ruins PvE+PvP Room
+  - `src/shared/`: Fish/Forage/Ore Loot Tables (Season + Weather + Time), Fishing Minigame Params, Node Respawn Rules, Deep Zone Loot Drop Rules
+  - `src/server/`: Server-Authoritative Loot & Spawn Nodes, Crab Pot Ownership/Theft Check, Tent Kit & Ruins PvE+PvP Room
   - `src/client/`: Fishing Minigame UI, Water Sparkle (Panning), Mine/Ruins Lighting
-- **Blockers ที่ต้องเคาะ:** กฎความเสี่ยงโซนน้ำ/ลอบดัก/Tent Kit (`I5`, `Q6`) และกฎ PvP ในโบราณสถาน (`I6`)
+- **จุดที่เปิดไว้จูนตอนเทส:** เวลาร่ายขโมยของในลอบดักปลา (`I2`/`I5`), อัตราดรอปของที่หล่นเมื่อพลาดท่าในป่าลึก/บึง/โบราณสถาน (`I5`/`I6`), สัดส่วนสมุนไพร/ปุ๋ยปลา/ชิ้นส่วน Town Era (`Q6`)
