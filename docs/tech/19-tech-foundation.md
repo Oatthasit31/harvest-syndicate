@@ -47,7 +47,7 @@ src/
 6. ค่าบาลานซ์ → หัวข้อใหม่ใน `src/shared/balance-config.ts` **เฉพาะค่าที่ทีมเคาะแล้ว** พร้อมคอมเมนต์อ้างเอกสาร
 7. ตามกฎ `AGENTS.md`: อัปเดต Feature Map/README/Open Questions ใน PR เดียวกัน
 
-**ข้อห้ามข้ามโมดูล:** โมดูลไม่ import โมดูลอื่นตรงๆ ให้เรียกผ่านฟังก์ชันที่ export จาก `index.ts` ของโมดูลนั้น (จุดเชื่อมข้าม Domain ดูที่ [`13-domain-dependency-matrix.md`](13-domain-dependency-matrix.md))
+**ข้อห้ามข้ามโมดูล:** โมดูลไม่ import โมดูลอื่นตรงๆ ให้เรียกผ่านฟังก์ชันที่ export จาก `index.ts` ของโมดูลนั้น (จุดเชื่อมข้าม Domain ดูที่ [`13-domain-dependency-matrix.md`](../core/13-domain-dependency-matrix.md))
 
 ## 4. Protocol กลาง (สัญญาที่ FE ใช้)
 
@@ -55,6 +55,21 @@ src/
 - **REST `/api/*`:** แต่ละโมดูล mount route ผ่าน `routes(router)` (ตอนนี้มี `GET /api/world`)
 - ชนิดข้อมูลทุกตัวนิยามด้วย Zod ใน `src/shared` ใช้ร่วมสองฝั่ง
 - **เดิน:** Client ส่งทิศทาง ไม่ส่งตำแหน่ง (ตอนนี้ `TownRoom` ยังเชื่อตำแหน่ง client — เป็นงานค้างข้อแรกด้านล่าง)
+
+## 4.1 โครงโฟลเดอร์ตามเฟส (จองที่ไว้ — สร้างเมื่อเฟสเริ่ม)
+
+แต่ละโฟลเดอร์มี README บอกว่าใส่อะไร/ตั้งชื่ออย่างไร เพื่อให้ทีมที่เข้ามาทีหลังวางไฟล์ตรงที่เดียวกัน
+
+| เฟส (ตาม README) | ที่วางงาน | README |
+| :--- | :--- | :--- |
+| **M1 Core Loop** | โมดูล `account`, `movement`, `farming`, `inventory` · Client `scenes/`, `net/`, `ui/`, `systems/` · แมปแรก + tileset + ตัวละคร | [`modules`](../../src/server/modules/README.md), [`client`](../../src/client/README.md), [`public/game`](../../public/game/README.md), [`art`](../../art/README.md) |
+| **M2 Economy & Land** | โมดูล `market`, `land` · สูตรใน `src/shared/formulas/` · `scripts/weekly-meta.sql` | [`shared`](../../src/shared/README.md), [`scripts`](../../scripts/README.md) |
+| **M3 Risk & Defense** | โมดูล `crime` | [`modules`](../../src/server/modules/README.md) |
+| **M4 Social/Pets/Forest** | โมดูล `livestock`, `gathering`, `town` · แมปภายในอาคารเพิ่ม | [`modules`](../../src/server/modules/README.md), [`public/game`](../../public/game/README.md) |
+
+- **ไฟล์ทดสอบ:** วางคู่กับโค้ดเป็น `*.test.ts` (เลือก Vitest ตอนเริ่ม M1)
+- **ภาพ:** ต้นฉบับ `.aseprite` ใน `art/` (Git LFS) → Export ไป `public/game/` ซึ่ง Vite เสิร์ฟที่ `/game/...`
+- **แมป:** อาคารแต่ละหลังเป็นแมป Tiled แยก ประตูเป็น object `type = door` (กติกาเต็มใน README ของ `public/game`)
 
 ## 5. งานโครงสร้างที่ค้าง (ไม่ขึ้นกับการเคาะฟีเจอร์)
 

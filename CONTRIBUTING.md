@@ -20,11 +20,11 @@
    - `balance/<topic>` — ปรับจูนตัวเลข Meta ประจำสัปดาห์ใน `src/shared/balance-config.ts`
    - `fix/<topic>` — แก้บั๊ก
 2. **ตรวจผลกระทบข้าม Domain ก่อนแก้ (สำคัญมาก):**
-   - อ่าน [`AGENTS.md`](AGENTS.md) และ [`docs/13-domain-dependency-matrix.md`](docs/13-domain-dependency-matrix.md)
+   - อ่าน [`AGENTS.md`](AGENTS.md) และ [`docs/core/13-domain-dependency-matrix.md`](docs/core/13-domain-dependency-matrix.md)
    - ใช้ Workspace Skills ใน `.agents/skills/` (`domain-structure-analyzer`, `domain-lock-impact`, `balance-and-exploit-check`)
    - ระบุใน PR ให้ชัดเจนว่า **กระทบ Domain ไหนบ้าง** และ **กันช่องโหว่ Alt-Account (`Q4`) ยังไง**
 3. **ตรวจความตรงกันของเอกสาร:**
-   - หากเพิ่ม/แก้ฟีเจอร์หรือสถานะใน `docs/00-feature-map.md` ต้องอัปเดต `README.md` ให้ตรงกัน (Skill `spec-and-feature-sync`)
+   - หากเพิ่ม/แก้ฟีเจอร์หรือสถานะใน `docs/core/00-feature-map.md` ต้องอัปเดต `README.md` ให้ตรงกัน (Skill `spec-and-feature-sync`)
    - **ถ้า PR นี้เคาะ/ตัดสินใจอะไร** (ปิด Open Question, เปลี่ยนตัวเลขหรือกติกา, เพิ่ม-ตัดฟีเจอร์, เปลี่ยน Tech Stack, เพิ่มไฟล์ `docs/`) ต้องแก้ `README.md` ใน PR เดียวกันด้วยเสมอ: ตารางสถานะ Open Questions, แถวฟีเจอร์ที่เกี่ยวข้อง, จำนวนรวม, ผังโครงสร้าง Repo และ Milestone
    - รันคำสั่งตรวจสอบก่อน Push เสมอ:
      ```bash

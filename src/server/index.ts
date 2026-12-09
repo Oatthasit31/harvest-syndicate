@@ -6,7 +6,7 @@ import { WebSocketTransport } from "@colyseus/ws-transport";
 import { config } from "./core/config.js";
 import { allModules } from "./core/registry.js";
 import { registerAllModules } from "./modules/index.js";
-import { TownRoom } from "./TownRoom.js";
+import { TownRoom } from "./rooms/TownRoom.js";
 
 registerAllModules();
 

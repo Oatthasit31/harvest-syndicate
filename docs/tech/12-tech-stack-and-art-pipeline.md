@@ -46,7 +46,7 @@
 ### 3.2 มาตรฐานขนาด Sprite & งบ Animation
 - **Tileset พื้นฐาน:** `16x16 px`
 - **ตัวละครผู้เล่น & NPC (`E2` Modular Paper-Doll):** Canvas **`32x32 px`** ทุก Layer (`Base`, `Pants`, `Shirt`, `Hair`, `Hat`, `Tool`, `Shoulder Pet`)
-- **Animation ขั้นต่ำต่อ 1 ทิศ (4 ทิศหลัก — ดูรายละเอียด Action ทั้งหมดใน [`16-character-actions-and-crafting.md`](16-character-actions-and-crafting.md)):**
+- **Animation ขั้นต่ำต่อ 1 ทิศ (4 ทิศหลัก — ดูรายละเอียด Action ทั้งหมดใน [`16-character-actions-and-crafting.md`](../game-design/16-character-actions-and-crafting.md)):**
   - `Idle` (2 เฟรม), `Walk` (4 เฟรม), `Sneak` (4 เฟรม), `Swing_Tool` (3 เฟรม), `Water_Pour` (2–3 เฟรม), `Channel_Interact` (2–3 เฟรม), `Fish_Cast/Reel`, `Carry` (4 เฟรม), `Hurt_Knockback` (1–2 เฟรม)
 - **พืชผล (`B1`, `B3`):** `16x16 px` (`16x32 px` สำหรับพืชสูง/ไม้ยืนต้น) 4–5 ระยะโต + เฟรมเหี่ยว/เน่า
 - **สัตว์ (`06-livestock-and-pets.md`):** ปศุสัตว์ใหญ่ `24x24`–`32x32 px`, ไก่/หมา/แมว `16x16 px`, หนู/นก `8x8`–`12x12 px`

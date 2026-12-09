@@ -7,8 +7,8 @@ assignees: ''
 ---
 
 ## 1. อ้างอิงระบบ / Open Question
-- Domain / ID (จาก `docs/00-feature-map.md`):
-- เกี่ยวข้องกับ Open Question ข้อไหน (จาก `docs/01-open-questions.md`):
+- Domain / ID (จาก `docs/core/00-feature-map.md`):
+- เกี่ยวข้องกับ Open Question ข้อไหน (จาก `docs/core/01-open-questions.md`):
 
 ## 2. ปัญหาหรือความไม่กลมที่พบ
 อธิบายจุดที่ยังไม่ชัด หรือความขัดแย้งกับระบบอื่น:

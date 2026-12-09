@@ -13,12 +13,12 @@ description: >-
 ## ขั้นตอนการทำงาน (Steps)
 
 1. **อ่านสถานะและคำถามที่เปิดอยู่:**
-   - อ่าน `docs/00-feature-map.md` เพื่อดู ID (`A1..I6`) และสถานะปัจจุบันของ Domain ที่กำลังทำ
-   - อ่าน `docs/01-open-questions.md` ว่าตรงกับข้อ `Q1–Q9` ใดบ้าง
+   - อ่าน `docs/core/00-feature-map.md` เพื่อดู ID (`A1..I6`) และสถานะปัจจุบันของ Domain ที่กำลังทำ
+   - อ่าน `docs/core/01-open-questions.md` ว่าตรงกับข้อ `Q1–Q9` ใดบ้าง
 2. **เช็กแผนผังผลกระทบข้ามระบบ:**
-   - อ่าน `docs/13-domain-dependency-matrix.md` ในแถวของ Domain ที่กำลังเคาะ
+   - อ่าน `docs/core/13-domain-dependency-matrix.md` ในแถวของ Domain ที่กำลังเคาะ
    - ไล่ตรวจทั้ง **Upstream** (ระบบต้นน้ำที่ต้องยึดเป็นฐาน เช่น `A1` เวลา, `G1` Colyseus/Postgres) และ **Downstream** (ระบบปลายน้ำที่จะโดนผลกระทบ)
-3. **ตรวจสอบ Pre-Lock Checklist 5 ข้อ** (จาก `docs/13-domain-dependency-matrix.md`):
+3. **ตรวจสอบ Pre-Lock Checklist 5 ข้อ** (จาก `docs/core/13-domain-dependency-matrix.md`):
    - Alt-Account / Collusion Exploit (`Q4`)
    - Wealth Sink & Newcomer Impact (ช่วยดึงเงินกลับสู่ระบบหรือยิ่งกดคนใหม่?)
    - Cozy vs Hardcore Balance (`Q3`)

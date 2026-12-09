@@ -1,6 +1,6 @@
 # 07 — Stardew Valley 1.6 Benchmark Analysis (วิเคราะห์เทียบกับ Stardew Valley)
 
-เอกสารนี้สรุปผลการคัดเลือกระบบจาก **Stardew Valley (เวอร์ชัน 1.6)** มาเสริมจุดแข็งของ *Harvest Syndicate* (ต่อยอดจากงานภาพ/การเดินใน [`05-art-controls-ui-spec.md`](05-art-controls-ui-spec.md)) โดยรักษาแกนหลักเรื่อง **Dynamic Market, Upkeep & Perishability, และ Risk-Reward**
+เอกสารนี้สรุปผลการคัดเลือกระบบจาก **Stardew Valley (เวอร์ชัน 1.6)** มาเสริมจุดแข็งของ *Harvest Syndicate* (ต่อยอดจากงานภาพ/การเดินใน [`05-art-controls-ui-spec.md`](../05-art-controls-ui-spec.md)) โดยรักษาแกนหลักเรื่อง **Dynamic Market, Upkeep & Perishability, และ Risk-Reward**
 
 ---
 

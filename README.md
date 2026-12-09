@@ -80,7 +80,7 @@
 
 ## อัปเดตมติก่อนหน้า — Domain D (ขโมย / ป้องกัน / ค่าหัว / คุก) *(รอทีมรีวิวและยืนยัน)*
 
-> มติ 14 ข้อด้านล่างเป็นการเคาะเบื้องต้นจากเจ้าของงาน (ลงรายละเอียดไว้แล้วใน [`docs/09-crime-defense-and-jail.md`](docs/09-crime-defense-and-jail.md), [`docs/14-time-and-core-decisions.md`](docs/14-time-and-core-decisions.md) และ [`docs/01-open-questions.md`](docs/01-open-questions.md) `Q2`) **ขอให้ทีมช่วยรีวิว ยืนยัน หรือแย้งรายข้อ** ก่อนเริ่มเขียนโค้ดจริง
+> มติ 14 ข้อด้านล่างเป็นการเคาะเบื้องต้นจากเจ้าของงาน (ลงรายละเอียดไว้แล้วใน [`docs/game-design/09-crime-defense-and-jail.md`](docs/game-design/09-crime-defense-and-jail.md), [`docs/core/14-time-and-core-decisions.md`](docs/core/14-time-and-core-decisions.md) และ [`docs/core/01-open-questions.md`](docs/core/01-open-questions.md) `Q2`) **ขอให้ทีมช่วยรีวิว ยืนยัน หรือแย้งรายข้อ** ก่อนเริ่มเขียนโค้ดจริง
 
 | ข้อ | ระบบ | มติที่เคาะแล้ว |
 | :---: | :--- | :--- |
@@ -99,20 +99,20 @@
 | 13 | เวลาติดคุก (`D7`) | ติดคุกนานสุด `15 นาทีจริง` |
 | 14 | แหกคุก (`D7`) | ลองแหกคุกได้ `5 รอบ` ต่อการติดคุก 1 ครั้ง *(นับทุกครั้งที่ลอง ไม่ว่าสำเร็จหรือไม่)* |
 
-**เรื่องของ Domain D ที่ยังค้างให้ทีมช่วยเคาะ** *(ยังไม่ล็อกตัวเลข — ดูรายละเอียดเต็มใน [`docs/09-crime-defense-and-jail.md`](docs/09-crime-defense-and-jail.md) หัวข้อ 6 และ [`docs/01-open-questions.md`](docs/01-open-questions.md) `Q2`)*:
+**เรื่องของ Domain D ที่ยังค้างให้ทีมช่วยเคาะ** *(ยังไม่ล็อกตัวเลข — ดูรายละเอียดเต็มใน [`docs/game-design/09-crime-defense-and-jail.md`](docs/game-design/09-crime-defense-and-jail.md) หัวข้อ 6 และ [`docs/core/01-open-questions.md`](docs/core/01-open-questions.md) `Q2`)*:
 อัตราค่าหัวแต่ละการกระทำ · ราคาล้างค่าหัว/ประกันตัว · เพดานรายได้ขโมย NPC ต่อวัน · ระดับความหายากและ % ป้องกันแต่ละระดับ · กฎโกดังของ NPC · การจับกุมตอนออฟไลน์ · งานในคุก (Prison Labor) · นิยามฐาน/หน้าต่างเวลาของเพดาน `25%` *(ส่วน `Q4` กัน Alt-Account ปิดครบแล้วด้านบน)*
 
 ---
 
 ## สรุปสถานะฟีเจอร์ทั้งหมด (Feature Status Overview)
 
-ปัจจุบันแตกฟีเจอร์ไว้ทั้งหมด **56 ระบบย่อย** ใน **9 Domains (A–I)** *(ตัด `A4` Safe Hibernation ออกตามมติเจ้าของงาน รอทีมยืนยัน — ดูรายละเอียดเพิ่มที่ [`docs/00-feature-map.md`](docs/00-feature-map.md))*
+ปัจจุบันแตกฟีเจอร์ไว้ทั้งหมด **56 ระบบย่อย** ใน **9 Domains (A–I)** *(ตัด `A4` Safe Hibernation ออกตามมติเจ้าของงาน รอทีมยืนยัน — ดูรายละเอียดเพิ่มที่ [`docs/core/00-feature-map.md`](docs/core/00-feature-map.md))*
 
 | สถานะ | จำนวน | ความหมาย |
 | :--- | :---: | :--- |
 | 🟢 `ชัดระดับแนวคิด` | **31** | เห็นภาพตรงกันแล้ว รอแตกเป็น Spec/ตัวเลข |
 | 🟡 `ต้องทำสูตร` | **0** | แนวคิดชัด แต่ต้องออกแบบสมการ/Config ให้สมดุล |
-| 🔵 `เสนอเพิ่ม` | **9** | ไอเดียที่ได้จากการวิเคราะห์ Hay Day / Stardew Valley ([`02`](docs/02-hayday-benchmark.md), [`07`](docs/07-stardew-benchmark.md)) |
+| 🔵 `เสนอเพิ่ม` | **9** | ไอเดียที่ได้จากการวิเคราะห์ Hay Day / Stardew Valley ([`02`](docs/benchmarks/02-hayday-benchmark.md), [`07`](docs/benchmarks/07-stardew-benchmark.md)) |
 | 🟠 `ยังไม่กลม` | **2** | มีความขัดแย้งหรือยังไม่เชื่อมกับระบบอื่นอย่างลงตัว |
 | 🔴 `ยังไม่จบ` | **14** | ยังขาดรายละเอียด Gameplay หลัก หรือยังไม่ได้ตัดสินใจกติกา |
 
@@ -124,7 +124,7 @@
 | ID | ฟีเจอร์ | สถานะ | รายละเอียดย่อ / จุดที่ต้องดู |
 | :--- | :--- | :--- | :--- |
 | A1 | ระบบเวลาในเกม (Day/Night & Server Clock) | 🟢 `ชัดระดับแนวคิด` | Persistent 24/7, ล็อก `1 วันเกม = 30 นาทีจริง` (กลางวัน 20 + กลางคืน 10 → 1 ปี 4 ฤดู = 12 วันจริง), No Menu-Pause, บิลเศรษฐกิจ 24 ชม.จริง |
-| A2 | ระบบฤดู 4 ฤดู & สภาพอากาศ (ฝน/พายุ/หนาว) | 🟢 `ชัดระดับแนวคิด` | `1 ฤดู = 144 วันเกม` (`72 ชม.จริง`), ผ่อนผันพืชเปลี่ยนฤดู `6–12 ชม.จริง`, ฤดูหนาวปลูกเฉพาะพืชเมืองหนาวกำไรต่ำ, ฝนรดน้ำฟรี + ฝน/พายุลดระยะตรวจจับตำรวจ/หมา ([`14`](docs/14-time-and-core-decisions.md), [`17`](docs/17-dynamic-market-and-economy-spec.md)) |
+| A2 | ระบบฤดู 4 ฤดู & สภาพอากาศ (ฝน/พายุ/หนาว) | 🟢 `ชัดระดับแนวคิด` | `1 ฤดู = 144 วันเกม` (`72 ชม.จริง`), ผ่อนผันพืชเปลี่ยนฤดู `6–12 ชม.จริง`, ฤดูหนาวปลูกเฉพาะพืชเมืองหนาวกำไรต่ำ, ฝนรดน้ำฟรี + ฝน/พายุลดระยะตรวจจับตำรวจ/หมา ([`14`](docs/core/14-time-and-core-decisions.md), [`17`](docs/game-design/17-dynamic-market-and-economy-spec.md)) |
 | A3 | วิกฤตประจำปี / ภัยธรรมชาติ (Seasonal Calamities) | 🟢 `ชัดระดับแนวคิด` | ทุก 4 ฤดู (`12 วันจริง`): ภารกิจร่วมทั้งเมือง + ภัยลงฟาร์มรายคน; เตือนล่วงหน้า `12 ชม.` + รับมือ `12 ชม.`; พลาดทำลายผลผลิตบางส่วน + สิ่งปลูกสร้างชำรุดต้องซ่อม |
 | A5 | วัฏจักร Soft Seasonal Reset & Legacy Cycle (New Charter Cycle) | 🟢 `ชัดระดับแนวคิด` | รอบทุก `36 วันจริง` (3 ปีเกม); เก็บสูตรคราฟหายากบางส่วน/สัตว์คู่ใจ/แฟชั่น/ของแต่งบ้าน/Museum; รีเซ็ตเลเวลทักษะและกิ่งพันธุ์เทพ; เงินรีเซ็ตแปลงแต้มเกียรติยศแลกแฟชั่น/ของตกแต่ง/ฉายาเท่านั้น (`Q8` ปิดแล้ว) |
 
@@ -139,19 +139,19 @@
 | B6 | การซื้อที่ดินเพิ่ม / ทำเลทอง / ประมูลที่ดิน & แผนที่ยืดหยุ่น (Elastic Districts) | 🟢 `ชัดระดับแนวคิด` | แผนที่ 3 ชั้น (`Town Hub` + `Prime Plots` + `Elastic Districts`); แปลงเริ่มต้นเสี่ยงต่ำโดยธรรมชาติ (ใกล้ป้อมตำรวจ ขยายเกินพื้นฐานไม่ได้); ไม่ออนไลน์ครบ `14 วันจริง` ย้ายเข้า Archive (`Q3` ปิดแล้ว) |
 | B7 | ระบบคราฟของ & เครื่องมือสนาม (Field Crafting — รั้ว, กับดัก, เหยื่อ, เครื่องแปรรูป) | 🟢 `ชัดระดับแนวคิด` | ปลดสูตรตามทักษะ + ซื้อพิมพ์เขียว; สปริงเกอร์เติมน้ำ/Upkeep 24 ชม. + เครื่องมือหลักซื้อร้านช่างเท่านั้น (`Q9` ปิดแล้ว); เครื่องมือชาร์จ `1x3`/`3x3` ยังกิน Stamina เกือบเท่าทำทีละช่อง (ประหยัดแค่เวลา) |
 
-### Domain C: Dynamic Economy, Shops, Tax & Pawn *(หัวใจ Endgame — [`03-economy-tax-pawn.md`](docs/03-economy-tax-pawn.md), [`10-town-shops-and-events.md`](docs/10-town-shops-and-events.md), [`17-dynamic-market-and-economy-spec.md`](docs/17-dynamic-market-and-economy-spec.md))*
+### Domain C: Dynamic Economy, Shops, Tax & Pawn *(หัวใจ Endgame — [`03-economy-tax-pawn.md`](docs/game-design/03-economy-tax-pawn.md), [`10-town-shops-and-events.md`](docs/game-design/10-town-shops-and-events.md), [`17-dynamic-market-and-economy-spec.md`](docs/game-design/17-dynamic-market-and-economy-spec.md))*
 | ID | ฟีเจอร์ | สถานะ | รายละเอียดย่อ / จุดที่ต้องดู |
 | :--- | :--- | :--- | :--- |
-| C1 | ตลาดผันผวนตามปริมาณปลูก/ขาย + ภาษีค้าส่ง (Bulk Tax) | 🟢 `ชัดระดับแนวคิด` | Hybrid Integral Slippage + Recovery `24–36 ชม.` + Demand Quotas + `own_produced_credit` Bulk Tax ([`17`](docs/17-dynamic-market-and-economy-spec.md)) |
+| C1 | ตลาดผันผวนตามปริมาณปลูก/ขาย + ภาษีค้าส่ง (Bulk Tax) | 🟢 `ชัดระดับแนวคิด` | Hybrid Integral Slippage + Recovery `24–36 ชม.` + Demand Quotas + `own_produced_credit` Bulk Tax ([`17`](docs/game-design/17-dynamic-market-and-economy-spec.md)) |
 | C2 | ช่องทางระบายสินค้า NPC + ตลาดผู้เล่น / แผงค้า | 🟢 `ชัดระดับแนวคิด` | Price Floor จำกัดโควตา (`0.65x–0.85x`) + ตลาด 2 แบบ: บอร์ดกลาง/แผงเช่าในเมือง (มีค่าธรรมเนียม) **และ** แผงหน้าฟาร์มแบบ Hay Day + ใบปลิวในเมือง (**ปลอดภาษี** แต่จำกัดช่อง, เดินมาซื้อเอง, โดนขโมยได้เหมือน Shipping Bin) |
-| C3 | ค่าบำรุงรักษาต่อเนื่อง (Land/Building Upkeep) | 🟢 `ชัดระดับแนวคิด` | สูตรห้องเย็น (`8%/24 ชม.`) + Progressive Plot & Building Upkeep ([`17`](docs/17-dynamic-market-and-economy-spec.md)) |
+| C3 | ค่าบำรุงรักษาต่อเนื่อง (Land/Building Upkeep) | 🟢 `ชัดระดับแนวคิด` | สูตรห้องเย็น (`8%/24 ชม.`) + Progressive Plot & Building Upkeep ([`17`](docs/game-design/17-dynamic-market-and-economy-spec.md)) |
 | C4 | ระบบภาษี → ค้างชำระ → จำนำ → ยึดทรัพย์ → ลานประมูลเมือง | 🟢 `ชัดระดับแนวคิด` | รอบบิล 24 ชม.จริง + Grace Period 1–2 รอบบิล; NPC ยึดตามยอดค้างยกเว้นแปลงเริ่มต้น 1 แปลง/เครื่องมือพื้นฐาน/สัตว์คู่ใจ/แฟชั่น ผู้เล่นเลือกของได้ (`-25%` คิด `75%` + ค่าปรับ); ลานประมูลห้ามเจ้าของเดิม/เพื่อนสหกรณ์ร่วม + เปิดขั้นต่ำ `70–80%` + ค่าธรรมเนียม `10%` (`Q4` ปิดแล้ว) |
 | C5 | ทางรอดผู้เล่นล้มละลาย (Basic Survival Jobs) | 🟢 `ชัดระดับแนวคิด` | จำกัดโควตาส่งของป้ายเมืองรายวัน + เก็บของป่า/ตกปลาพื้นฐาน + งานรับจ้างผู้เล่นอื่น (ยกเว้นเกณฑ์ `Q4` สำหรับงานตั้งตัวผู้เล่นใหม่) + อาหารพื้นฐานราคาถูกกันหิว |
 | C6 | ระบบร้านค้า NPC, พ่อค้าเร่ & ตลาดมืด (Shops & Black Market) | 🟢 `ชัดระดับแนวคิด` | ร้านเมล็ด/ช่าง/อุปกรณ์/สัตว์เลี้ยง, พ่อค้าเร่ และตลาดมืดฟอกของร้อน |
 | C7 | การส่งออกท่าเรือ & ขบวนขนส่งผู้เล่น (Port Export & Player Caravans) | 🟢 `ชัดระดับแนวคิด` | ส่งออกล็อตใหญ่ให้คนรวยกว้านซื้อของรายย่อย + ขบวนคาราวานเปิดปล้น `24/7` เฉพาะส่วนที่ขนใส่กระเป๋า/เกวียนไหว สูงสุดไม่เกิน `30–50%` ของขบวน |
 | C8 | สัญญาซื้อขายล่วงหน้า & ประกันภัยความเสี่ยง (Futures & Risk Insurance) | 🟢 `ชัดระดับแนวคิด` | Futures เบี้ยวสัญญายึดมัดจำคืนผู้ซื้อ + ติดประวัติเสียเครดิตบนบอร์ดเมืองชั่วคราว; ประกันภัยพิบัติ & คาราวานจ่ายชดเชยไม่เกิน `50–70%` ของมูลค่าจริง ซื้อและจ่ายเบี้ยล่วงหน้า (`Q4` ปิดแล้ว) |
 
-### Domain D: Risk-Reward, Crime, Defense & Jail *(สายขาว vs สายมืด — [`09-crime-defense-and-jail.md`](docs/09-crime-defense-and-jail.md))*
+### Domain D: Risk-Reward, Crime, Defense & Jail *(สายขาว vs สายมืด — [`09-crime-defense-and-jail.md`](docs/game-design/09-crime-defense-and-jail.md))*
 | ID | ฟีเจอร์ | สถานะ | รายละเอียดย่อ / จุดที่ต้องดู |
 | :--- | :--- | :--- | :--- |
 | D1 | ระบบขโมย / ทำลายผักของผู้เล่นอื่น | 🔴 `ยังไม่จบ` | เคาะแล้ว: ร่ายผัก `20 วินาที`/ต้น, Shipping Bin `45 วินาที` (แยกเพดาน `25%`), แผงหน้าฟาร์มโดนขโมยได้และแยกเพดาน, แอบตัดกิ่งโคลน (`B3`) ได้, โกดังขโมยไม่ได้, Damage Cap `25%`/ฟาร์มเหยื่อ/`24 ชม.จริง` นับรวมโจรทุกไอดี (`Q4` ปิดแล้ว), เกราะ `4–6 ชม.` นับตอนออฟไลน์, ขโมยตอนออฟไลน์ได้ |
@@ -168,9 +168,9 @@
 | E1 | Status & ทักษะโตจากการกระทำ (Action-based Progression) | 🔴 `ยังไม่จบ` | ปลูกผัก, ทำอาหาร, เลี้ยงสัตว์, ลอบเร้น/ป้องกัน, ค่า Stamina |
 | E2 | ระบบแต่งตัว / สกิน / ฉายา / บ้านและคฤหาสน์ (Prestige & Flex) | 🟢 `ชัดระดับแนวคิด` | รองรับด้วย Modular Pixel Sprites สำหรับอวดสถานะ Endgame |
 | E3 | ระบบของป่า & Secret Quest (เบาะแสข้ามฤดู + High-Stakes Expedition) | 🔴 `ยังไม่จบ` | ต้องเชื่อมของป่าให้จำเป็นต่อสายฟาร์มและเมืองจริง |
-| E4 | ตกแต่งบ้าน & โรงเรือน (Home & Building Decoration — บ้าน, เล้าไก่, เล้าหมู, คอกวัว, คอกม้า) | 🔵 `เสนอเพิ่ม` | Cosmetic เป็นหลัก + Comfort Item จำกัดเพดาน; ภายในบ้านปลอดขโมย ([`18`](docs/18-home-and-building-decoration.md), Q10) |
+| E4 | ตกแต่งบ้าน & โรงเรือน (Home & Building Decoration — บ้าน, เล้าไก่, เล้าหมู, คอกวัว, คอกม้า) | 🔵 `เสนอเพิ่ม` | Cosmetic เป็นหลัก + Comfort Item จำกัดเพดาน; ภายในบ้านปลอดขโมย ([`18`](docs/game-design/18-home-and-building-decoration.md), Q10) |
 
-### Domain F: Town Hub, Society, Politics & Events *([`10-town-shops-and-events.md`](docs/10-town-shops-and-events.md))*
+### Domain F: Town Hub, Society, Politics & Events *([`10-town-shops-and-events.md`](docs/game-design/10-town-shops-and-events.md))*
 | ID | ฟีเจอร์ | สถานะ | รายละเอียดย่อ / จุดที่ต้องดู |
 | :--- | :--- | :--- | :--- |
 | F1 | สังคมเมือง / สหกรณ์ / แก๊ง / สัญญาจ้าง & ปล่อยกู้ระหว่างผู้เล่น | 🔴 `ยังไม่จบ` | เชื่อมคนรวย (ขาดเวลา/Stamina) กับผู้เล่นใหม่ (ขยัน/มีเวลา) |
@@ -183,26 +183,26 @@
 | F8 | สายลับ, สงครามการค้า & การถอดถอนตำแหน่ง (Espionage, Embargo & Impeachment) | 🔴 `ยังไม่จบ` | สืบสต็อก/เส้นทางคู่แข่ง, คว่ำบาตรทางการค้า, โหวตปลดตำแหน่งเมืองกลางวาระ |
 | F9 | พิพิธภัณฑ์เมือง & สิ่งปลูกสร้างตำนาน (Grand Museum & Founder Monuments) | 🔵 `เสนอเพิ่ม` | บริจาคของหายากชิ้นแรกของเซิร์ฟเวอร์สลักชื่อ + สร้าง Landmark สหกรณ์ |
 
-### Domain G: Multiplayer Infrastructure & UX *([`05-art-controls-ui-spec.md`](docs/05-art-controls-ui-spec.md), [`12-tech-stack-and-art-pipeline.md`](docs/12-tech-stack-and-art-pipeline.md))*
+### Domain G: Multiplayer Infrastructure & UX *([`05-art-controls-ui-spec.md`](docs/05-art-controls-ui-spec.md), [`12-tech-stack-and-art-pipeline.md`](docs/tech/12-tech-stack-and-art-pipeline.md))*
 | ID | ฟีเจอร์ | สถานะ | รายละเอียดย่อ / จุดที่ต้องดู |
 | :--- | :--- | :--- | :--- |
-| G1 | Dynamic Multiplayer (เข้า-ออกอิสระ, Authoritative Server) | 🟢 `ชัดระดับแนวคิด` | Single Node/Colyseus App (20 Hz) + PostgreSQL ก้อนเดียว (In-Memory RAM, No Redis) + No Menu-Pause; โครงสร้าง tech กลางใน [`19`](docs/19-tech-foundation.md) |
+| G1 | Dynamic Multiplayer (เข้า-ออกอิสระ, Authoritative Server) | 🟢 `ชัดระดับแนวคิด` | Single Node/Colyseus App (20 Hz) + PostgreSQL ก้อนเดียว (In-Memory RAM, No Redis) + No Menu-Pause; โครงสร้าง tech กลางใน [`19`](docs/tech/19-tech-foundation.md) |
 | G2 | Stardew-style Controls & HUD (เดินอิสระ + Grid + Hotbar + Stamina) | 🟢 `ชัดระดับแนวคิด` | Phaser 3 Pixel-Perfect + Modular Sprites + Hybrid Thai UI Overlay |
 | G3 | Farm Edit Mode / ค้นหาไอเทม / Scenic Mode / ยืนยันธุรกรรมสำคัญ | 🔵 `เสนอเพิ่ม` | QoL จาก Hay Day ช่วยให้จัดการฟาร์มและลดการกดพลาด |
 | G4 | ระบบ Action ตัวละคร, เครื่องมือ & ท่าทาง (Tool Actions, Stamina & Animation States) | 🟢 `ชัดระดับแนวคิด` | ขุดดิน, รดน้ำ, ตัดหญ้า, ตัดต้นไม้, ขุดหิน, ตกปลา, ย่อง, ร่ายขโมย, หวดไล่ |
 
-### Domain H: Productive Livestock & Companion Pets *(สัตว์เลี้ยงทางการผลิต & สัตว์เลี้ยงคู่ใจ — [`06-livestock-and-pets.md`](docs/06-livestock-and-pets.md))*
+### Domain H: Productive Livestock & Companion Pets *(สัตว์เลี้ยงทางการผลิต & สัตว์เลี้ยงคู่ใจ — [`06-livestock-and-pets.md`](docs/game-design/06-livestock-and-pets.md))*
 | ID | ฟีเจอร์ | สถานะ | รายละเอียดย่อ / จุดที่ต้องดู |
 | :--- | :--- | :--- | :--- |
 | H1 | โรงเรือน, คอกเลี้ยง & ทุ่งหญ้า (Coop, Barn & Pasture + Upkeep) | 🟢 `ชัดระดับแนวคิด` | ปศุสัตว์ (ไก่, วัว, แกะ, แพะ, หมู, ผึ้ง) มีโรงเรือนและค่าดูแลต่อเนื่อง |
-| H2 | วงจรอาหารสัตว์ & การเก็บผลผลิต (Feed, Yields & Quality) | 🟢 `ชัดระดับแนวคิด` | สูตรบดพืช `Fresh 1:1 / Stale 1.35:1` (vs NPC `1.15x`), รอบดูแล `12–24 ชม.` ([`17`](docs/17-dynamic-market-and-economy-spec.md)) |
+| H2 | วงจรอาหารสัตว์ & การเก็บผลผลิต (Feed, Yields & Quality) | 🟢 `ชัดระดับแนวคิด` | สูตรบดพืช `Fresh 1:1 / Stale 1.35:1` (vs NPC `1.15x`), รอบดูแล `12–24 ชม.` ([`17`](docs/game-design/17-dynamic-market-and-economy-spec.md)) |
 | H3 | สุขภาพ, โรคระบาด, การตาย & ความเสี่ยงจากโจร/ยึดทรัพย์ | 🟠 `ยังไม่กลม` | ปศุสัตว์ป่วย/ตายได้หากละเลย; ยังต้องสรุปว่าขโมยหรือยึดประมูลได้ไหม |
 | H4 | สัตว์เลี้ยงคู่ใจพื้นฐาน (หมา, แมว, หนู, นก — Cozy, Bond & Cosmetics) | 🟢 `ชัดระดับแนวคิด` | เดินตาม/อยู่บ้าน, ลูบหัวเพิ่มความสนิท, ใส่ปลอกคอ/หมวกอวด, Cozy Buff เบาๆ |
 | H5 | ความสามารถเฉพาะสายพันธุ์สัตว์เลี้ยง (Dog, Cat, Rat, Bird Traits) | 🔴 `ยังไม่จบ` | เคาะบทบาทนกเป็น Price Alert ข้ามแผนที่ (`17`) — เหลือสรุปขอบเขตหมา/แมว/หนูใน Q5 |
 | H6 | การได้มา, คัดสายพันธุ์แรร์ & กติกาคุ้มครองสัตว์เลี้ยงคู่ใจ | 🟠 `ยังไม่กลม` | ร้านสัตว์เลี้ยง/ผสมพันธุ์/จับจากป่า และแยกกฎห้ามฆ่า/ขโมยสัตว์เลี้ยงคู่ใจ |
-| H7 | ม้า & คอกม้า (Horse & Stable) | 🔵 `เสนอเพิ่ม` | ยังไม่มีบทบาทในสเปก: เริ่ม Cosmetic/Prestige แล้วค่อยเพิ่มขนของ ห้ามเป็นพาหนะหนีโจรในแปลงคนอื่น ([`18`](docs/18-home-and-building-decoration.md), Q10) |
+| H7 | ม้า & คอกม้า (Horse & Stable) | 🔵 `เสนอเพิ่ม` | ยังไม่มีบทบาทในสเปก: เริ่ม Cosmetic/Prestige แล้วค่อยเพิ่มขนของ ห้ามเป็นพาหนะหนีโจรในแปลงคนอื่น ([`18`](docs/game-design/18-home-and-building-decoration.md), Q10) |
 
-### Domain I: Fishing, Foraging, Mining & Gathering *(ตกปลา, หาของป่า & ขุดเหมือง — [`08-fishing-and-foraging.md`](docs/08-fishing-and-foraging.md), [`11-endgame-systems.md`](docs/11-endgame-systems.md))*
+### Domain I: Fishing, Foraging, Mining & Gathering *(ตกปลา, หาของป่า & ขุดเหมือง — [`08-fishing-and-foraging.md`](docs/game-design/08-fishing-and-foraging.md), [`11-endgame-systems.md`](docs/game-design/11-endgame-systems.md))*
 | ID | ฟีเจอร์ | สถานะ | รายละเอียดย่อ / จุดที่ต้องดู |
 | :--- | :--- | :--- | :--- |
 | I1 | ระบบตกปลา (มินิเกม + เหยื่อ/ทุ่น + ปลาตามฤดู/เวลา/อากาศ) | 🟢 `ชัดระดับแนวคิด` | คันเบ็ด, Challenge Bait, Sonar Bobber และเวลาไม่หยุดขณะตกปลา |
@@ -226,44 +226,34 @@ harvest-syndicate/
 ├── CONTRIBUTORS.md                 # เครดิตผู้ร่วมพัฒนา (เพิ่มตอน Merge PR)
 ├── README.md
 ├── .agents/skills/                 # Workspace Skills (domain-structure-analyzer, domain-lock-impact, spec-and-feature-sync, balance-and-exploit-check)
-├── docs/
-│   ├── 00-feature-map.md           # แตก Feature ทั้งหมด (Domain A–I) พร้อมสถานะ
-│   ├── 01-open-questions.md        # Q1–Q10: ปิดแล้ว Q1/Q3/Q4/Q7/Q8/Q9, ปิดบางส่วน Q2/Q5, ค้าง Q6/Q10 + Impact Guide รายทางเลือก
-│   ├── 02-hayday-benchmark.md      # วิเคราะห์เทียบ Hay Day (หยิบ / ดัดแปลง / ตัด)
-│   ├── 03-economy-tax-pawn.md      # กลไกตลาดผันผวน ภาษี จำนำ ยึดทรัพย์ ประมูล
-│   ├── 04-risk-social-world.md     # สายขาว/มืด Status ทำอาหาร ป่า และเมือง
-│   ├── 05-art-controls-ui-spec.md  # ทิศทางการเดิน งานภาพ 2D Pixel Art และ UI แบบ Stardew Valley
-│   ├── 06-livestock-and-pets.md    # แยกระบบสัตว์เลี้ยงทางการผลิต vs สัตว์เลี้ยงคู่ใจ (หมา/แมว/หนู/นก)
-│   ├── 07-stardew-benchmark.md     # วิเคราะห์เทียบ Stardew Valley 1.6 (หยิบ / ดัดแปลง / ตัด)
-│   ├── 08-fishing-and-foraging.md  # ระบบตกปลา, ลอบดัก, ร่อนแร่, หาของป่ารายวัน และความเสี่ยงโซนน้ำ/ป่า
-│   ├── 09-crime-defense-and-jail.md# ขโมย/ทำลาย, ป้องกัน/ไล่ตี, ขโมย NPC, ตำรวจไล่จับ & ระบบจำคุก
-│   ├── 10-town-shops-and-events.md # ระบบซื้อของ/ร้านค้า/ตลาดมืด, ตัวเมืองบริการ และปฏิทิน Event
-│   ├── 11-endgame-systems.md       # เหมือง/โบราณสถาน, ส่งออกท่าเรือ, คาราวาน, Futures, พิพิธภัณฑ์ & Soft Reset
-│   ├── 12-tech-stack-and-art-pipeline.md # สเปก Web 2D (Single Node+Colyseus+Phaser3+Postgres ก้อนเดียว, No Redis) & Weekly Meta
-│   ├── 13-domain-dependency-matrix.md    # แผนผังผลกระทบข้ามระบบเวลาเคาะ Domain & Pre-Lock Checklist
-│   ├── 14-time-and-core-decisions.md     # Decision Record: เวลา 30 นาที/วัน, ฤดู/วิกฤต, บิล 24 ชม., ขโมยช้า 24/7 (ตัด A4 ออก)
-│   ├── 15-storage-backpack-and-map-layout.md # สเปก Silo/Barn (สด-เน่า), Backpack, Shipping Bin & แผนที่ยืดหยุ่น
-│   ├── 16-character-actions-and-crafting.md  # ตาราง Action ตัวละคร, Tool Tiers, Animation States & ระบบคราฟของ
-│   ├── 17-dynamic-market-and-economy-spec.md # สเปกสูตรตลาดผันผวน, Bulk Tax, Upkeep, ฤดู 72 ชม. & อาหารสัตว์ (`C1–C3, H2`)
-│   ├── 18-home-and-building-decoration.md    # ตกแต่งบ้าน/เล้าไก่/เล้าหมู/คอกวัว/คอกม้า + ม้า (`E4, H7`, Q10)
-│   ├── 19-tech-foundation.md                 # โครงสร้าง tech กลาง: core/modules/db schema, วิธีเพิ่มโมดูล Domain, protocol (`G1`)
-│   └── art-direction/index.html  # Art Direction Board: ตัวอย่างแนวภาพ 8 แบบ (เคลื่อนไหว) ให้ทีมโหวต — ยังไม่ล็อก
+├── docs/                           # ดูสารบัญที่ docs/README.md
+│   ├── README.md                   # สารบัญเอกสารทั้งหมด (หาไฟล์จากเลขได้ที่นี่)
+│   ├── core/                       # ภาพรวม & การตัดสินใจ: 00 Feature Map (56 ระบบ), 01 Open Questions (ปิด Q1/Q3/Q4/Q7/Q8/Q9), 13 Dependency Matrix, 14 Decision Record (30 นาที/วัน, ตัด A4 ออก)
+│   ├── game-design/                # สเปกระบบเกม: 03, 04, 06, 08, 09, 10, 11, 15, 16, 17, 18
+│   ├── benchmarks/                 # เทียบเกมอ้างอิง: 02 Hay Day, 07 Stardew Valley
+│   ├── tech/                       # สถาปัตยกรรม: 12 Tech Stack & Art Pipeline, 19 Tech Foundation
+│   ├── 05-art-controls-ui-spec.md  # สเปกภาพ/การควบคุม/UI (ทีม UX ดูแล)
+│   └── art-direction/index.html    # Art Direction Board: ตัวอย่างแนวภาพ 8 แบบให้ทีมโหวต (ทีม UX ดูแล)
 ├── .github/
 │   ├── ISSUE_TEMPLATE/
 │   │   ├── feature_rfc.md          # เทมเพลตเสนอ/ถกฟีเจอร์ที่ยังไม่จบ
 │   │   ├── permission_request.md   # ขออนุญาตใช้งานสำหรับคนที่ไม่ได้ร่วมพัฒนา
 │   │   └── balance_issue.md        # เทมเพลตปรับสมดุลเศรษฐกิจและความเสี่ยง
 │   └── pull_request_template.md
-├── src/                            # Single Unified TS App (ไม่ต้องแยก Deploy FE/BE)
+├── art/                            # ไฟล์ต้นฉบับงานภาพ .aseprite (Git LFS) — ทีม UX/Art
+├── public/game/                    # ไฟล์ที่เกมโหลดจริง: sprites, tilesets, maps (Tiled), audio — เสิร์ฟที่ /game/
+├── scripts/                        # สคริปต์ทีม: seed, รายงาน Meta รายสัปดาห์ (เพิ่มตามเฟส)
+├── src/                            # Single Unified TS App (ไม่ต้องแยก Deploy FE/BE) — แต่ละโฟลเดอร์มี README จองที่ตามเฟส
 │   ├── shared/                     # balance-config.ts (ตัวเลขบาลานซ์จุดเดียว), Zod schemas, สูตรเศรษฐกิจ
-│   ├── server/                     # core/ (tx, ledger, scheduler, registry) + modules/<domain>/ (เสียบทีละ Domain) + db/schema/ + TownRoom (Colyseus 20 Hz)
-│   └── client/                     # Vite + Phaser 3 + Preact UI Web 2D Client
+│   ├── server/                     # core/ (config, module, registry) + modules/<domain>/ (ชื่อโมดูลจองตามเฟสใน modules/README.md) + rooms/ + db/schema/
+│   └── client/                     # Vite + Phaser 3 + Preact — scenes/ net/ ui/ systems/ (สร้างตอนเริ่ม M1)
 ├── package.json                    # โปรเจกต์เดียว รัน dev/build จบในที่เดียว (pnpm)
 ├── docker-compose.yml              # PostgreSQL 16 สำหรับ dev (ไม่มี Redis)
+├── drizzle/                        # ไฟล์ migration ของ DB (สร้างด้วย pnpm db:generate)
 ├── drizzle.config.ts / vite.config.ts / tsconfig*.json / .env.example
 ```
 
-### สถานะ Open Questions (อัปเดตทุกครั้งที่ทีมเคาะ — ดูรายละเอียดที่ [`docs/01-open-questions.md`](docs/01-open-questions.md))
+### สถานะ Open Questions (อัปเดตทุกครั้งที่ทีมเคาะ — ดูรายละเอียดที่ [`docs/core/01-open-questions.md`](docs/core/01-open-questions.md))
 | ข้อ | หัวข้อ | สถานะ |
 | :--- | :--- | :--- |
 | Q1 | ระบบเวลา Multiplayer | ✅ ปิดแล้ว *(ล็อก `30 นาที/วัน` · ตัด `A4` ออก)* |
@@ -296,11 +286,11 @@ pnpm typecheck && pnpm verify-docs   # ก่อนเปิด PR
 
 ## วิธีเริ่มต้นทำงานร่วมกันในทีม (ทั้งคนและ AI)
 
-1. อ่านกฎกลางใน [`AGENTS.md`](AGENTS.md) และภาพรวมระบบทั้งหมดที่ [`docs/00-feature-map.md`](docs/00-feature-map.md)
+1. อ่านกฎกลางใน [`AGENTS.md`](AGENTS.md) และภาพรวมระบบทั้งหมดที่ [`docs/core/00-feature-map.md`](docs/core/00-feature-map.md)
 2. หากเพิ่งเข้ามาดูแล Domain ใดให้ใช้ Skill `domain-structure-analyzer` เพื่อดูโครงสร้าง `src/shared / src/server / src/client / art` และจุดที่ค้างของ Domain นั้นก่อน
-3. ก่อนเคาะหรือแก้ Domain ใด ให้เช็กผลกระทบข้ามระบบที่ [`docs/13-domain-dependency-matrix.md`](docs/13-domain-dependency-matrix.md) (หรือใช้ Skill `domain-lock-impact`)
-4. ดูข้อมูลเทียบอ้างอิงจาก [Hay Day](docs/02-hayday-benchmark.md) และ [Stardew Valley 1.6](docs/07-stardew-benchmark.md)
-5. ช่วยกันปิดประเด็นที่ยังไม่ลงตัวใน [`docs/01-open-questions.md`](docs/01-open-questions.md) โดยเปิด Issue ด้วยเทมเพลต **Feature RFC**
+3. ก่อนเคาะหรือแก้ Domain ใด ให้เช็กผลกระทบข้ามระบบที่ [`docs/core/13-domain-dependency-matrix.md`](docs/core/13-domain-dependency-matrix.md) (หรือใช้ Skill `domain-lock-impact`)
+4. ดูข้อมูลเทียบอ้างอิงจาก [Hay Day](docs/benchmarks/02-hayday-benchmark.md) และ [Stardew Valley 1.6](docs/benchmarks/07-stardew-benchmark.md)
+5. ช่วยกันปิดประเด็นที่ยังไม่ลงตัวใน [`docs/core/01-open-questions.md`](docs/core/01-open-questions.md) โดยเปิด Issue ด้วยเทมเพลต **Feature RFC**
 6. **เคาะอะไรแล้วต้องแก้ README ใน PR เดียวกันเสมอ** (สถานะ Open Questions, แถวฟีเจอร์, จำนวนรวม, ผังโครงสร้าง, Milestone)
 7. **ห้าม Push ตรงเข้า `main`:** แยก Branch ตามระบบ เช่น `docs/time-sync`, `feat/dynamic-market`, `balance/week-1` รัน `python3 .agents/skills/spec-and-feature-sync/scripts/verify-docs.py` ให้ผ่าน แล้วเปิด **Pull Request (PR)** เข้ามาให้ Review (ดู [`CONTRIBUTING.md`](CONTRIBUTING.md))
 

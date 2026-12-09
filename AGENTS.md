@@ -7,11 +7,11 @@
 ## 1. ภาพรวมที่ล็อกไว้แล้ว (Non-Negotiable Baseline)
 
 - **Genre & Vision:** เกมปลูกผัก 2D Multiplayer แนว **Cozy Farming + Dynamic Market + Risk-Reward (สายขาว vs สายมืด) + Harsh Economy + Town Politics**
-- **Platform & Tech Stack (`docs/12-tech-stack-and-art-pipeline.md` — Less is More):**
+- **Platform & Tech Stack (`docs/tech/12-tech-stack-and-art-pipeline.md` — Less is More):**
   - **Web Browser 2D แบบ Single Unified App** (`package.json` เดียว: `src/shared/`, `src/client/`, `src/server/` — ไม่แยก Deploy FE/BE)
   - **Client:** TypeScript + Vite + **Phaser 3** (`pixelArt: true`, Tiled `.tmj`) + **Preact / HTML+CSS UI Overlay** (รองรับภาษาไทยคมชัด)
   - **Server & DB:** Node.js/TS + **Express/Fastify + Colyseus** (ฝังใน HTTP Server เดียวกัน, Authoritative `20 Hz` Room Sync, **No Menu-Pause**, เก็บ World Clock & Real-Time State ใน RAM — **ตัด Redis ออก**) + **PostgreSQL 16+ ก้อนเดียว** (ACID Economy Transactions + Weekly Meta Telemetry)
-- **Art Standard (`docs/05-art-controls-ui-spec.md`, `docs/12-tech-stack-and-art-pipeline.md`):**
+- **Art Standard (`docs/05-art-controls-ui-spec.md`, `docs/tech/12-tech-stack-and-art-pipeline.md`):**
   - 2D 3/4 Top-Down Pixel Art (Tileset `16x16 px`, Modular Character Canvas `32x32 px`, สัตว์ `8x8`–`32x32 px`)
   - ไฟล์ต้นฉบับ (`.aseprite`, `.png`, `.ogg`) ใช้ Git LFS ตาม `.gitattributes`
 
@@ -22,7 +22,7 @@
 1. **No Permanent Invulnerability / No Immortal Economy:** ห้ามออกแบบระบบที่ทำให้พืช/ปศุสัตว์อมตะตลอดกาล หรือกันโจร/ภาษีได้ 100% แบบถาวรโดยไม่มีค่าบำรุงรักษา (Upkeep)
 2. **Preserve Time & Stamina Bottleneck:** ห้ามเพิ่ม NPC ช่วยทำงานฟาร์มอัตโนมัติแทนผู้เล่น (เช่น Tom/Rose ใน Hay Day) และห้ามเพิ่มระบบจ่ายเงินข้ามเวลา เพราะจะทำลายตลาดจ้างงานระหว่างผู้เล่น
 3. **Fluid White vs Dark Alignment:** ห้ามล็อกสายอาชีพถาวร ทุกบทบาทต้องเปลี่ยนได้จากการกระทำจริง
-4. **Separate Livestock vs Companion Pets (`docs/06-livestock-and-pets.md`):** ปศุสัตว์ (`H1–H3`) มีความเสี่ยงทางเศรษฐกิจ แต่สัตว์เลี้ยงคู่ใจ (`H4–H6`: หมา/แมว/หนู/นก) ห้ามโดนฆ่าทิ้งหรือขโมยถาวร
+4. **Separate Livestock vs Companion Pets (`docs/game-design/06-livestock-and-pets.md`):** ปศุสัตว์ (`H1–H3`) มีความเสี่ยงทางเศรษฐกิจ แต่สัตว์เลี้ยงคู่ใจ (`H4–H6`: หมา/แมว/หนู/นก) ห้ามโดนฆ่าทิ้งหรือขโมยถาวร
 5. **Server Authority & Exploit Resistance:** ห้ามเชื่อถือ Client สำหรับเงิน, ระยะเดิน, RNG, Cooldown, หรือ Transaction; ทุกดีไซน์เศรษฐกิจต้องผ่านเช็กช่องโหว่ Alt-Account (`Q4`)
 
 ---
@@ -30,16 +30,16 @@
 ## 3. กติกาการทำงานของ AI เมื่อเข้ามาแก้ไขหรือวิเคราะห์ระบบ
 
 1. **เช็กสถานะและโครงสร้าง Domain ก่อนคิดหรือเขียนโค้ด:**
-   - อ่าน [`docs/00-feature-map.md`](docs/00-feature-map.md) และ [`docs/01-open-questions.md`](docs/01-open-questions.md) เสมอ
+   - อ่าน [`docs/core/00-feature-map.md`](docs/core/00-feature-map.md) และ [`docs/core/01-open-questions.md`](docs/core/01-open-questions.md) เสมอ
    - เมื่อเริ่มรับผิดชอบ Domain ใด หรือวิเคราะห์ขอบเขตงาน (`src/shared`, `src/server`, `src/client`, `Art`) ให้ใช้ Skill `domain-structure-analyzer`
    - หากฟีเจอร์ยังเป็นสถานะ `ยังไม่จบ`, `ยังไม่กลม`, หรือ `ต้องทำสูตร` **ห้าม** คิดตัวเลข/กติกาไปล็อกเองเงียบๆ ในโค้ดโดยไม่สรุปสเปกหรือระบุสมมติฐานให้ชัดเจน
 2. **เมื่อ "เคาะ / เปลี่ยน / ปิด" Domain ใดก็ตาม ต้องวิเคราะห์ผลกระทบข้ามระบบทุกครั้ง:**
-   - เปิดอ่าน [`docs/13-domain-dependency-matrix.md`](docs/13-domain-dependency-matrix.md) และใช้ Skill `domain-lock-impact`
+   - เปิดอ่าน [`docs/core/13-domain-dependency-matrix.md`](docs/core/13-domain-dependency-matrix.md) และใช้ Skill `domain-lock-impact`
    - รายงานให้ทีมเห็นชัดเจนว่า **กระทบ Domain ไหนบ้าง**, **ติด Open Question ข้อไหน**, และ **ต้องปรับเอกสาร/สมการใดตาม**
 3. **เช็กสมดุล & ช่องโหว่เสมอ:**
    - เมื่อออกแบบสูตรเศรษฐกิจ, ภาษี, จำนำ, รางวัล, ขโมย, หรือคุก ให้ใช้ Skill `balance-and-exploit-check` เพื่อกันการปั๊มไอดีรอง (Alt-farming) และการกดผู้เล่นใหม่จนเลิก
 4. **เอกสารต้องตรงกัน 100% (Single Source of Truth):**
-   - ทุกครั้งที่เพิ่ม/ลบ/แก้ฟีเจอร์หรือสถานะใน `docs/00-feature-map.md` ต้องอัปเดต [`README.md`](README.md) ให้จำนวนรวมและตารางสถานะตรงกันเสมอ โดยใช้ Skill `spec-and-feature-sync` และรันสคริปต์ตรวจสอบ
+   - ทุกครั้งที่เพิ่ม/ลบ/แก้ฟีเจอร์หรือสถานะใน `docs/core/00-feature-map.md` ต้องอัปเดต [`README.md`](README.md) ให้จำนวนรวมและตารางสถานะตรงกันเสมอ โดยใช้ Skill `spec-and-feature-sync` และรันสคริปต์ตรวจสอบ
    - **เมื่อทีมเข้ามาเคาะ/ตัดสินใจเรื่องใดก็ตาม (ปิด Open Question, เปลี่ยนตัวเลข/กติกา, เพิ่ม-ตัดฟีเจอร์, เปลี่ยน Tech Stack, เพิ่มไฟล์ `docs/`)** ต้องแก้ [`README.md`](README.md) ใน **PR เดียวกัน** เสมอ อย่างน้อย: ตารางสถานะ Open Questions, แถวฟีเจอร์ที่เกี่ยวข้อง, จำนวนรวม/ผังโครงสร้าง Repo และ Milestone ที่กระทบ — PR ที่เคาะอะไรแต่ไม่แตะ README ถือว่ายังไม่พร้อม Merge
 5. **โครงสร้างโค้ด (เมื่อเริ่มเขียนโค้ดจริงใน Milestone 1+):**
    - สูตรคำนวณตลาด, ภาษี, เวลาโลก, และ Data Schemas ต้องอยู่ที่ `src/shared/` เท่านั้น ห้ามก๊อปปี้สูตรแยก Client/Server

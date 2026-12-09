@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify feature IDs, statuses, and summary counts across docs/00-feature-map.md and README.md."""
+"""Verify feature IDs, statuses, and summary counts across docs/core/00-feature-map.md and README.md."""
 
 from collections import Counter
 from pathlib import Path
@@ -7,7 +7,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[4]
-FEATURE_MAP = ROOT / "docs" / "00-feature-map.md"
+FEATURE_MAP = ROOT / "docs" / "core" / "00-feature-map.md"
 README = ROOT / "README.md"
 
 VALID_STATUSES = {
@@ -19,6 +19,24 @@ VALID_STATUSES = {
 }
 
 
+LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
+SKIP_DIRS = {"node_modules", ".git", "dist"}
+
+
+def check_links() -> list[tuple[str, str]]:
+    broken = []
+    for md in ROOT.rglob("*.md"):
+        if SKIP_DIRS & set(md.relative_to(ROOT).parts):
+            continue
+        for link in LINK_RE.findall(md.read_text(encoding="utf-8")):
+            if re.match(r"^[a-z][a-z0-9+.-]*:", link, re.I) or link.startswith("#"):
+                continue  # http(s)://, mailto:, file://, anchors
+            target = link.split("#", 1)[0]
+            if target and not (md.parent / target).exists():
+                broken.append((str(md.relative_to(ROOT)), link))
+    return broken
+
+
 def main() -> int:
     fm_text = FEATURE_MAP.read_text(encoding="utf-8")
     rm_text = README.read_text(encoding="utf-8")
@@ -27,7 +45,7 @@ def main() -> int:
     rm_rows = re.findall(r"^\| ([A-Z]\d+) \| .*? \| [^`]*`([^`]+)` \|", rm_text, re.M)
 
     if not fm_rows:
-        print("ERROR: No feature rows found in docs/00-feature-map.md", file=sys.stderr)
+        print("ERROR: No feature rows found in docs/core/00-feature-map.md", file=sys.stderr)
         return 1
 
     bad_fm = [(fid, st) for fid, st in fm_rows if st not in VALID_STATUSES]
@@ -36,7 +54,7 @@ def main() -> int:
         return 1
 
     if fm_rows != rm_rows:
-        print("ERROR: Feature rows mismatch between docs/00-feature-map.md and README.md", file=sys.stderr)
+        print("ERROR: Feature rows mismatch between docs/core/00-feature-map.md and README.md", file=sys.stderr)
         print(f"  Feature Map count: {len(fm_rows)}", file=sys.stderr)
         print(f"  README count:      {len(rm_rows)}", file=sys.stderr)
         fm_set = set(fm_rows)
@@ -63,11 +81,12 @@ def main() -> int:
             print(f"ERROR: README summary for '{status}' is {found}, expected {counts[status]}", file=sys.stderr)
             return 1
 
-    # Verify doc links referenced in README exist on disk
-    for link in re.findall(r"\]\((docs/[^)#]+)\)", rm_text):
-        if not (ROOT / link).exists():
-            print(f"ERROR: Broken doc link in README.md: {link}", file=sys.stderr)
-            return 1
+    # Verify every relative link in every Markdown file resolves (กันลิงก์เสียตอนย้าย/เปลี่ยนชื่อไฟล์)
+    broken = check_links()
+    if broken:
+        for src, link in broken:
+            print(f"ERROR: Broken link in {src}: {link}", file=sys.stderr)
+        return 1
 
     print(f"OK: {total} features verified across Feature Map and README ({dict(counts)})")
     return 0

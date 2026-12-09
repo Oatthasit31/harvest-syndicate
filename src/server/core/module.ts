@@ -1,7 +1,7 @@
 import type { Router } from "express";
 import type { ZodType } from "zod";
 
-/** Domain ตาม docs/00-feature-map.md */
+/** Domain ตาม docs/core/00-feature-map.md */
 export type DomainId = "A" | "B" | "C" | "D" | "E" | "F" | "G" | "H" | "I";
 
 export interface MessageContext {
