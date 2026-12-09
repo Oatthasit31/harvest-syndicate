@@ -1,12 +1,12 @@
 # Domain Architecture Blueprints (`A–I`)
 
-เอกสารอ้างอิงสำหรับ Skill `domain-structure-analyzer`: สรุปโครงสร้าง ขอบเขต Ownership และจุดที่ยังต้องเคาะของทั้ง **9 Domains (56 ระบบย่อย)** ใน *Harvest Syndicate* *(ตัด `A4` Safe Hibernation ออกแล้ว)*
+เอกสารอ้างอิงสำหรับ Skill `domain-structure-analyzer`: สรุปโครงสร้าง ขอบเขต Ownership และจุดที่ยังต้องเคาะของทั้ง **9 Domains (57 ระบบย่อย)** ใน *Harvest Syndicate* *(ตัด `A4` Safe Hibernation ออกแล้ว)*
 
 ---
 
 ## Domain A: Core World, Time & Seasons *(4 ระบบ: `A1, A2, A3, A5` — ตัด `A4` ออกแล้ว)*
 - **เอกสารหลัก:** `docs/core/14-time-and-core-decisions.md`, `docs/game-design/11-endgame-systems.md`, `docs/game-design/17-dynamic-market-and-economy-spec.md`
-- **สถานะปัจจุบัน (มติเจ้าของงาน รอทีมรีวิว/ยืนยัน):** `A1` (`ชัดระดับแนวคิด`: Persistent 24/7, ล็อก `1 วัน = 30 นาทีจริง` = กลางวัน 20 + กลางคืน 10, No Menu-Pause, บิล 24 ชม.), `A2` (`ชัดระดับแนวคิด`: 4 ฤดู, `1 ฤดู = 144 วันเกม / 72 ชม.จริง`, ผ่อนผันพืชเปลี่ยนฤดู `6–12 ชม.จริง`, ฤดูหนาวปลูกเฉพาะพืชเมืองหนาวกำไรต่ำ, ฝนรดน้ำฟรี + ฝน/พายุลดระยะตรวจจับตำรวจและหมา), `A3` (`ชัดระดับแนวคิด`: วิกฤตทุก 4 ฤดู/12 วันจริง ภารกิจร่วมเมือง + ภัยลงฟาร์มรายคน เตือน `12 ชม.` + รับมือ `12 ชม.`, พลาดเสียหายผลผลิต+สิ่งปลูกสร้างชำรุดต้องซ่อม), `A5` (`ชัดระดับแนวคิด`: Soft Reset ทุก `36 วันจริง`/3 ปีเกม, เก็บสูตรคราฟหายากบางส่วน/สัตว์คู่ใจ/แฟชั่น/ของแต่งบ้าน/Museum, รีเซ็ตเลเวลทักษะและกิ่งพันธุ์เทพ, เงินรีเซ็ตแปลงแต้มเกียรติยศแลก Cosmetic/ฉายาเท่านั้น — `Q8` ปิดแล้ว) | **ตัดออก:** `A4` (Safe Hibernation)
+- **สถานะปัจจุบัน (มติเจ้าของงาน รอทีมรีวิว/ยืนยัน):** `A1` (`ชัดระดับแนวคิด`: Persistent 24/7, ล็อก `1 วัน = 30 นาทีจริง` = กลางวัน 20 + กลางคืน 10, No Menu-Pause, บิล 24 ชม.), `A2` (`ชัดระดับแนวคิด`: 4 ฤดู, `1 ฤดู = 144 วันเกม / 72 ชม.จริง`, ผ่อนผันพืชเปลี่ยนฤดู `6–12 ชม.จริง`, ฤดูหนาวปลูกเฉพาะพืชเมืองหนาวกำไรต่ำ, ฝนรดน้ำฟรี + ฝน/พายุลดระยะตรวจจับตำรวจและหมา + กระตุ้น Cold Thermogenesis/โอกาสป่วย `E5`), `A3` (`ชัดระดับแนวคิด`: วิกฤตทุก 4 ฤดู/12 วันจริง ภารกิจร่วมเมือง + ภัยลงฟาร์มรายคน เตือน `12 ชม.` + รับมือ `12 ชม.`, พลาดเสียหายผลผลิต+สิ่งปลูกสร้างชำรุดต้องซ่อม), `A5` (`ชัดระดับแนวคิด`: Soft Reset ทุก `36 วันจริง`/3 ปีเกม, เก็บสูตรคราฟหายากบางส่วน/สัตว์คู่ใจ/แฟชั่น/ของแต่งบ้าน/Museum, รีเซ็ตเลเวลทักษะ/กิ่งพันธุ์เทพ/เครื่องมือหลักอัปเกรด (`B7`)/ชุดกันอากาศพื้นฐานและอาการป่วย (`E5`), เงินและมูลค่าอัปเกรดเครื่องมือที่รีเซ็ตแปลงแต้มเกียรติยศแลก Cosmetic/ฉายาเท่านั้น — `Q8` ปิดแล้ว) | **ตัดออก:** `A4` (Safe Hibernation)
 - **Ownership:**
   - `src/shared/`: `WorldClock` (`30m/day`), `SeasonEnum`, `WeatherState`, `CalamityConfig`, `CharterCycleConfig` (`36d`)
   - `src/server/`: In-Memory World Clock Daemon, Seasonal Transition & Grace-Period Job, Annual Calamity Coordinator, Soft Reset Migration Script
@@ -18,7 +18,7 @@
 
 ## Domain B: Farming, Crafting & Land *(7 ระบบ: `B1–B7`)*
 - **เอกสารหลัก:** `docs/benchmarks/02-hayday-benchmark.md`, `docs/game-design/15-storage-backpack-and-map-layout.md`, `docs/game-design/16-character-actions-and-crafting.md`
-- **สถานะปัจจุบัน (ครบทุกตัว `ชัดระดับแนวคิด` · มติเจ้าของงาน รอทีมรีวิว/ยืนยัน):** `B1` (ไม่รดน้ำแค่หยุดโตไม่เหี่ยวตาย, คุณภาพ 3 ขั้น ปกติ/เงิน/ทอง), `B2` (ไม้ยืนต้นอายุขัยจำกัดรอบแล้วเหี่ยวต้องโค่นด้วยขวาน/เลื่อย), `B3` (พันธุกรรม 6 ช่องยีนแบบ Rust `G/Y/H` + ยีนเสีย `W/X` ข่มแรงกว่า, ผสมข้ามพันธุ์ข้างเคียง, ตัดกิ่งโคลนปลูกซ้ำได้, รีเซ็ตทุก `36 วันจริง` + โจรแอบตัดกิ่งได้), `B4` (Silo/Barn สด-เน่า ขโมยไม่ได้ + Backpack + Shipping Bin ตัดรอบ `6 ชม.` และแยกไม่นับรวมเพดาน `25%`), `B5` (มีค่าความหิว Hunger บังคับกิน + เครื่องแปรรูปเวลาจริงต่อแม้ออฟไลน์ตั้งคิวจำกัดช่อง — `Q5` ข้อ 1 ปิดแล้ว), `B6` (แผนที่ 3 ชั้น, แปลงเริ่มต้นเสี่ยงต่ำโดยธรรมชาติขยายเกินพื้นฐานไม่ได้, ไม่ออนไลน์ `14 วันจริง` ย้าย Archive — `Q3` ปิดแล้ว), `B7` (ปลดสูตรตามทักษะ + ซื้อพิมพ์เขียว, สปริงเกอร์เติมน้ำ/Upkeep 24 ชม. `Q9` ปิดแล้ว, เครื่องมือชาร์จ `1x3`/`3x3` ยังกิน Stamina เกือบเท่าทำทีละช่อง)
+- **สถานะปัจจุบัน (ครบทุกตัว `ชัดระดับแนวคิด` · มติเจ้าของงาน รอทีมรีวิว/ยืนยัน):** `B1` (ไม่รดน้ำแค่หยุดโตไม่เหี่ยวตาย, คุณภาพ 3 ขั้น ปกติ/เงิน/ทอง), `B2` (ไม้ยืนต้นอายุขัยจำกัดรอบแล้วเหี่ยวต้องโค่นด้วยขวาน/เลื่อย), `B3` (พันธุกรรม 6 ช่องยีนแบบ Rust `G/Y/H` + ยีนเสีย `W/X` ข่มแรงกว่า, ผสมข้ามพันธุ์ข้างเคียง, ตัดกิ่งโคลนปลูกซ้ำได้, รีเซ็ตทุก `36 วันจริง` + โจรแอบตัดกิ่งได้), `B4` (Silo/Barn สด-เน่า ขโมยไม่ได้ + Backpack + Shipping Bin ตัดรอบ `6 ชม.` และแยกไม่นับรวมเพดาน `25%`), `B5` (โมเดลความหิวสรีระมนุษย์จริง BMR/METs/Cold Thermogenesis/Macronutrients/Sleep Debt คำนวณแบบ lazy timestamp ไม่ตาย/ไม่เสียของตอนออฟไลน์ + เครื่องแปรรูปเวลาจริงต่อแม้ออฟไลน์ตั้งคิวจำกัดช่อง — `Q5` ข้อ 1 ปิดแล้ว), `B6` (แผนที่ 3 ชั้น, แปลงเริ่มต้นเสี่ยงต่ำโดยธรรมชาติขยายเกินพื้นฐานไม่ได้, **มีแปลงขยายขั้นกลางซื้อตรงได้ไม่ต้องประมูลแข่งคนรวย**, ไม่ออนไลน์ `14 วันจริง` ย้าย Archive — `Q3` ปิดแล้ว), `B7` (ปลดสูตรตามทักษะ + ซื้อพิมพ์เขียว, สปริงเกอร์เติมน้ำ/Upkeep 24 ชม. `Q9` ปิดแล้ว, เครื่องมือชาร์จ `1x3`/`3x3` ยังกิน Stamina เกือบเท่าทำทีละช่อง, เครื่องมือหลักรีเซ็ตทุก `36 วันจริง`, ผู้เล่นคราฟชุดกันอากาศรุ่นดีกว่าขายต่อใน `C2` ได้)
 - **Ownership:**
   - `src/shared/`: Crop Growth, 3-Tier Quality & Freshness Formulas, Rust 6-Slot Genetics Engine (`G/Y/H/W/X`), Hunger & Processing Queue Rules, Silo/Barn/Backpack Schemas, Crafting/Cooking Recipes
   - `src/server/`: PostgreSQL Plot/Tile & Genetics States, Shipping Bin Staggered Cutoff Worker (`6h`), Processing Real-Time Queue Worker, District Plot Allocator & 14-Day Archive Job
@@ -52,15 +52,15 @@
 
 ---
 
-## Domain E: Character Status, Dressing & Forest Quests *(4 ระบบ: `E1–E4`)*
-- **เอกสารหลัก:** `docs/game-design/04-risk-social-world.md`, `docs/05-art-controls-ui-spec.md`, `docs/game-design/08-fishing-and-foraging.md`
-- **สถานะปัจจุบัน:** `E2` (แต่งตัว/บ้าน/คฤหาสน์ Modular Sprites) = `ชัดระดับแนวคิด` | **ค้าง:** `E1` (Action Status Progression), `E3` (ของป่าลึก & Secret Quest — `Q6`)
+## Domain E: Character Status, Dressing, Health & Forest Quests *(5 ระบบ: `E1–E5`)*
+- **เอกสารหลัก:** `docs/game-design/04-risk-social-world.md`, `docs/05-art-controls-ui-spec.md`, `docs/game-design/08-fishing-and-foraging.md`, `docs/game-design/10-town-shops-and-events.md`, `docs/game-design/18-home-and-building-decoration.md`
+- **สถานะปัจจุบัน:** `E2` (แต่งตัว/บ้าน/คฤหาสน์ Modular Sprites), **`E5` (สุขภาพผู้เล่น/โรงพยาบาล/ร้านชุดตามฤดู/โมเดลสรีระมนุษย์ — ปิด `Q11` แล้ว มติเจ้าของงาน รอทีมยืนยัน · ลงหลัง M1)** = `ชัดระดับแนวคิด`; `E4` (ตกแต่งบ้าน & โรงเรือน — `Q10`) = `เสนอเพิ่ม` | **ค้าง:** `E1` (Action Status Progression — เคาะ **Catch-up XP คนเข้ากลางรอบ เพดานเลเวลเท่าเดิม** และเชื่อมโมเดลสรีระมนุษย์แล้ว เหลือตัวคูณ/เส้นโค้งทักษะ), `E3` (ของป่าลึก & Secret Quest — `Q6`)
 - **Ownership:**
-  - `src/shared/`: Skill XP Curves (Farming, Mining, Foraging, Fishing, Combat, Stealth, Animal Care), Stamina Reduction Caps, Secret Quest Clue Flags
-  - `src/server/`: Player Profile & Cosmetic Ownership (PG), Expedition Loot & Clue State
-  - `src/client/`: Modular Paper-Doll Layer Composer (`32x32 px`), Status/Skill Window, Cosmetic Wardrobe
-  - `Art`: `32x32 px` Modular Layers (`Body`, `Pants`, `Shirt`, `Hair`, `Hat`, `Tool`)
-- **Blockers ที่ต้องเคาะ:** ตัวคูณของ `E1` ไม่ให้ผู้เล่นเก่าผูกขาดตลาด, การเชื่อมของป่าเข้าวัตถุดิบจำเป็นของฟาร์ม/เมือง (`Q6`)
+  - `src/shared/`: Skill XP Curves & Mid-Cycle Catch-up XP (`E1`), Human Physiology Model (BMR/METs, Cold Thermogenesis, Sleep Debt, Macronutrients — lazy timestamp), Illness States (`Cold`/`Fever`) & Weather Gear Slot Rules (`E5`), Stamina Reduction Caps, Secret Quest Clue Flags
+  - `src/server/`: Player Profile & Cosmetic/Weather-Gear Ownership (PG), Lazy Timestamp Health/Hunger Evaluator, Hospital Treatment & Anti-Alt Free Visits (`BALANCE.antiAlt`), Expedition Loot & Clue State
+  - `src/client/`: Modular Paper-Doll Layer Composer (`32x32 px` + Weather Gear Overlay Layer + Umbrella Pose), Status/Skill Window, Body Status HUD Icons (Cold/Wet/Drowsy/Sick/Hungry) & Outdoor Logout Warning Modal, Cosmetic Wardrobe
+  - `Art`: `32x32 px` Modular Layers (`Body`, `Pants`, `Shirt`, `Hair`, `Hat`, `WeatherGear`, `Tool`), Interior Maps x2 (Tailor/Boutique Shop + Hospital/Clinic) & NPCs x2 (Tailor + Doctor)
+- **Blockers ที่ต้องเคาะ / ตัวเลขที่เปิดไว้จูน:** ตัวคูณของ `E1` ไม่ให้ผู้เล่นเก่าผูกขาดตลาด, การเชื่อมของป่าเข้าวัตถุดิบจำเป็นของฟาร์ม/เมือง (`Q6`), ขอบเขต `E4` (`Q10`); ตัวเลขจูนของ `E5`/โมเดลสรีระมนุษย์ (เกณฑ์ชั่วโมงง่วง `X`, MET/BMR/พื้นความหิว/ตัวคูณ Macronutrients, ค่ารักษา/จำนวนครั้งฟรี, อัตรา Catch-up XP)
 
 ---
 
