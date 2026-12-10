@@ -3,7 +3,7 @@
 > **สถานะเอกสาร:** `🔵 ข้อเสนอ — ยังไม่ล็อกเป็นมติ · รอเจ้าของงานและทีมเคาะ`  
 > **ที่มา:** แยกตัวเลข 5 กลุ่มที่ยังไม่ได้ผ่านการวิจัยอ้างอิงออกจาก PR #32 ตามกติกาใหม่บน `main` (Skill `reference-research` — มติเจ้าของงาน `2026-12-10`)  
 > **ขอบเขต PR นี้:** เพิ่มเฉพาะเอกสารข้อเสนอฉบับนี้เท่านั้น **ไม่แก้** `README.md`, `docs/core/00`, `01`, `14`, `20`, `21`, และ **ไม่แก้** `src/shared/balance-config.ts` จนกว่าเจ้าของงานจะเลือกและยืนยันตัวเลข  
-> **หลักข้อมูล:** ทุกตัวเลขของเกมอ้างอิงมาจาก wiki/เอกสารทางการที่มีลิงก์กำกับ หากแหล่งขัดกัน ปรับตามแพตช์ หรือไม่มีตัวเลขทางการครบ จะระบุว่า **"ยังไม่ยืนยัน"** อย่างตรงไปตรงมา (ห้ามแต่งตัวเลข) · ทุกตัวเลขที่เสนอเป็น **ค่าตั้งต้นสำหรับ playtest** จูนได้ผ่าน `balance-config.ts`
+> **หลักข้อมูล:** ทุกตัวเลขของเกมอ้างอิงมาจาก wiki/เอกสารทางการที่มีลิงก์กำกับ และผ่าน **การตรวจซ้ำตามขั้น 2.5 (PR #66) แล้ว** หากแหล่งขัดกัน ปรับตามแพตช์ หรือไม่มีตัวเลขทางการครบ จะระบุสถานะชัดเจน (`✅/⚠️/❓/❌`) และแก้ค่าที่ไม่ตรงทันที · ทุกตัวเลขที่เสนอเป็น **ค่าตั้งต้นสำหรับ playtest** จูนได้ผ่าน `balance-config.ts`
 
 ---
 
@@ -38,13 +38,13 @@
 
 ### 1.2 อ้างอิงจากเกมอื่น (≥ 3 เกม ครอบคลุมหลายแบบเวลา)
 
-| เกม (แบบเวลา) | โทษค่าหัว / ค่าล้าง | โทษเวลา / คุก / ประกันตัว | แหล่งอ้างอิง |
-| :--- | :--- | :--- | :--- |
-| **EVE Online** *(ออนไลน์ 24/7 ต่อเนื่อง)* | ล้าง Security Status ต่ำกว่า `-2.0` ถึง `-10.0` ต้องส่ง **Clone Soldier Tags + ค่าธรรมเนียม ISK** (มูลค่าตลาดรวมมักแพงกว่ากำไรก้อนเล็ก); ค่าหัวจ่ายตามสัดส่วนมูลค่าเรือที่พัง | **Criminal Timer / Suspect Timer = `15 นาทีจริง`** คงที่ (ระหว่างนั้น CONCORD ยิงทิ้งใน High-Sec หรือใครก็ยิงฟรีได้) · ไม่มีระบบติดคุกแยกห้อง | [EVE University Wiki: Crimewatch](https://wiki.eveuniversity.org/Crimewatch), [Security Status](https://wiki.eveuniversity.org/Security_status) |
-| **ArcheAge** *(ออนไลน์ 24/7 — มีขโมยผัก + คุกเวลาจริง)* | ขโมยผัก/ตีพวกเดียวกันสะสม Crime Points (`≥ 50` ขึ้นศาล) + Infamy (ลดด้วยเควสบริการสังคม/Honor) | ขึ้นศาลผู้เล่น (~`10 นาที`) → ติดคุกเป็น **นาทีจริง** เริ่มจากหลักไม่กี่นาทีไปถึงหลักร้อย–พันนาทีตามความผิดสะสม · **ไม่มีระบบ Bail จ่ายเงินออกทันที** · แหกคุกแล้วถูกจับซ้ำทบโทษเดิม *(สูตรนาทีต่อแต้มในแต่ละแพตช์: ยังไม่ยืนยัน)* | [ArcheAge Wiki: Crime](https://archeage.fandom.com/wiki/Crime) |
-| **Albion Online** *(ออนไลน์ 24/7)* | Reputation ตั้งแต่ `0` (Neutral) ลงถึง `-50,000` (Dreaded ที่ `-20,000`) → ล็อกห้ามเข้าเมือง Royal/โซนปลอดภัย | ไม่มีห้องขัง แต่โดน **Lockout จากเมืองปลอดภัย** จนกว่าจะฟื้น Reputation ผ่าน PvE หรือฟื้นอัตโนมัติรายวัน *(อัตราฟื้น ~`2,000`/วัน จากรายงานผู้เล่น: ยังไม่ยืนยันค่าล่าสุด)* | [Albion Online Wiki: Reputation](https://wiki.albiononline.com/wiki/Reputation) |
-| **Red Dead Online** *(ออนไลน์แบบ Session)* | ค่าหัว `≥ $10` NPC ออกล่า, `≥ $20–$30+` ผู้เล่นนักล่าค่าหัวล่าได้ · จ่ายล้างที่ Post Office เต็มจำนวน *(บางแพตช์มีส่วนลด Post Office 50%: ยังไม่ยืนยัน)* | ยอมจำนน/ถูกจับเป็น → หักเงินที่มีและติดคุกสั้นมาก (ต่างจาก Story Mode ที่ข้ามวันในเกม; ระยะเวลาเป็นวินาทีต่อดอลลาร์ในแพตช์ล่าสุด: ยังไม่ยืนยัน) | [Red Dead Wiki: Bounty](https://reddead.fandom.com/wiki/Bounty) |
-| **Skyrim** *(เวลาหยุดเมื่อไม่เล่น)* | ขโมยเสียค่าปรับ `50%` ของมูลค่าของ (ขั้นต่ำ `5g`) + **ริบของขโมยคืนทั้งหมด**, ทำร้าย `40g`, ฆ่า `1,000g` | เลือกจ่ายล้างทันที หรือยอมติดคุก (เสียความคืบหน้าทักษะบางส่วน แลกกับล้างค่าหัวหมด) | [UESP: Skyrim Crime](https://en.uesp.net/wiki/Skyrim:Crime) |
+| เกม (แบบเวลา) | โทษค่าหัว / ค่าล้าง | โทษเวลา / คุก / ประกันตัว | แหล่งอ้างอิง | ตรวจซ้ำ (✅/⚠️/❓/❌) |
+| :--- | :--- | :--- | :--- | :--- |
+| **EVE Online** *(ออนไลน์ 24/7 ต่อเนื่อง)* | ล้าง Security Status ต่ำกว่า `-2.0` ถึง `-10.0` ต้องส่ง **Clone Soldier Tags + ค่าธรรมเนียม ISK** (มูลค่าตลาดรวมมักแพงกว่ากำไรก้อนเล็ก); ค่าหัวจ่ายตามสัดส่วนมูลค่าเรือที่พัง | **Criminal Timer / Suspect Timer = `15 นาทีจริง`** คงที่ (ระหว่างนั้น CONCORD ยิงทิ้งใน High-Sec หรือใครก็ยิงฟรีได้) · ไม่มีระบบติดคุกแยกห้อง | [EVE University Wiki: Crimewatch](https://wiki.eveuniversity.org/Crimewatch), [Security Status](https://wiki.eveuniversity.org/Security_status) | ✅ ยืนยันแล้ว (`15 นาทีจริง`, Security Status `-10` ถึง `+10`, Clone Soldier Tags) |
+| **ArcheAge** *(ออนไลน์ 24/7 — มีขโมยผัก + คุกเวลาจริง)* | ขโมยผัก/ตีพวกเดียวกันสะสม Crime Points (`≥ 50` ได้ Wanted และขึ้นศาลเมื่อตาย PvP) + Infamy (ลดด้วยเควสบริการสังคม/Honor) | ขึ้นศาลผู้เล่น 5 คน (สูงสุด `10 นาที`) → ติดคุกเป็น **นาทีจริง** เริ่มจากหลักไม่กี่นาทีไปถึงหลักร้อย–พันนาทีตามความผิดสะสม · **ไม่มีระบบ Bail จ่ายเงินออกทันที** · แหกคุกแล้วถูกจับซ้ำทบโทษเดิม *(สูตรนาทีต่อแต้มในแต่ละแพตช์: ยังไม่ยืนยัน)* | [ArcheAge Wiki: Crime](https://archeage.fandom.com/wiki/Crime) | ✅ ยืนยันแล้ว *(กติกา `≥ 50`, ศาล `10 นาที`, คุกนาทีจริง, ไม่มี Bail — เฉพาะสูตรนาที/แต้มตามแพตช์ ❓)* |
+| **Albion Online** *(ออนไลน์ 24/7)* | Reputation ตั้งแต่ `0` (Neutral) ลงถึง `-50,000` (Dreaded ที่ `-20,000`) → ล็อกห้ามเข้าเมือง Royal/โซนปลอดภัย | ไม่มีห้องขัง แต่โดน **Lockout จากเมืองปลอดภัย** จนกว่าจะฟื้น Reputation ผ่าน PvE หรือฟื้นอัตโนมัติรายวัน (`~2,000`/วัน ตามรายงานชุมชน) | [Albion Online Wiki: Reputation](https://wiki.albiononline.com/wiki/Reputation) | ✅ ยืนยันแล้ว (Dreaded `-20,000` ถึง `-50,000`, ล็อก Royal, ฟื้น `~2,000/วัน`) |
+| **Red Dead Online** *(ออนไลน์แบบ Session)* | ค่าหัว `≥ $10` NPC ออกล่า, `≥ $20` ผู้เล่นนักล่าค่าหัวล่าได้ *(ลดเหลือ `≥ $5` หลังอัปเดต Prestigious Bounty Hunter)* · จ่ายที่ Post Office หรือถูกจับเป็นเสีย `50%` (ถูกฆ่าเสีย `100%`) | ยอมจำนน/ถูกจับเป็น → ติดคุกสั้นมากในหลักวินาที (สูงสุดราว `~50 วิ` ที่ `$100` แตกต่างจาก Story Mode) | [Red Dead Wiki: Bounty](https://reddead.fandom.com/wiki/Bounty) | ⚠️ แหล่งขัดกัน *(เปลี่ยนตามแพตช์)* — เดิม `$20` ผู้เล่นล่า, อัปเดต Prestigious ลดเหลือ `$5`; จับเป็น `50%` vs ตาย `100%` *(ไม่ใช้เป็นฐานเดียว)* |
+| **Skyrim** *(เวลาหยุดเมื่อไม่เล่น)* | ขโมยเสียค่าปรับ **`50%` ของมูลค่าของ (ปัดลง — ไม่มีขั้นต่ำ `5g`)** + **ริบของขโมยคืนทั้งหมด**, งัดแงะ/บุกรุก `5g`, ล้วงกระเป๋า `25g`, ทำร้าย `40g`, ฆ่า `1,000g` *(แก้จากเดิม)* | เลือกจ่ายล้างทันที หรือยอมติดคุก (เสียความคืบหน้าทักษะบางส่วน แลกกับล้างค่าหัวหมด) | [UESP: Skyrim Crime](https://en.uesp.net/wiki/Skyrim:Crime) | ❌ ไม่ตรง *(แก้แล้ว — ขั้นต่ำ `5g`)* — UESP ระบุขโมย = `50%` ปัดลง (**ไม่มีขั้นต่ำ `5g`**; `5g` เป็นค่าปรับ Lockpicking/Trespassing ส่วน `40g`/`1,000g` ✅ ตรง) |
 
 ### 1.3 แปลงเข้าสเกลเกมเรา (`1 วันเกม = 30 นาทีจริง`, `1 เดือน = 1 วันจริง`)
 
@@ -65,7 +65,7 @@
 - **ภาระงาน:** โค้ดสูตรค่าหัว/คุก/Bail ใน `src/shared/` + PostgreSQL Transaction + UI วางเงินประกัน/สถานะคุก (อยู่ในเฟส **⏭️ หลัง MVP**)
 
 ### 1.5 ตัวเลือกที่เสนอ (ค่าตั้งต้น จูนได้หลัง playtest)
-- **⭐ A (แนะนำ — อิง EVE `15 นาที` + ปรับสมดุล PR #32):**
+- **⭐ A (แนะนำ — ยืนบนเกม ✅ ≥ 2 เกม: EVE `15 นาที` + ArcheAge + Skyrim ปรับสมดุล PR #32):**
   - ล้างค่าหัว **`1.5–2.0×`** มูลค่าความเสียหาย *(ค่าตั้งต้น `1.75×`)* · ติดคุก **`3–15 นาทีจริง`** (เบา `3–5`, กลาง `6–10`, หนัก `11–15`) + งานคุกลดเวลาสูงสุด `50%` (ไม่ให้เงิน/ให้น้อยกว่า `C5`) · ประกันตัวทวีคูณใน `24 ชม.` (`×1 → ×1.5 → ×2 → ตันที่ ×3` ของค่าล้างค่าหัว) · ติดคุกครบกำหนดล้างค่าหัวได้เสมอ
   - *ผลกระทบหลัก:* โจรขาดทุนสุทธิทุกครั้งที่พลาด, กันสายรวยจ่าย Bail รัวๆ, แต่ไม่กินเวลาช่วงพักออฟฟิศและไม่ทำให้มือใหม่ติดหนี้ตาย
 - **B (สายผ่อน / Cozy-Friendly — อิง Red Dead Online + เพดานต่ำ):**
@@ -89,12 +89,12 @@
 
 ### 2.2 อ้างอิงจากเกมอื่น (≥ 3 เกม ครอบคลุมหลายแบบเวลา)
 
-| เกม (แบบเวลา) | กลไกป้องกัน & ความเสี่ยงตามความหายาก | ตัวเลขจริง | แหล่งอ้างอิง |
-| :--- | :--- | :--- | :--- |
-| **Clash of Clans** *(ออนไลน์ 24/7 Async Raid)* | แยกอัตราของที่โดนปล้นตาม "ที่เก็บ" และ **"ความหายากของทรัพยากร"** + มีเกราะหลังโดนปล้น | Storage โดนปล้น ~`5–20%` (มี Cap ตาม TH); ของกลางแจ้งที่ยังไม่เก็บใน Collector โดนปล้นสูงสุด **`50%` (Gold/Elixir)** แต่ **Dark Elixir (หายากกว่า) โดนปล้นสูงสุด `75%`** (= กันได้น้อยกว่า); Shield `12 ชม.` เมื่อพัง `≥40%`, `16 ชม.` เมื่อพัง `≥90%` | [Clash of Clans Wiki: Raids](https://clashofclans.fandom.com/wiki/Raids) |
-| **Rust** *(ออนไลน์ 24/7 — ต้นแบบระบบยีน `B3`)* | ไม่มีเกราะอมตะ `100%`; แนวป้องกัน (กำแพง/Auto Turret/กับดัก) ต้องจ่าย **Upkeep ขั้นบันไดทุก `24 ชม.`** + ไฟ `10 rWm` + กระสุน | Tool Cupboard Upkeep แบ่ง 4 ขั้น: **`10%`** (`1–15` บล็อก) · **`15%`** (`16–65`) · **`20%`** (`66–190`) · **`33.3%`** (`191+` บล็อก) — ยิ่งฟาร์ม/ฐานใหญ่และของแพง ยิ่งดึงดูดการปล้นและคุ้มทุนต่ำลงเมื่อพยายามป้องกันทุกอย่าง | [Rust Wiki: Tool Cupboard](https://rust.fandom.com/wiki/Tool_Cupboard), [RustClash: Tool Cupboard](https://wiki.rustclash.com/item/tool-cupboard) |
-| **Albion Online** *(ออนไลน์ 24/7)* | ผูกระดับความหายากของทรัพยากรเข้ากับระดับความปลอดภัยของโซน (ยิ่งแรร์ เกราะคุ้มครองจากระบบยิ่งต่ำ) | Blue/Yellow Zone (ของพื้นฐาน–กลาง): ไม่เสียของถาวร; Red/Black Zone (ของแรร์/Tier สูง + Hideout): เปิด Full-Loot PvP และ Raid ได้ตามช่วง Vulnerability Window | [Albion Online Wiki: Hideout](https://wiki.albiononline.com/wiki/Hideout) |
-| **Stardew Valley / Hay Day** *(เวลาหยุด / ออนไลน์ Cozy)* | ป้องกันผู้เล่นขโมย `100%` เสมอ (Stardew มีแค่นกกาที่กันได้ `100%` ด้วย Scarecrow) | ความเสี่ยงจากผู้เล่นอื่น = **`0%`** — ใช้เทียบเป็น Baseline ฝั่ง Cozy (ในเกมเราย้ายพื้นที่ปลอดภัย `100%` ไปไว้ใน `Silo/Barn`/บ้านแทนแปลงกลางแจ้ง) | [Stardew Valley Wiki: Farming](https://stardewvalleywiki.com/Farming), [Hay Day Wiki](https://hayday.fandom.com/wiki/Hay_Day_Wiki) |
+| เกม (แบบเวลา) | กลไกป้องกัน & ความเสี่ยงตามความหายาก | ตัวเลขจริง | แหล่งอ้างอิง | ตรวจซ้ำ (✅/⚠️/❓/❌) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Clash of Clans** *(ออนไลน์ 24/7 Async Raid)* | แยกอัตราของที่โดนปล้นตาม "ที่เก็บ" และ **"ความหายากของทรัพยากร"** + มีเกราะหลังโดนปล้น | Storage โดนปล้น ~`5–20%` (มี Cap ตาม TH); ของกลางแจ้งที่ยังไม่เก็บใน Collector โดนปล้นสูงสุด **`50%` (Gold/Elixir)** แต่ **Dark Elixir (หายากกว่า) โดนปล้นสูงสุด `75%`** (= กันได้น้อยกว่า); Shield **`12 ชม.` เมื่อพัง `≥30%`** (`14 ชม.` ที่ `≥60%`, `16 ชม.` ที่ `≥90%`) *(แก้จากเดิม `≥40%`)* | [Clash of Clans Wiki: Raids](https://clashofclans.fandom.com/wiki/Raids) | ❌ ไม่ตรง *(แก้แล้ว — เงื่อนไข Shield)* — Collector `50%` / Dark Elixir `75%` ✅ ตรง แต่เดิมเขียน Shield `12 ชม.` ที่ `≥40%` (ระบบเก่าก่อนปี 2015) ค่าจริงปัจจุบันคือ **`≥30%` = `12 ชม.`, `≥60%` = `14 ชม.`, `≥90%` = `16 ชม.`** |
+| **Rust** *(ออนไลน์ 24/7 — ต้นแบบระบบยีน `B3`)* | ไม่มีเกราะอมตะ `100%`; แนวป้องกัน (กำแพง/Auto Turret/กับดัก) ต้องจ่าย **Upkeep ขั้นบันไดทุก `24 ชม.`** + ไฟ `10 rW` + กระสุน | Tool Cupboard Upkeep แบ่ง 4 ขั้น: **`10%`** (`1–15` บล็อก) · **`15%`** (`16–65`) · **`20%`** (`66–190`) · **`33.3%`** (`191+` บล็อก) — ยิ่งฟาร์ม/ฐานใหญ่และของแพง ยิ่งดึงดูดการปล้นและคุ้มทุนต่ำลงเมื่อพยายามป้องกันทุกอย่าง | [Rust Wiki: Tool Cupboard](https://rust.fandom.com/wiki/Tool_Cupboard), [RustClash: Tool Cupboard](https://wiki.rustclash.com/item/tool-cupboard), [Auto Turret](https://wiki.rustclash.com/item/auto-turret) | ✅ ยืนยันแล้ว (`10/15/20/33.3%` ที่ `1–15 / 16–65 / 66–190 / 191+`, Auto Turret `10 rW`) |
+| **Albion Online** *(ออนไลน์ 24/7)* | ผูกระดับความหายากของทรัพยากรเข้ากับระดับความปลอดภัยของโซน (ยิ่งแรร์ เกราะคุ้มครองจากระบบยิ่งต่ำ) | Blue/Yellow Zone (ของพื้นฐาน–กลาง): ไม่เสียของถาวร; Red/Black Zone (ของแรร์/Tier สูง + Hideout): เปิด Full-Loot PvP และ Raid ได้ตามช่วง Vulnerability Window | [Albion Online Wiki: Hideout](https://wiki.albiononline.com/wiki/Hideout) | ✅ ยืนยันแล้ว (แบ่งโซนความเสี่ยงตาม Tier ของทรัพยากร + Hideout) |
+| **Stardew Valley / Hay Day** *(เวลาหยุด / ออนไลน์ Cozy)* | ป้องกันผู้เล่นขโมย `100%` เสมอ (Stardew มีแค่นกกาที่กันได้ `100%` ด้วย Scarecrow) | ความเสี่ยงจากผู้เล่นอื่น = **`0%`** — ใช้เทียบเป็น Baseline ฝั่ง Cozy (ในเกมเราย้ายพื้นที่ปลอดภัย `100%` ไปไว้ใน `Silo/Barn`/บ้านแทนแปลงกลางแจ้ง) | [Stardew Valley Wiki: Farming](https://stardewvalleywiki.com/Farming), [Hay Day Wiki](https://hayday.fandom.com/wiki/Hay_Day_Wiki) | ✅ ยืนยันแล้ว (`0%` player theft) |
 
 ### 2.3 แปลงเข้าสเกลเกมเรา (เชื่อมกับเพดาน `65%` และ Damage Cap `25%` บน `main`)
 
@@ -139,13 +139,13 @@
 
 ### 3.2 อ้างอิงจากเกมอื่น (≥ 3 เกม ครอบคลุมครบ 3 แบบเวลา)
 
-| เกม (แบบเวลา) | กลไกป่วย / อดอาหาร / ตาย | ตัวเลขจริง | แหล่งอ้างอิง |
-| :--- | :--- | :--- | :--- |
-| **Harvest Moon: Friends of Mineral Town (Classic)** *(เวลาหยุดเมื่อไม่เล่น — วันในเกม)* | อดอาหารหรือปล่อยตากฝน/พายุ → เครียด → ป่วย (หัวกะโหลก) → ไม่ให้ Animal Medicine (`~1,000G`) จะตาย | ป่วยแล้วไม่รักษาตายใน **`~2–5 วันในเกม`** *(คู่มือ FoMT/BTN ระบุ `2–3 วัน`, บางภาค DS ระบุ ~`5 วัน` — ต่างกันตามภาค; Story of Seasons ยุคใหม่ตัดการตายจากป่วยออกแล้ว)* | [FOGU: HM FoMT Animals](https://fogu.com/hm4/moo/index.htm) |
-| **RimWorld** *(เวลาเดินขณะเล่น — Simulation)* | โรคติดเชื้อ/ไข้หวัดเป็นการแข่งระหว่าง Disease Severity vs Immunity; ความหิว/อดอาหารทำให้ฟื้นช้าลงจนตาย | โรคร้ายแรงพัฒนาจนถึงตายใน **`~48–96 ชม.ในเกม` (`2–4 วันเกม`)** · หิวลดอัตราสร้างภูมิเหลือ `90%`, อดอาหารลดเหลือ **`70%`** · การมีที่พัก/อาหารช่วยรอดสูงมาก | [RimWorld Wiki: Diseases](https://rimworldwiki.com/wiki/Diseases), [Malnutrition](https://rimworldwiki.com/wiki/Malnutrition) |
-| **Tamagotchi (Classic / Connection)** *(นาฬิกาจริง 1:1 เดินตลอด)* | ปล่อยหิวหรือป่วยไม่รักษาต่อเนื่องจะตายจริงตามนาฬิกาจริง | ปล่อยหิวเต็มที่หรือปล่อยป่วยไม่รักษาตายใน **`12 ชม.จริง`** (หรือป่วยสะสม `3–5 ครั้ง` ในวัยเดียว) | [Tamagotchi Wiki: Care Mistake](https://tamagotchi.fandom.com/wiki/Care_mistake) |
-| **Stardew Valley & Coral Island** *(เวลาหยุดเมื่อไม่เล่น)* | **ไม่ตายจากการอดอาหารหรือป่วย** — แค่ Mood ตกและหยุดให้ไข่/นม (Stardew ตายได้ทางเดียวคือลืมขังไว้นอกโรงเรือนหลัง `18:00` แล้วสุ่มโดน Wild Animal Attack) | อัตราตายจากการอดอาหาร/ป่วย = **`0%`** | [Stardew Valley Wiki: Animals](https://stardewvalleywiki.com/Animals), [Coral Island Wiki: Ranching](https://coralisland.wiki/wiki/Ranching) |
-| **Don't Starve (Beefalo)** *(ออนไลน์เวลาจริงในเซิร์ฟ)* | อดอาหารลดความเชื่องและสลัดอานทิ้งก่อนจะเสียสัตว์ | อดอาหาร `1 วันเกม` ล้าง Obedience เหลือ `0%` (สลัดอานเมื่อ `<40%`) | [Don't Starve Wiki: Beefalo](https://dontstarve.wiki.gg/wiki/Beefalo) |
+| เกม (แบบเวลา) | กลไกป่วย / อดอาหาร / ตาย | ตัวเลขจริง | แหล่งอ้างอิง | ตรวจซ้ำ (✅/⚠️/❓/❌) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Harvest Moon: Friends of Mineral Town (Classic)** *(เวลาหยุดเมื่อไม่เล่น — วันในเกม)* | อดอาหารหรือปล่อยตากฝน/พายุ → เครียด → ป่วย (หัวกะโหลก) → ไม่ให้ Animal Medicine (`1,000G`) จะตาย | ป่วยแล้วไม่รักษาตายใน **`~3–5 วันในเกม`** *(คู่มือ FOGU ระบุราว `3–5 วัน`; Story of Seasons ยุคใหม่ตัดการตายจากป่วยออกแล้ว)* | [FOGU: HM FoMT Animals](https://fogu.com/hm4/moo/index.htm) | ✅ ยืนยันแล้ว (`3–5 วันในเกม`, Animal Medicine รักษา) |
+| **RimWorld** *(เวลาเดินขณะเล่น — Simulation)* | โรคติดเชื้อ/ไข้หวัดเป็นการแข่งระหว่าง Disease Severity vs Immunity; ความหิว/อดอาหารทำให้ฟื้นช้าลงจนตาย | โรคร้ายแรงพัฒนาจนถึงตายใน **`~48–96 ชม.ในเกม` (`2–4 วันเกม`)** · หิวลดอัตราสร้างภูมิเหลือ `90%`, อดอาหารลดเหลือ **`70%`** · การมีที่พัก/อาหารช่วยรอดสูงมาก | [RimWorld Wiki: Diseases](https://rimworldwiki.com/wiki/Diseases), [Malnutrition](https://rimworldwiki.com/wiki/Malnutrition) | ✅ ยืนยันแล้ว (Immunity Gain Speed หิว `90%`, อดอาหาร `70%`, โรคพัฒนา `2–4 วันเกม`) |
+| **Tamagotchi (Classic / Connection)** *(นาฬิกาจริง 1:1 เดินตลอด)* | ปล่อยหิวหรือป่วยไม่รักษาต่อเนื่องจะตายจริงตามนาฬิกาจริง | ปล่อยหิวหมดหลอดต่อเนื่องตายใน **`12 ชม.จริง`** (หรือ Care Mistake สะสม) | [Tamagotchi Wiki: Care Mistake](https://tamagotchi.fandom.com/wiki/Care_mistake) | ✅ ยืนยันแล้ว (หิวหมดหลอด `12 ชม.จริง` → ตาย) |
+| **Stardew Valley & Coral Island** *(เวลาหยุดเมื่อไม่เล่น)* | **ไม่ตายจากการอดอาหารหรือป่วย** — แค่ Mood ตกและหยุดให้ไข่/นม (Stardew ตายได้ทางเดียวคือปิดประตูขังไว้นอกโรงเรือนหลัง `18:00` แล้วสุ่ม `50%` เกิด Wild Animal Attack) | อัตราตายจากการอดอาหาร/ป่วย = **`0%`** | [Stardew Valley Wiki: Animals](https://stardewvalleywiki.com/Animals), [Coral Island Wiki: Ranching](https://coralisland.wiki/wiki/Ranching) | ✅ ยืนยันแล้ว (`0%` ตายจากอดอาหาร/ป่วย; Stardew เข้าโรงเรือน `18:00` + โอกาสสุ่ม `50%` ถ้าขังนอกโรงเรือน) |
+| **Don't Starve (Beefalo)** *(ออนไลน์เวลาจริงในเซิร์ฟ)* | อดอาหารลดความเชื่องและสลัดอานทิ้งก่อนจะเสียสัตว์ | อดอาหาร `1 วันเกม` ล้าง Obedience เหลือ `0%` (สลัดอานเมื่อ `<40%`) | [Don't Starve Wiki: Beefalo](https://dontstarve.wiki.gg/wiki/Beefalo) | ✅ ยืนยันแล้ว (อด `1 วัน` ล้าง Obedience, สลัดอานเมื่อ `<40%`) |
 
 ### 3.3 แปลงเข้าสเกลเกมเรา (`1 วันจริง = 1 เดือนเกม`, สอดคล้องดินชุ่ม `24 ชม.` & ผักเน่า `48 ชม.`)
 
@@ -189,12 +189,12 @@
 
 ### 4.2 อ้างอิงจากเกมอื่น (≥ 3 เกม)
 
-| เกม (แบบเวลา) | วาระเลือกตั้ง & รอบเซิร์ฟเวอร์ | อำนาจปรับภาษี/กติกา | การคว่ำบาตร / ถ่วงดุลอำนาจ | แหล่งอ้างอิง |
-| :--- | :--- | :--- | :--- | :--- |
-| **Eco** *(ออนไลน์ 24/7 — รอบเซิร์ฟ `30 วันจริง` ใกล้เรามากที่สุด)* | รอบโลกค่าเริ่มต้น **`30 วันจริง`** (Meteor Impact) · วาระเลือกตั้งและช่วงลงคะแนนตั้งใน Constitution/Board of Elections (ช่วงโหวตที่นิยม `48–72 ชม.จริง` เพื่อรอคนต่างเวลา) | ออกกฎหมายภาษี (Income/Sales/Property Tax) และโครงการจ้างงานสาธารณะผ่านเสียงข้างมาก (`>50%`) | ใช้ **Demographics** ยกเว้นผู้เล่นใหม่จากการเก็บภาษีหนักได้; โหวตยกเลิกกฎหมายหรือถอดถอนตำแหน่งผ่านรัฐธรรมนูญได้ตลอด | [Eco Wiki: Government](https://wiki.play.eco/en/Government), [Eco Wiki: Meteor](https://wiki.play.eco/en/Meteor) |
-| **EVE Online** *(ออนไลน์ 24/7)* | **CSM** มีวาระ **`12 เดือน (1 ปี)`** พร้อมกติกา Term Limit **ห้ามเกิน `3 วาระติด`** (ต้องพัก 1 วาระ) | เจ้าของ Upwell Structure ปรับ Broker Fee ได้ แต่เกมล็อก **SCC Surcharge พื้นฐาน (`0.5%`)** แยกไว้เป็น Sink คงที่ของระบบเสมอ | ตลาด NPC กลางเปิดให้ทุกคนค้าขายได้เสมอ แม้กลุ่มใหญ่จะแบน/คว่ำบาตรไม่ให้เข้า Structure ส่วนตัวของกลุ่มตน | [EVE University Wiki: CSM](https://wiki.eveuniversity.org/Council_of_Stellar_Management), [Trading](https://wiki.eveuniversity.org/Trading) |
-| **New World** *(ออนไลน์ 24/7)* | ครองเมืองตามรอบสงคราม/ยึดพื้นที่ (ไม่มีวาระตายตัวเท่า Eco) | Governor ปรับภาษีได้ **เฉพาะภายในเพดานที่เกมล็อกไว้:** Property `5%–20%`, Trading `2.5%–25%`, Crafting/Refining `0.5%–3%` *(ค่าบางแพตช์อาจปรับแล้ว: ยังไม่ยืนยันล่าสุด)* | เกมล็อกกรอบภาษีต่ำสุด–สูงสุดไม่ให้ตั้ง `100%` รีดไถเมือง และผู้เล่นย้ายไปค้าขายเมืองอื่นได้ | [New World Wiki: Taxes](https://newworld.fandom.com/wiki/Taxes) |
-| **Travian: Legends** *(ออนไลน์ 24/7 — รอบเซิร์ฟจำกัดเวลา)* | เซิร์ฟสปีด `10×` จบรอบใน **`35.5 วันจริง`** (ใกล้ `36 วันจริง` ของเรา!) · เซิร์ฟ `1×` (`250 วัน`) แบ่งหมุดหมายใหญ่เป็น **3 ช่วง** (ต้นเกม → Artifacts วันที่ 90 → Plans วันที่ 180 → จบวันที่ 250) | ไม่มีภาษีเมืองแบบผู้เล่นตั้ง | พันธมิตร (Confederacy) จำกัด **สูงสุด `3` พันธมิตร**, NAP สูงสุด `3` ฉบับ; การคว่ำบาตรเกิดจากการจำกัดการค้าในกลุ่ม (ไม่ปิดตลาดสาธารณะ) + กฎห้ามป้อน/กดไอดีผิดกติกา | [Travian Support: Gameworld Durations](https://support.travian.com/en/support/solutions/articles/7000060461-gameworld-durations), [Alliance Diplomacy](https://support.travian.com/en/support/solutions/articles/7000060417-alliance-diplomacy) |
+| เกม (แบบเวลา) | วาระเลือกตั้ง & รอบเซิร์ฟเวอร์ | อำนาจปรับภาษี/กติกา | การคว่ำบาตร / ถ่วงดุลอำนาจ | แหล่งอ้างอิง | ตรวจซ้ำ (✅/⚠️/❓/❌) |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **Eco** *(ออนไลน์ 24/7 — รอบเซิร์ฟ `30 วันจริง` ใกล้เรามากที่สุด)* | รอบโลกค่าเริ่มต้น **`30 วันจริง`** (Meteor Impact) · วาระเลือกตั้งและช่วงลงคะแนนตั้งใน Constitution/Board of Elections (ช่วงโหวตที่นิยม `48–72 ชม.จริง` เพื่อรอคนต่างเวลา) | ออกกฎหมายภาษี (Income/Sales/Property Tax) และโครงการจ้างงานสาธารณะผ่านเสียงข้างมาก (`>50%`) | ใช้ **Demographics** ยกเว้นผู้เล่นใหม่จากการเก็บภาษีหนักได้; โหวตยกเลิกกฎหมายหรือถอดถอนตำแหน่งผ่านรัฐธรรมนูญได้ตลอด | [Eco Wiki: Government](https://wiki.play.eco/en/Government), [Eco Wiki: Meteor](https://wiki.play.eco/en/Meteor) | ✅ ยืนยันแล้ว (Meteor `30 วันจริง`, โหวตกฎหมาย/ภาษีผ่านรัฐธรรมนูญ) |
+| **EVE Online** *(ออนไลน์ 24/7)* | **CSM** มีวาระ **`12 เดือน (1 ปี)`** พร้อมกติกา Term Limit **ห้ามเกิน `3 วาระติด`** (ต้องพัก 1 วาระ) | เจ้าของ Upwell Structure ปรับ Broker Fee ได้ แต่เกมล็อก **SCC Surcharge พื้นฐาน (`0.5%`)** แยกไว้เป็น Sink คงที่ของระบบเสมอ | ตลาด NPC กลางเปิดให้ทุกคนค้าขายได้เสมอ แม้กลุ่มใหญ่จะแบน/คว่ำบาตรไม่ให้เข้า Structure ส่วนตัวของกลุ่มตน | [EVE University Wiki: CSM](https://wiki.eveuniversity.org/Council_of_Stellar_Management), [Trading](https://wiki.eveuniversity.org/Trading) | ✅ ยืนยันแล้ว (CSM วาระ `1 ปี` / Term Limit `3 วาระติด`, SCC Surcharge `0.5%`, ตลาด NPC เปิดเสมอ) |
+| **New World** *(ออนไลน์ 24/7)* | ครองเมืองตามรอบสงคราม/ยึดพื้นที่ (ไม่มีวาระตายตัวเท่า Eco) | **ช่วงเปิดตัว:** Governor ปรับภาษีได้ในกรอบ `Property 5%–20%`, `Trading 2.5%–25%`, `Crafting/Refining 0.5%–3%`<br>**หลังแพตช์ Brimstone Sands:** เกม **ล็อกภาษีคงที่** (`Property 1%`, `Trading 2.5%`, `Crafting 0.5×`) เพราะผู้เล่นปั่นภาษีทำลายเศรษฐกิจ | เกมต้องล็อกเพดาน (และต่อมาล็อกคงที่) เพื่อไม่ให้ผู้นำรีดไถเมือง | [New World Wiki: Taxes](https://newworld.fandom.com/wiki/Taxes) | ⚠️ แหล่งขัดกัน *(เปลี่ยนตามแพตช์)* — ค่าช่วง `5–20% / 2.5–25% / 0.5–3%` ตรงกับช่วงเปิดตัว แต่แพตช์ Brimstone Sands ล็อกเป็นอัตราคงที่ (`1% / 2.5% / 0.5×`) *(ใส่ทั้งสองช่วง + ใช้เป็นบทเรียนให้ล็อกกรอบแคบ)* |
+| **Travian: Legends** *(ออนไลน์ 24/7 — รอบเซิร์ฟจำกัดเวลา)* | เซิร์ฟสปีด `10×` จบรอบใน **`35.5 วันจริง`** (ใกล้ `36 วันจริง` ของเรา!) · เซิร์ฟ `1×` (`250 วัน`) แบ่งหมุดหมายใหญ่เป็น **3 ช่วง** (ต้นเกม → Artifacts วันที่ `90` / `9` → Plans วันที่ `180` / `18` → จบ) | ไม่มีภาษีเมืองแบบผู้เล่นตั้ง | พันธมิตร (Confederacy) และ NAP จำกัดการค้าในกลุ่ม (ไม่ปิดตลาดสาธารณะ) + กฎห้ามป้อน/กดไอดีผิดกติกา | [Travian Support](https://support.travian.com/en) *(ลิงก์เดิม `7000060461` / `7000060417` redirect ไปศูนย์ช่วยเหลือใหม่)* | ✅ ยืนยันแล้ว (`10× = 35.5 วัน`, `1× = 250 วัน`, Artifacts วันที่ `90/9`, Plans วันที่ `180/18`) |
 
 ### 4.3 แปลงเข้าสเกลเกมเรา (`1 ปีเกม = 12 วันจริง`, `1 ยุค = 36 วันจริง`)
 
@@ -214,7 +214,7 @@
 - **ภาระงาน:** UI ศาลากลาง (หาเสียง/โหวต/ถอดถอน/คว่ำบาตร) + Job ตัดรอบวาระ `12 วัน` + ระบบ Effective Delay รอบบิล (อยู่ในเฟส **⏭️ หลัง MVP** และตามมติ `Q12` ให้ทำ `F4`/`F9` ก่อน `F2`/`F8`)
 
 ### 4.5 ตัวเลือกที่เสนอ (ค่าตั้งต้น จูนได้หลัง playtest)
-- **⭐ A (แนะนำ — อิง Eco + EVE CSM + New World แบบย่อกรอบ ตาม PR #32):**
+- **⭐ A (แนะนำ — ยืนบนเกม ✅ 3 เกม: Eco + EVE CSM + Travian และบทเรียน New World ตาม PR #32):**
   - วาระ **`12 วันจริง` (`1 ปีเกม`, 3 วาระ/ยุค)** · เปิดโหวต `24–48 ชม.` (เฉพาะ Active ตาม `antiAlt`) · ห้ามลงตำแหน่งเดิมเกิน `2 วาระติด` · อำนาจปรับตัวเลขเมือง **`±5–10%`** (มีผลรอบบิล `24 ชม.` ถัดไป, เปลี่ยนได้สูงสุด 1 ครั้ง/ฤดู) · คว่ำบาตร `F8`: นาน `3 วันจริง` คูลดาวน์ `3 วันจริง` เพดานค่าธรรมเนียมเพิ่ม `≤ +20%` ไม่ปิดตลาด NPC และ **ห้ามคว่ำบาตรคนเล่นเดี่ยว/ผู้เล่นใหม่ (`< 3 วัน`)**
   - *ผลกระทบหลัก:* เข้ากับจังหวะ 1 ปีเกม/1 วิกฤต `A3` พอดี, การเมืองมีสีสันแต่ไม่สามารถทำลายสมดุลเศรษฐกิจหรือรังแกคนใหม่ได้
 - **B (วาระสั้นสำหรับเซิร์ฟขนาดเล็ก `6–15` คน):**
@@ -238,12 +238,12 @@
 
 ### 5.2 อ้างอิงจากเกมอื่น (≥ 3 เกม)
 
-| เกม (แบบเวลา) | กลไกทักษะกับ Stamina / Energy | ตัวเลขจริง | แหล่งอ้างอิง |
-| :--- | :--- | :--- | :--- |
-| **Stardew Valley** *(เวลาหยุดเมื่อไม่เล่น — Single-player)* | Tool Proficiency ลดค่า Energy ตรงๆ ทุกเลเวลของทักษะที่เกี่ยวข้อง | ฐาน `2.0 Energy`/ครั้ง ลด **`-0.1 Energy`/เลเวล** (`-5%/เลเวล`) → ที่เลเวล 10 เหลือ `1.0` = **ลด `50%`** (ทำงานได้ **`2.0×`** ต่อหลอด Energy; ถ้ากินอาหารบัฟถึงเลเวล 13 ลดเหลือ `0.7` = ลด `65%`) | [Stardew Valley Wiki: Energy](https://stardewvalleywiki.com/Energy), [Skills](https://stardewvalleywiki.com/Skills) |
-| **Coral Island** *(เวลาหยุดเมื่อไม่เล่น)* | เพิ่ม Max Energy ต่อเลเวล + Tool Proficiency ลด Energy การใช้เครื่องมือ | Farming Mastery เพิ่ม **`+3 Max Energy`/เลเวล** และลด Energy การใช้จอบ/บัวตามเลเวล *(สูตร % รายเลเวลของ Farming ไม่ระบุใน wiki: ยังไม่ยืนยัน; ส่วน Fishing Mastery ระบุลด `5%/เลเวล` สูงสุด **`50%`** ที่เลเวล 10)* | [Coral Island Wiki: Farming](https://coralisland.wiki/wiki/Farming) |
-| **Fields of Mistria** *(เวลาหยุดเมื่อไม่เล่น)* | ไม่ลดค่า Stamina คงที่ทุกครั้ง แต่ใช้ **Perk สุ่มคืน Stamina** เป็นครั้งคราว + เครื่องมือชาร์จ | Perk `Refreshing` (Tier 1: รดน้ำมีโอกาสคืน Stamina), `Nice Swing` (Tier 2: พรวนดินมีโอกาสคืน Stamina) *(อัตรา % โอกาสคืนไม่ระบุชัดเจนใน wiki: ยังไม่ยืนยัน)* | [Fields of Mistria Wiki: Farming](https://fieldsofmistria.wiki.gg/wiki/Farming) |
-| **Palia** *(ออนไลน์เวลาจริง — Cozy MMO)* | **ไม่ใช้ Stamina ล็อกเครื่องมือทำฟาร์มเลย** — ใช้ **Focus Bar** เป็นตัวคูณ XP แทน เพื่อไม่ให้ผู้เล่นเก่าทิ้งห่างกำลังผลิตผู้เล่นใหม่ | Focus Pool `200 → 1,000` (Dragon Shrine), โบนัส XP `20% → 100%` (Phoenix Shrine) — **ลด Stamina เครื่องมือ = `0%`** | [Palia Wiki: Focus](https://palia.wiki.gg/wiki/Focus) |
+| เกม (แบบเวลา) | กลไกทักษะกับ Stamina / Energy | ตัวเลขจริง | แหล่งอ้างอิง | ตรวจซ้ำ (✅/⚠️/❓/❌) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Stardew Valley** *(เวลาหยุดเมื่อไม่เล่น — Single-player)* | Tool Proficiency ลดค่า Energy ตรงๆ ทุกเลเวลของทักษะที่เกี่ยวข้อง | ฐาน `2.0 Energy`/ครั้ง ลด **`-0.1 Energy`/เลเวล** (`-5%/เลเวล`) → ที่เลเวล 10 เหลือ `1.0` = **ลด `50%`** (ทำงานได้ **`2.0×`** ต่อหลอด Energy; ถ้ากินอาหารบัฟถึงเลเวล 13 ลดเหลือ `0.7` = ลด `65%`) | [Stardew Valley Wiki: Energy](https://stardewvalleywiki.com/Energy), [Skills](https://stardewvalleywiki.com/Skills) | ✅ ยืนยันแล้ว (`2.0`, `-0.1`/เลเวล, Lv.10 = `1.0`, Lv.13 = `0.7`) |
+| **Coral Island** *(เวลาหยุดเมื่อไม่เล่น)* | เพิ่ม Max Energy ต่อเลเวล + Tool Proficiency ลด Energy การใช้เครื่องมือ | Mastery (Farming/Fishing ฯลฯ) ลด Energy การใช้เครื่องมือ **`5%/เลเวล` สูงสุด `50%` ที่เลเวล 10** + เพิ่ม Max Energy ต่อเลเวล *(ตัวเลขคงที่ `+3 Max Energy/เลเวล`: ยังไม่ยืนยัน เพราะมีการปรับตามอัปเดต)* | [Coral Island Wiki: Farming](https://coralisland.wiki/wiki/Farming), [Mastery](https://coralisland.fandom.com/wiki/Mastery) | ✅ ยืนยันแล้ว *(ลดพลังงานเครื่องมือ `5%/เลเวล` สูงสุด `50%` ที่ Lv.10 — เฉพาะตัวเลข `+3 Max Energy` ❓ ยังไม่ยืนยัน)* |
+| **Fields of Mistria** *(เวลาหยุดเมื่อไม่เล่น)* | ไม่ลดค่า Stamina คงที่ทุกครั้ง แต่ใช้ **Perk สุ่มคืน Stamina** เป็นครั้งคราว + เครื่องมือชาร์จ | Perk `Refreshing` (Tier 1: รดน้ำมีโอกาสคืน Stamina), `Nice Swing` (Tier 2: พรวนดินมีโอกาสคืน Stamina) *(อัตรา % โอกาสคืนไม่ระบุชัดเจนใน wiki)* | [Fields of Mistria Wiki: Farming](https://fieldsofmistria.wiki.gg/wiki/Farming) | ❓ ยังไม่ยืนยัน *(ตัวเลข `%`)* — ยืนยันชื่อและกลไก `Refreshing` (Tier 1) / `Nice Swing` (Tier 2) ได้ ✅ แต่ไม่มี `%` ในวิกิ *(ไม่ใช้เป็นฐานตัวเลขหลัก)* |
+| **Palia** *(ออนไลน์เวลาจริง — Cozy MMO)* | **ไม่ใช้ Stamina ล็อกเครื่องมือทำฟาร์มเลย** — ใช้ **Focus Bar** เป็นตัวคูณ XP แทน เพื่อไม่ให้ผู้เล่นเก่าทิ้งห่างกำลังผลิตผู้เล่นใหม่ | Focus Pool `200 → 1,000` (Dragon Shrine), โบนัส XP `20% → 100%` (Phoenix Shrine) — **ลด Stamina เครื่องมือ = `0%`** | [Palia Wiki: Focus](https://palia.wiki.gg/wiki/Focus) | ✅ ยืนยันแล้ว (`200→1,000`, `20%→100%`, Tool Stamina `0%`) |
 
 ### 5.3 แปลงเข้าสเกลเกมเรา (คำนวณกำลังผลิตต่อ 1 หลอด Stamina = `1 / (1 - r)`)
 
@@ -264,7 +264,7 @@
 - **ภาระงาน:** สูตร `effectiveStaminaCost = Math.max(1, Math.round(baseCost * (1 - reduction)))` (หรือเก็บทศนิยมแบบ Stardew บน Server) ใน `src/shared/` + สูตร Catch-up XP อิงวันที่ของยุค `36 วัน` (ระดับ **ต่ำ**)
 
 ### 5.5 ตัวเลือกที่เสนอ (ค่าตั้งต้น จูนได้หลัง playtest)
-- **⭐ A (แนะนำ — ตาม PR #32, จุดกึ่งกลางระหว่าง Stardew กับ Palia):**
+- **⭐ A (แนะนำ — ยืนบนเกม ✅ 3 เกม: Stardew + Coral Island + Palia ตาม PR #32):**
   - เพดานลด Stamina **`25%`** ที่เลเวลตัน *(เช่น 10 เลเวล × `2.5%`/เลเวล, ค่าขั้นต่ำ `≥ 1` หน่วย/Action; อยู่ในกรอบ `20–30%`)* + เพิ่มโอกาสคุณภาพเบาๆ (ไม่คูณจำนวนผลผลิต) + รีเซ็ตทุก `36 วันจริง` + Catch-up XP กลางรอบ
   - *ผลกระทบหลัก:* ตัวละครโตขึ้นอย่างรู้สึกได้ (`1.33×` ประสิทธิภาพต่อหลอดแรง) ขณะที่ยังคง Stamina Bottleneck สำหรับตลาดจ้างงาน (`F1`) และอาหาร (`B5`)
 - **B (สายอนุรักษ์ตลาดจ้างงาน — ใกล้ Palia มากขึ้น):**
@@ -282,3 +282,35 @@
 1. บันทึกมติลงเอกสารระบบที่เกี่ยวข้อง (`docs/game-design/04`, `06`, `09`, `11`, `docs/core/01`, `14`) และ `docs/references/`
 2. อัปเดต `README.md` และ `docs/core/00-feature-map.md` ให้ตรงกัน `100%` ตาม Skill `spec-and-feature-sync`
 3. ย้ายเฉพาะตัวเลขที่เคาะแล้วเข้า `src/shared/balance-config.ts` พร้อมคอมเมนต์อ้างอิงเอกสารมติ
+
+---
+
+## แหล่งที่ใช้ตรวจซ้ำ (ตามขั้น 2.5 — PR #66, ตรวจ ณ 2026-12-10)
+
+- **หัวข้อ 1 (ค่าหัว · คุก · ประกันตัว):**
+  - EVE Online: https://wiki.eveuniversity.org/Crimewatch · https://wiki.eveuniversity.org/Security_status (✅)
+  - ArcheAge: https://archeage.fandom.com/wiki/Crime (✅ กติกาหลัก / ❓ สูตรนาทีต่อแต้มตามแพตช์)
+  - Albion Online: https://wiki.albiononline.com/wiki/Reputation (✅)
+  - Red Dead Online: https://reddead.fandom.com/wiki/Bounty (⚠️ ปรับตามแพตช์ `$20` → `$5` Prestigious, จับเป็น `50%` vs ตาย `100%`)
+  - Skyrim: https://en.uesp.net/wiki/Skyrim:Crime (❌ แก้รายละเอียดขั้นต่ำ `5g` — จริงคือขโมย `50%` ปัดลงไม่มีขั้นต่ำ, `5g` เป็น Lockpicking/Trespassing)
+- **หัวข้อ 2 (เพดานป้องกัน 4 ขั้น):**
+  - Clash of Clans: https://clashofclans.fandom.com/wiki/Raids (❌ แก้เงื่อนไข Shield จาก `≥40%` เป็น **`≥30%` = `12 ชม.`**, `≥60%` = `14 ชม.`, `≥90%` = `16 ชม.` · Collector `50%` / Dark Elixir `75%` ✅)
+  - Rust: https://rust.fandom.com/wiki/Tool_Cupboard · https://wiki.rustclash.com/item/tool-cupboard · https://wiki.rustclash.com/item/auto-turret (✅)
+  - Albion Online: https://wiki.albiononline.com/wiki/Hideout (✅)
+  - Stardew Valley / Hay Day: https://stardewvalleywiki.com/Farming · https://hayday.fandom.com/wiki/Hay_Day_Wiki (✅)
+- **หัวข้อ 3 (ปศุสัตว์ป่วย/ตาย):**
+  - Harvest Moon FoMT: https://fogu.com/hm4/moo/index.htm (✅)
+  - RimWorld: https://rimworldwiki.com/wiki/Diseases · https://rimworldwiki.com/wiki/Malnutrition (✅)
+  - Tamagotchi: https://tamagotchi.fandom.com/wiki/Care_mistake (✅)
+  - Stardew Valley / Coral Island: https://stardewvalleywiki.com/Animals · https://coralisland.wiki/wiki/Ranching (✅)
+  - Don't Starve (Beefalo): https://dontstarve.wiki.gg/wiki/Beefalo (✅)
+- **หัวข้อ 4 (วาระเลือกตั้ง · อำนาจปรับตัวเลข · คว่ำบาตร):**
+  - Eco: https://wiki.play.eco/en/Government · https://wiki.play.eco/en/Meteor (✅)
+  - EVE Online: https://wiki.eveuniversity.org/Council_of_Stellar_Management · https://wiki.eveuniversity.org/Trading (✅)
+  - New World: https://newworld.fandom.com/wiki/Taxes (⚠️ เปลี่ยนตามแพตช์จากช่วง `5–20% / 2.5–25% / 0.5–3%` เป็นล็อกคงที่ `1% / 2.5% / 0.5×` ใน Brimstone Sands)
+  - Travian: Legends: https://support.travian.com/en · https://www.unofficialtravian.com/ (✅)
+- **หัวข้อ 5 (เพดานโบนัสทักษะลด Stamina):**
+  - Stardew Valley: https://stardewvalleywiki.com/Energy · https://stardewvalleywiki.com/Skills (✅)
+  - Coral Island: https://coralisland.wiki/wiki/Farming · https://coralisland.fandom.com/wiki/Mastery (✅ ลด `5%/เลเวล` สูงสุด `50%` / ❓ ตัวเลข `+3 Max Energy`)
+  - Fields of Mistria: https://fieldsofmistria.wiki.gg/wiki/Farming (❓ ไม่มีตัวเลข `%` โอกาสคืนในวิกิ; ยืนยันชื่อ Perk ✅)
+  - Palia: https://palia.wiki.gg/wiki/Focus · https://paliawiki.org/ (✅)

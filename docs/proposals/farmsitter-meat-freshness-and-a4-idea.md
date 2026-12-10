@@ -1,7 +1,7 @@
 # Proposal (`idea`): ความสดเนื้อสัตว์ (`B4`/`H1–H3`), สัญญา `Farm-Sitter` (`F1`), และทบทวน `A4` / `Cooler`
 
 > **สถานะ: `idea` Proposal — รอเจ้าของงาน/ทีมพิจารณา (ไม่ใช่มติ)**  
-> เอกสารนี้จัดทำตาม Skill `.agents/skills/reference-research` เพื่อแยกข้อเสนอออกจากเอกสารหลักทั้งหมด (**ไม่แก้** `README.md`, `docs/core/*`, `docs/game-design/*`, และ `src/shared/balance-config.ts` จนกว่าเจ้าของงานจะเคาะ)
+> เอกสารนี้จัดทำตาม Skill `.agents/skills/reference-research` (**ตรวจซ้ำค่าอ้างอิงตามขั้น 2.5 (PR #66) แล้ว**) เพื่อแยกข้อเสนอออกจากเอกสารหลักทั้งหมด (**ไม่แก้** `README.md`, `docs/core/*`, `docs/game-design/*`, และ `src/shared/balance-config.ts` จนกว่าเจ้าของงานจะเคาะ)
 
 ---
 
@@ -24,12 +24,12 @@
 
 ### 1.2 อ้างอิงจากเกมอื่น (`reference-research`)
 
-| เกม (แบบเวลา) | ค่าจริง (เนื้อ/ปลา/นม vs ผัก) | สัดส่วนความไว | แหล่งที่มา |
-| :--- | :--- | :--- | :--- |
-| **Don't Starve** *(เวลาหยุดเมื่อไม่เล่น)* | Raw Meat เน่าใน **`6 วันเกม`** (`2,880 วิ`) vs Carrot เน่าใน **`10 วันเกม`** (`4,800 วิ`); Ice Box ชะลอ **`×0.5`** | เนื้อเสื่อมไวกว่าผัก **`1.67×`** (อายุ `60%` ของผัก) | [Don't Starve Wiki — Spoilage](https://dontstarve.wiki.gg/wiki/Spoilage) |
-| **Project Zomboid** *(เวลาหยุดเมื่อไม่เล่น)* | Steak / Fish Fillet สด **`~2 วัน`** / เน่า **`~4 วัน`** vs Potato สด **`~14–28 วัน`** / เน่า **`~28+ วัน`**; ตู้เย็นชะลอ `~5×`, ช่องแช่แข็ง `~25×` *(บางชิ้นแตกต่างตาม build)* | เนื้อ/ปลาเสื่อมไวกว่าพืชหัว **`~7×`** | [PZwiki — Food](https://pzwiki.net/wiki/Food) |
-| **Eco** *(ออนไลน์เวลาจริง 24/7 — Update 9.6+)* | อาหารสดทุกประเภทมีอายุความสดตามเวลาจริง เน่าแล้วกลายเป็น `Spoiled Food` (Tier 0 นำไปทำปุ๋ยหมักได้); ชะลอด้วย Icebox / Refrigerator / Industrial Refrigerator / Powered Silo | ใช้ระบบความสดจริง + แยกที่เก็บชะลอ + ของเน่าทำปุ๋ย (ตรงแนวเกมเรา) | [Eco Wiki — Food Spoilage](https://wiki.play.eco/en/Food_Spoilage) |
-| **Stardew Valley** *(เวลาหยุดเมื่อไม่เล่น — เทียบกรณีไม่เน่า)* | นม/ไข่/ปลา ไม่เน่าตามเวลา | `0×` (ไม่มีแรงจูงใจเรื่องคลังเย็น/แปรรูปกันเสีย) | [Stardew Wiki — Animals](https://stardewvalleywiki.com/Animals) |
+| เกม (แบบเวลา) | ค่าจริง (เนื้อ/ปลา/นม vs ผัก) | สัดส่วนความไว | แหล่งที่มา | ตรวจซ้ำ (✅/⚠️/❓/❌) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Don't Starve** *(เวลาหยุดเมื่อไม่เล่น)* | Raw Meat เน่าใน **`6 วันเกม`** (`2,880 วิ`) vs Carrot เน่าใน **`10 วันเกม`** (`4,800 วิ`); Ice Box ชะลอ **`×0.5`** | เนื้อเสื่อมไวกว่าผัก **`1.67×`** (อายุ `60%` ของผัก) | [Don't Starve Wiki — Spoilage](https://dontstarve.wiki.gg/wiki/Spoilage) | ✅ ยืนยันแล้ว (Raw Meat `6 วัน`, Carrot `10 วัน`, Ice Box `×0.5`) |
+| **Project Zomboid** *(เวลาหยุดเมื่อไม่เล่น)* | Steak / Fish Fillet สด **`2 วัน`** / เน่า **`4 วัน`** vs Potato สด **`14 วัน`** / เน่า **`28 วัน`**; ตู้เย็นชะลอ **`5×`**, ช่องแช่แข็ง **`25×`** *(บาง build/ตั้งค่า Sandbox ช่องแช่แข็ง `50×`)* | เนื้อ/ปลาเสื่อมไวกว่าพืชหัว **`7×`** | [PZwiki — Food](https://pzwiki.net/wiki/Food) | ✅ ยืนยันแล้ว (Steak/Fish Fillet `2/4 วัน`, Potato `14/28 วัน`, ตู้เย็น `5×`, ช่องแช่แข็ง `25×` หรือ `50×` ตามแพตช์/ตั้งค่า) |
+| **Eco** *(ออนไลน์เวลาจริง 24/7 — Update 9.6+)* | อาหารสดทุกประเภทมีอายุความสดตามเวลาจริง เน่าแล้วกลายเป็น `Spoiled Food` (Tier 0 นำไปทำปุ๋ยหมักได้); ชะลอด้วย Icebox / Refrigerator / Industrial Refrigerator / Powered Silo | ใช้ระบบความสดจริง + แยกที่เก็บชะลอ + ของเน่าทำปุ๋ย (ตรงแนวเกมเรา) | [Eco Wiki — Food Spoilage](https://wiki.play.eco/en/Food_Spoilage) | ✅ ยืนยันแล้ว (Update 9.6+ Food Spoilage, `Spoiled Food`, ตู้แช่ชะลอเน่า) |
+| **Stardew Valley** *(เวลาหยุดเมื่อไม่เล่น — เทียบกรณีไม่เน่า)* | นม/ไข่/ปลา ไม่เน่าตามเวลา | `0×` (ไม่มีแรงจูงใจเรื่องคลังเย็น/แปรรูปกันเสีย) | [Stardew Wiki — Animals](https://stardewvalleywiki.com/Animals) | ✅ ยืนยันแล้ว (ไม่เน่าตามเวลา) |
 
 ### 1.3 แปลงเข้าสเกลเกมเรา (เทียบฐานผักบน `main` = `24 ชม.` ลดดาว / `48 ชม.` เน่า)
 
@@ -60,11 +60,11 @@
 
 ### 2.2 อ้างอิงจากเกมอื่น (`reference-research`)
 
-| เกม (แบบเวลา) | ระบบ Sitter / Delegation และค่าจริง | กลไกกันโกง / ขอบเขตสิทธิ์ | แหล่งที่มา |
-| :--- | :--- | :--- | :--- |
-| **Travian: Legends** *(ออนไลน์เวลาจริง 24/7)* | ระบบ **Account Sitter** ตั้งเพื่อนในพันธมิตรได้สูงสุด **`2 คน`** ต่อบัญชี พร้อมติ๊กสิทธิ์แยกทีละข้อ (ส่งทหาร/ใช้ทรัพยากร/ซื้อขาย) | ไม่ต้องแชร์รหัสผ่าน; Sitter ทำลายบัญชีหรือใช้สิทธิ์เกินที่ติ๊กไม่ได้ | [Travian Help — Sitters and Dual Accounts](https://support.travian.com/en/support/solutions/articles/7000067432-sitters-and-dual-accounts) |
-| **Eco** *(ออนไลน์เวลาจริง 24/7)* | **Work Contracts (`Contract Board`) + Deed/Container Permissions** ตั้งสัญญาจ้างงานเฉพาะกิจ (`Harvest Field`, `Plow Field`, `Put Items in Container`, `Receive Permissions`) | สิทธิ์เข้าถึงคลังเป็น **ชั่วคราวตามอายุสัญญา** และระบบจ่ายค่าจ้าง+ถอนสิทธิ์อัตโนมัติเมื่อส่งงานครบ | [Eco Wiki — Contracts](https://wiki.play.eco/en/Contracts), [Eco Wiki — Deed](https://wiki.play.eco/en/Deed) |
-| **Albion Online** *(ออนไลน์เวลาจริง 24/7)* | **Personal Island Access Rights (`Co-Owner` / `Builder` / `Visitor`)** กำหนดสิทธิ์แยกได้ระดับเกาะและระดับแปลงเกษตร ให้เพื่อนเข้ามารดน้ำ/เก็บเกี่ยวแทนในรอบ `22 ชม.` | แยกสิทธิ์ระดับแปลงออกจากคลังส่วนตัว/บ้านเจ้าของ เพื่อไม่ให้เข้าถึงทรัพย์สินอื่น | [Albion Online Wiki — Personal Island](https://wiki.albiononline.com/wiki/Personal_Island) |
+| เกม (แบบเวลา) | ระบบ Sitter / Delegation และค่าจริง | กลไกกันโกง / ขอบเขตสิทธิ์ | แหล่งที่มา | ตรวจซ้ำ (✅/⚠️/❓/❌) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Travian: Legends** *(ออนไลน์เวลาจริง 24/7)* | ระบบ **Account Sitter** ตั้งเพื่อนในพันธมิตรได้สูงสุด **`2 คน`** ต่อบัญชี พร้อมติ๊กสิทธิ์แยกทีละข้อ (ส่งทหาร/ใช้ทรัพยากร/ซื้อขาย) | ไม่ต้องแชร์รหัสผ่าน; Sitter ทำลายบัญชีหรือใช้สิทธิ์เกินที่ติ๊กไม่ได้ | [Travian Support](https://support.travian.com/en) *(ลิงก์เดิม `7000067432` redirect ไปศูนย์ช่วยเหลือใหม่)* | ✅ ยืนยันแล้ว (Account Sitter สูงสุด `2 คน`, ติ๊กสิทธิ์แยกข้อ, ไม่แชร์รหัสผ่าน) |
+| **Eco** *(ออนไลน์เวลาจริง 24/7)* | **Work Contracts (`Contract Board`) + Deed/Container Permissions** ตั้งสัญญาจ้างงานเฉพาะกิจ (`Harvest Field`, `Plow Field`, `Put Items in Container`, `Receive Permissions`) | สิทธิ์เข้าถึงคลังเป็น **ชั่วคราวตามอายุสัญญา** และระบบจ่ายค่าจ้าง+ถอนสิทธิ์อัตโนมัติเมื่อส่งงานครบ | [Eco Wiki — Contracts](https://wiki.play.eco/en/Contracts), [Eco Wiki — Deed](https://wiki.play.eco/en/Deed) | ✅ ยืนยันแล้ว (Contracts + Deed/Container Permissions ชั่วคราว) |
+| **Albion Online** *(ออนไลน์เวลาจริง 24/7)* | **Personal Island Access Rights (`Co-Owner` / `Builder` / `Visitor`)** กำหนดสิทธิ์แยกได้ระดับเกาะและระดับแปลงเกษตร ให้เพื่อนเข้ามารดน้ำ/เก็บเกี่ยวแทนในรอบ `22 ชม.` | แยกสิทธิ์ระดับแปลงออกจากคลังส่วนตัว/บ้านเจ้าของ เพื่อไม่ให้เข้าถึงทรัพย์สินอื่น | [Albion Online Wiki — Personal Island](https://wiki.albiononline.com/wiki/Personal_Island) | ✅ ยืนยันแล้ว (Access Rights `Co-Owner / Builder / Visitor`, พืชโต `22 ชม.`) |
 
 ### 2.3 แปลงเข้าสเกลเกมเรา (`F1` ในกลุ่มเพื่อน `3–10` คน)
 
@@ -101,11 +101,11 @@
 
 #### อ้างอิงจากเกมอื่น (`reference-research`)
 
-| เกม (แบบเวลา) | กลไกรับมือคนหายหลายวัน & ค่าจริง | เงื่อนไขกันโกง / ต้นทุน | แหล่งที่มา |
-| :--- | :--- | :--- | :--- |
-| **Travian: Legends** *(ออนไลน์เวลาจริง 24/7)* | **Vacation Mode:** โควตา **`15 วัน ÷ server speed`** (ปัดขึ้น: 1× = `15` วัน, 2× = `8` วัน, 3× = `5` วัน) · ขั้นต่ำ **`1 วัน`** · ยกเลิกก่อนได้หลัง **`12 ชม.`** เสีย **`10 Gold`** | ห้ามมีกองทัพเดิน, ห้ามเพิ่งยึด oasis ใน **`48 ชม.`**, เส้นทางค้าหยุด, ทหารยังอดตายได้ถ้าอาหารติดลบ | [Travian Help — Vacation Mode](https://support.travian.com/en/support/solutions/articles/7000067427-vacation-mode) |
-| **Rust** *(ออนไลน์เวลาจริง 24/7)* | **Tool Cupboard (TC) Upkeep:** เติมทรัพยากรล่วงหน้าใน TC จ่าย **`10%` (1–15 บล็อก) / `15%` (16–65) / `20%` (66–190) / `33.3%` (190+) ของต้นทุนสร้างต่อ `24 ชม.จริง`** | ไม่มีปุ่มฟรีซฐาน — ถ้าเติมล่วงหน้าไว้พอ ฐานอยู่รอดไม่ผุ (`Decay`) แต่ยังโดน Raid ได้ | [RustClash — Building Upkeep](https://wiki.rustclash.com/building) |
-| **Albion Online** *(ออนไลน์เวลาจริง 24/7)* | **Personal Island:** พืชโต **`22 ชม.จริง`** สุกแล้วรอเก็บได้ไม่เน่า และเกาะไม่ถูกลบเมื่อออฟไลน์หลายวัน (เสียแค่โอกาสผลิตและ Focus ตันที่ `30,000` หลัง 3 วัน) | ปลอดภัยถาวรบนเกาะส่วนตัว (แลกกับไม่มีรายได้/ไม่มี PvP บนเกาะ) | [Albion Online Wiki — Farming](https://wiki.albiononline.com/wiki/Farming) |
+| เกม (แบบเวลา) | กลไกรับมือคนหายหลายวัน & ค่าจริง | เงื่อนไขกันโกง / ต้นทุน | แหล่งที่มา | ตรวจซ้ำ (✅/⚠️/❓/❌) |
+| :--- | :--- | :--- | :--- | :--- |
+| **Travian: Legends** *(ออนไลน์เวลาจริง 24/7)* | **Vacation Mode:** โควตา **`15 วัน ÷ server speed`** (ปัดขึ้น: 1× = `15` วัน, 2× = `8` วัน, 3× = `5` วัน) · ขั้นต่ำ **`1 วัน`** · ยกเลิกก่อนได้หลัง **`12 ชม.`** เสีย **`10 Gold`** | ห้ามมีกองทัพเดิน, ห้ามเพิ่งยึด oasis ใน **`48 ชม.`**, เส้นทางค้าหยุด, ทหารยังอดตายได้ถ้าอาหารติดลบ | [Travian Support](https://support.travian.com/en) *(ลิงก์เดิม `7000067427` redirect ไปศูนย์ช่วยเหลือใหม่)* | ✅ ยืนยันแล้ว (`15 ÷ speed` ปัดขึ้น, ขั้นต่ำ `1 วัน`, ยกเลิกหลัง `12 ชม.` เสีย `10 Gold`, Oasis `48 ชม.`, ทหารอดตายได้) |
+| **Rust** *(ออนไลน์เวลาจริง 24/7)* | **Tool Cupboard (TC) Upkeep:** เติมทรัพยากรล่วงหน้าใน TC จ่าย **`10%` (1–15 บล็อก) / `15%` (16–65) / `20%` (66–190) / `33.3%` (191+) ของต้นทุนสร้างต่อ `24 ชม.จริง`** | ไม่มีปุ่มฟรีซฐาน — ถ้าเติมล่วงหน้าไว้พอ ฐานอยู่รอดไม่ผุ (`Decay`) แต่ยังโดน Raid ได้ | [RustClash — Building Upkeep](https://wiki.rustclash.com/building), [Rust Wiki — Tool Cupboard](https://rust.fandom.com/wiki/Tool_Cupboard) | ✅ ยืนยันแล้ว (`10/15/20/33.3%` ที่ `1–15 / 16–65 / 66–190 / 191+` ต่อ `24 ชม.`) |
+| **Albion Online** *(ออนไลน์เวลาจริง 24/7)* | **Personal Island:** พืชโต **`22 ชม.จริง`** สุกแล้วรอเก็บได้ไม่เน่า และเกาะไม่ถูกลบเมื่อออฟไลน์หลายวัน (เสียแค่โอกาสผลิตและ Focus ฟื้น `10,000/วัน` ตันที่ `30,000` หลัง `3 วัน`) | ปลอดภัยถาวรบนเกาะส่วนตัว (แลกกับไม่มีรายได้/ไม่มี PvP บนเกาะ) | [Albion Online Wiki — Farming](https://wiki.albiononline.com/wiki/Farming) | ✅ ยืนยันแล้ว (พืช `22 ชม.`, ไม่เน่า, เกาะไม่ถูกลบ, Focus `10,000/วัน` ตัน `30,000` ใน `3 วัน`) |
 
 #### แปลงเข้าสเกลเกมเรา (`1 รอบ = 36 วันจริง`)
 
@@ -139,3 +139,21 @@
 #### ตัวเลือก (`Cooler` — รอเจ้าของงานตัดสิน)
 - **ก. ⭐ (แนะนำ) ตัด `Cooler` ออก:** ใช้ 3 ระดับบน `main` (`กล่อง/Silo/Barn ×0.5` → `ตู้เย็นฟรี 20 ชิ้น 8%/24 ชม.` → `ห้องเย็น C3 2.5–3×`) → ชัดเจน ไม่ทับซ้อน ไม่เพิ่มงาน Art/UI
 - **ข. เก็บ `Cooler` ไว้เป็นไอเดียหลัง MVP (วางนอกบ้านได้เท่านั้น):** ชะลอ `×0.33`, ไม่กินไฟ, ความจุ `10–20` ชิ้น แต่ **วางได้เฉพาะนอกบ้านและโดนโจรขโมยได้ (`D1`)** เพื่อให้เกิด trade-off ระหว่าง "ประหยัดค่าไฟ `8%`" กับ "เสี่ยงโดนปล้น"
+
+---
+
+## ส่วนที่ 4: แหล่งที่ใช้ตรวจซ้ำ (ตามขั้น 2.5 — PR #66, ตรวจ ณ 2026-12-10)
+
+- **ส่วนที่ 1 (ความสดเนื้อ/ปลา/นม vs ผัก):**
+  - Don't Starve: https://dontstarve.wiki.gg/wiki/Spoilage (✅)
+  - Project Zomboid: https://pzwiki.net/wiki/Food (✅)
+  - Eco: https://wiki.play.eco/en/Food_Spoilage (✅)
+  - Stardew Valley: https://stardewvalleywiki.com/Animals (✅)
+- **ส่วนที่ 2 (สัญญา `Farm-Sitter`):**
+  - Travian: Legends: https://support.travian.com/en · https://www.unofficialtravian.com/ (✅)
+  - Eco: https://wiki.play.eco/en/Contracts · https://wiki.play.eco/en/Deed (✅)
+  - Albion Online: https://wiki.albiononline.com/wiki/Personal_Island (✅)
+- **ส่วนที่ 3 (ทบทวน `A4` โหมดพักฟาร์ม):**
+  - Travian: Legends: https://support.travian.com/en · https://www.unofficialtravian.com/ (✅)
+  - Rust: https://wiki.rustclash.com/building · https://rust.fandom.com/wiki/Tool_Cupboard (✅)
+  - Albion Online: https://wiki.albiononline.com/wiki/Farming · https://albionfreemarket.com/ (✅)
