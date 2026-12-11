@@ -1,6 +1,6 @@
 /** pnpm try:tiles — ตรวจตัวสร้างพื้น (ไม่เขียนไฟล์) */
 import { readFileSync } from "node:fs";
-import { CORNER_SETS, EXTRA_COLORS, FRAMES, PAIRS, SEASONS, T, TERRAINS, buildTileset, field, parseGround, sheet, tsj, type Terrain } from "./lib/tiles.js";
+import { ALL_PAIRS, CORNER_SETS, EXTRA_COLORS, FRAMES, PAIRS, SEASONS, T, TERRAINS, buildTileset, field, parseGround, sheet, tsj, type Terrain } from "./lib/tiles.js";
 
 const json = JSON.parse(readFileSync("art/ground.json", "utf8"));
 const pal = parseGround(json);
@@ -59,7 +59,7 @@ for (const m of TERRAINS) {
 // 5. ขอบต่อครบ 14 แบบต่อคู่ (+ พื้นเดี่ยว 2 แบบ = 16) และอยู่ใน wangset
 const ts = tsj(tiles, pal, "ground.png");
 const wang = ts.wangsets[0].wangtiles;
-for (const [a, b] of PAIRS) {
+for (const [a, b] of ALL_PAIRS) {
   const n = tiles.filter((t) => t.wang && t.name.startsWith(`${a}/${b}-`)).length;
   check(`${a}/${b}: ขอบต่อครบ`, n === CORNER_SETS.length, `${n}/${CORNER_SETS.length}`);
 }
@@ -92,6 +92,29 @@ for (const s of SEASONS.slice(1)) if (buildTileset(parseGround(json, s)).map((t)
 check("4 ฤดูใช้เลขช่องเดียวกัน", seasonOk);
 const winter = buildTileset(parseGround(json, "winter"));
 check("ฤดูหนาวพื้นหญ้าเปลี่ยนสี", Buffer.compare(Buffer.from(winter[0].img.data), Buffer.from(tiles[0].img.data)) !== 0);
+
+
+// 9. น้ำตก + ตลิ่งแม่น้ำ (มติน้ำ 2026-12-11): ต่อท้าย ไม่ทำให้เลขช่องเดิมเลื่อน · ขยับ 4 เฟรม · สายน้ำต่อกันไม่เห็นตะเข็บ
+const lastOld = Math.max(...tiles.flatMap((t, i) => (PAIRS.some(([a, b]) => t.name.startsWith(`${a}/${b}-`)) ? [i] : [])));
+const firstNew = tiles.findIndex((t) => t.name.startsWith("grass/shallow-") || t.name.startsWith("waterfall-"));
+check("ช่องใหม่ (ตลิ่ง/น้ำตก) อยู่ท้าย เลขช่องเดิมไม่เลื่อน", firstNew > lastOld, `เดิมถึง ${lastOld} · ใหม่เริ่ม ${firstNew}`);
+for (const part of ["top", "body", "foam"]) {
+  const t = tiles.find((x) => x.name === `waterfall-${part}`);
+  const fr = t?.anim?.map((id) => Buffer.from(tiles[id].img.data).toString("hex")) ?? [];
+  check(`น้ำตก ${part}: ขยับ 4 เฟรมไม่ซ้ำ`, fr.length === FRAMES && new Set(fr).size === FRAMES);
+}
+{
+  const body = tiles.find((x) => x.name === "waterfall-body")!.img;
+  const rowDiff = (a: number, b: number) => { let n = 0; for (let x = 0; x < T; x++) if (px(body, x, a) !== px(body, x, b)) n++; return n; };
+  const colDiff = (a: number, b: number) => { let n = 0; for (let y = 0; y < T; y++) if (px(body, a, y) !== px(body, b, y)) n++; return n; };
+  let inR = 0, inC = 0;
+  for (let k = 0; k < T - 1; k++) { inR += rowDiff(k, k + 1); inC += colDiff(k, k + 1); }
+  inR /= T - 1; inC /= T - 1;
+  check("น้ำตกต่อกันแนวตั้งไม่เห็นตะเข็บ", rowDiff(T - 1, 0) <= inR * 1.6 + 2, `ข้ามขอบ ${rowDiff(T - 1, 0)} · ในช่อง ${inR.toFixed(1)}`);
+  check("น้ำตกต่อกันแนวนอนไม่เห็นตะเข็บ", colDiff(T - 1, 0) <= inC * 1.6 + 2, `ข้ามขอบ ${colDiff(T - 1, 0)} · ในช่อง ${inC.toFixed(1)}`);
+}
+const winterFall = winter.find((x) => x.name === "waterfall-body")!.img;
+check("ฤดูหนาวน้ำตกสีเย็นลง (ไม่เป็นน้ำแข็ง)", Buffer.compare(Buffer.from(winterFall.data), Buffer.from(tiles.find((x) => x.name === "waterfall-body")!.img.data)) !== 0);
 
 console.log(fail ? `\n${fail} ข้อไม่ผ่าน` : `\nผ่านทั้งหมด · ${tiles.length} ช่อง · พื้น ${TERRAINS.length} ชนิด (${(TERRAINS as readonly Terrain[]).join(", ")}) + ดินพรวน/เปียก`);
 process.exit(fail ? 1 : 0);
