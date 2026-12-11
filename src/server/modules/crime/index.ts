@@ -4,7 +4,6 @@ import type { GameModule, MessageContext } from "../../core/module.js";
 import { runtime } from "../../core/runtime.js";
 import { getFarm } from "../farm/index.js";
 import { getMovement } from "../movement/index.js";
-import { config } from "../../core/config.js";
 import { getGround } from "../inventory/index.js";
 import { createTheft, type CrimeWorld, type Theft, type TheftNotifier } from "./service.js";
 
@@ -32,7 +31,6 @@ export function getTheft(): Theft {
       slow: (id, m, u) => world?.slow(id, m, u),
     },
     ground: getGround(),
-    dropWindowMs: config.THEFT_DROP_WINDOW_HOURS * 3_600_000,
     // staminaUsedLast24h: รอบันทึกการใช้ Stamina (#75) — ตอนนี้ตรวจแค่อายุบัญชี
   }));
 }

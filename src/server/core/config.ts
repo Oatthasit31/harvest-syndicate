@@ -49,8 +49,6 @@ export const config = z.object({
   CHARACTER_NAME_MAX: z.coerce.number().int().min(1).default(16),
   /** ลบตัวละครแล้วต้องรอกี่ชม.จึงลบตัวใหม่ได้อีก (มติ 19 ข้อ 0.5 "ลบซ้ำต้องรอ") — ⚠️ ตัวเลขยังไม่เคาะ ค่าเริ่ม 0 = ยังไม่กัน [จูน] */
   CHARACTER_DELETE_COOLDOWN_HOURS: z.coerce.number().min(0).default(0),
-  /** ของที่ขโมยมานานเกินกี่ชม.แล้วไม่หล่นเมื่อโดนหวดครบ (#83) — 0 = ไม่จำกัด · [จูน] ยังไม่เคาะ "ช่วงของที่เพิ่งขโมย" */
-  THEFT_DROP_WINDOW_HOURS: z.coerce.number().min(0).default(0),
 }).parse(process.env);
 
 /** กันตั้งค่าอันตรายใน production (เทสต์ได้โดยไม่ต้องแก้ process.env) */

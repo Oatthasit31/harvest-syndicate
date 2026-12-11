@@ -13,7 +13,7 @@
   - **Server & DB:** Node.js/TS + **Express/Fastify + Colyseus** (ฝังใน HTTP Server เดียวกัน, Authoritative `20 Hz` Room Sync, **No Menu-Pause**, เก็บ World Clock & Real-Time State ใน RAM — **ตัด Redis ออก**) + **PostgreSQL 16+ ก้อนเดียว** (ACID Economy Transactions + Weekly Meta Telemetry)
 - **Art Standard (`docs/05-art-controls-ui-spec.md`, `docs/tech/12-tech-stack-and-art-pipeline.md`):**
   - 2D 3/4 Top-Down Pixel Art (32px Hi-bit — Tileset `32x32 px`, ตัวละคร `32x64 px` ใน Modular Canvas `64x64 px`, สัตว์ `16x16`–`64x64 px`)
-  - ไฟล์ต้นฉบับ (`.aseprite`, `.png`, `.ogg`) ใช้ Git LFS ตาม `.gitattributes`
+  - ไฟล์ใน `art/` และ `public/game/` เก็บใน git ปกติ (LFS ติด billing — มติ 2026-12-11) · ภาพนิ่งผัก/ไอคอนทำจาก Gemini ผ่าน `pnpm pixelize` ได้ ([`docs/references/22`](docs/references/22-ai-art-prompt-guide.md))
 
 ---
 
@@ -33,6 +33,7 @@
    - อ่าน [`docs/core/00-feature-map.md`](docs/core/00-feature-map.md) และ [`docs/core/01-open-questions.md`](docs/core/01-open-questions.md) เสมอ
    - เมื่อเริ่มรับผิดชอบ Domain ใด หรือวิเคราะห์ขอบเขตงาน (`src/shared`, `src/server`, `src/client`, `Art`) ให้ใช้ Skill `domain-structure-analyzer`
    - หากฟีเจอร์ยังเป็นสถานะ `ยังไม่จบ`, `ยังไม่กลม`, หรือ `ต้องทำสูตร` **ห้าม** คิดตัวเลข/กติกาไปล็อกเองเงียบๆ ในโค้ดโดยไม่สรุปสเปกหรือระบุสมมติฐานให้ชัดเจน
+1.1 **งานภาพผัก/ไอคอน (ระยะโต, ผลผลิต, ซองเมล็ด):** ใช้ Skill `crop-art` (`.agents/skills/crop-art/SKILL.md`) — น้องแนบรูปจาก Gemini ในคอมเมนต์ issue ผัก ส่วน AI รัน `pnpm art:sweep`, ดูภาพ, ตอบคอมเมนต์, เปิด PR (ใส่น้องเป็น co-author)
 2. **เมื่อ "เคาะ / เปลี่ยน / ปิด" Domain ใดก็ตาม ต้องวิเคราะห์ผลกระทบข้ามระบบทุกครั้ง:**
    - เปิดอ่าน [`docs/core/13-domain-dependency-matrix.md`](docs/core/13-domain-dependency-matrix.md) และใช้ Skill `domain-lock-impact`
    - รายงานให้ทีมเห็นชัดเจนว่า **กระทบ Domain ไหนบ้าง**, **ติด Open Question ข้อไหน**, และ **ต้องปรับเอกสาร/สมการใดตาม**

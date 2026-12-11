@@ -103,6 +103,10 @@ export class TownRoom extends Room<{ state: TownState }> {
     };
     setGroundListener({ added: putGround, removed: (id) => void this.state.ground.delete(String(id)) });
     void getGround().list(runtime().db).then((rows) => rows.forEach(putGround), (e) => log.error("โหลดของบนพื้นไม่ได้", { err: e }));
+    // ของบนพื้นที่ไม่มีใครเก็บหายไปเมื่อครบ groundDespawnSeconds (pickup ก็กันของหมดเวลาอยู่แล้ว — ตรงนี้แค่เก็บกวาด)
+    this.clock.setInterval(() => {
+      getGround().sweep(runtime().db, Date.now()).catch((e) => log.error("ล้างของบนพื้นไม่ได้", { err: e }));
+    }, 5_000);
     // เดินแบบ server ตัดสิน: ขยับทุก 50 ms ตามทิศที่ client ส่ง (`movement.move`)
     // ร่ายขโมย: ครบเวลา/ห่างเป้า → จบหรือยกเลิกผ่านคิวคำสั่งของโจร (ไม่ชนคำสั่งอื่นของโจรเอง)
     this.setSimulationInterval((dt) => {

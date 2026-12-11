@@ -26,3 +26,6 @@ Library/
 Temp/
 Obj/
 Logs/
+
+# รูปดิบจาก Gemini + ภาพตัวอย่างจาก pnpm pixelize (ห้าม commit — docs/references/22 ข้อ 4)
+art/inbox/

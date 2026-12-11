@@ -162,7 +162,7 @@ LOCKED RULES (already decided for the whole game; do not ask about these, do not
 วางหน้าทุก Prompt ด่าน 2 (เจนภาพอ้างอิง) โดยแทน `{OUTLINE}` ด้วย `dark 1-pixel outlines` (หรือ `colored outlines, darker shade of each object` เมื่อทีม UX เคาะแล้ว):
 
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 ```
 
@@ -196,14 +196,14 @@ Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ (Growth Stages):**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of green onion (scallion) on one soil tile: seed, sprout, young, mature, ready to harvest, shown left to right on 32x32. Final stage shows a crisp V-shaped fan of plump upright tubular stalks with bright white bases peeking from the soil and vivid lime-green tips that stay brighter than dark soil, staying strictly inside the 32x32 cell width.
+Growth stages of green onion (scallion), plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout, young, mature, ready to harvest, shown left to right on 32x32. Final stage shows a crisp V-shaped fan of plump upright tubular stalks with bright white bases peeking from the soil and vivid lime-green tips that stay brighter than dark soil, staying strictly inside the 32x32 cell width.
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด (Icon Sheet):**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: green onion (scallion) harvested item (a neat diagonal bundle of three crisp white-and-lime scallions tied with a tiny tan band), green onion seed packet (kraft paper pouch with a bright green scallion emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -222,14 +222,14 @@ Icon sheet on a 32x32 grid: green onion (scallion) harvested item (a neat diagon
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of green cabbage on one soil tile: seed, sprout, young, mature, ready to harvest, shown left to right on 32x32. Final stage shows a plump layered pastel mint-green cabbage head cupped by wide scalloped outer leaves, bright pale-jade crown clearly lighter than dark soil, strictly contained inside the 32x32 tile with no horizontal overflow.
+Growth stages of green cabbage, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout, young, mature, ready to harvest, shown left to right on 32x32. Final stage shows a plump layered pastel mint-green cabbage head cupped by wide scalloped outer leaves, bright pale-jade crown clearly lighter than dark soil, strictly contained inside the 32x32 tile with no horizontal overflow.
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: cabbage harvested item (round layered pastel mint-green cabbage head with cupped outer leaves), cabbage seed packet (kraft paper pouch with a simple mint-green cabbage emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -248,14 +248,14 @@ Icon sheet on a 32x32 grid: cabbage harvested item (round layered pastel mint-gr
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ (+ เฟรมรอออกผลซ้ำ):**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of strawberry bush on one soil tile: seed, sprout, young, mature (with tiny white blossoms), ready to harvest (displaying three plump bright cherry-red heart-shaped strawberries hanging visibly around the leafy mound), shown left to right on 32x32. Bright berries and white flowers read clearly against dark soil, no horizontal overflow.
+Growth stages of strawberry bush, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout, young, mature (with tiny white blossoms), ready to harvest (displaying three plump bright cherry-red heart-shaped strawberries hanging visibly around the leafy mound), shown left to right on 32x32. Bright berries and white flowers read clearly against dark soil, no horizontal overflow.
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: strawberry harvested item (single plump bright cherry-red heart-shaped strawberry with tiny yellow seeds and crisp green calyx), strawberry seed packet (kraft paper pouch with a red strawberry emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -274,14 +274,14 @@ Icon sheet on a 32x32 grid: strawberry harvested item (single plump bright cherr
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of crown melon on one soil tile: seed, sprout, young vine, mature small green fruit, ready to harvest (one large smooth round cream-gold netted melon resting on leafy vines with a crisp green T-shaped stem on top), shown left to right on 32x32. Bright champagne-gold fruit pops clearly against dark soil, staying inside 32x32 width.
+Growth stages of crown melon, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout, young vine, mature small green fruit, ready to harvest (one large smooth round cream-gold netted melon resting on leafy vines with a crisp green T-shaped stem on top), shown left to right on 32x32. Bright champagne-gold fruit pops clearly against dark soil, staying inside 32x32 width.
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: crown melon harvested item (large round cream-gold netted luxury melon with an iconic green T-shaped stem handle on top), crown melon seed packet (kraft paper pouch with a cream-gold melon emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -302,14 +302,14 @@ Icon sheet on a 32x32 grid: crown melon harvested item (large round cream-gold n
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of cucumber vine on one soil tile: seed, sprout, young vine, mature flowering vine, ready to harvest (curved bright lime-striped green cucumber resting horizontally across darker broad leaves with a bright yellow star blossom at the tip), shown left to right on 32x32. Bright stripes and yellow blossom stay readable at night, no horizontal overflow.
+Growth stages of cucumber vine, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout, young vine, mature flowering vine, ready to harvest (curved bright lime-striped green cucumber resting horizontally across darker broad leaves with a bright yellow star blossom at the tip), shown left to right on 32x32. Bright stripes and yellow blossom stay readable at night, no horizontal overflow.
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: cucumber harvested item (slightly curved vibrant green cucumber with pale-lime stripes, subtle bumps, and a tiny yellow blossom at one tip), cucumber seed packet (kraft paper pouch with a cucumber emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -328,14 +328,14 @@ Icon sheet on a 32x32 grid: cucumber harvested item (slightly curved vibrant gre
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ (`32×64`):**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of tall sweet corn on one soil tile: seed, sprout, young stalk, mature tall stalk with top tassel, ready to harvest (tall upright green corn stalk with two bright golden-yellow partially husked ears angling out from the sides and a pale-gold tassel on top), shown left to right on 32x64 (extending upward only, never overflowing sideways past 32px width).
+Growth stages of tall sweet corn, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout, young stalk, mature tall stalk with top tassel, ready to harvest (tall upright green corn stalk with two bright golden-yellow partially husked ears angling out from the sides and a pale-gold tassel on top), shown left to right on 32x64 (extending upward only, never overflowing sideways past 32px width).
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: sweet corn harvested item (plump bright golden-yellow corn cob with crisp pixel kernel grid and peeled-back green husk leaves), sweet corn seed packet (kraft paper pouch with a golden corn cob emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -354,14 +354,14 @@ Icon sheet on a 32x32 grid: sweet corn harvested item (plump bright golden-yello
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of blueberry shrub on one soil tile: seed, sprout, young leafy bush, mature rounded shrub with tiny pale-white bell blossoms, ready to harvest (rounded green bush laden with three vivid bright cobalt-blue berry clusters featuring crisp sky-blue highlights), shown left to right on 32x32. Berries must stay bright and high-contrast under dark night lighting, no horizontal overflow.
+Growth stages of blueberry shrub, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout, young leafy bush, mature rounded shrub with tiny pale-white bell blossoms, ready to harvest (rounded green bush laden with three vivid bright cobalt-blue berry clusters featuring crisp sky-blue highlights), shown left to right on 32x32. Berries must stay bright and high-contrast under dark night lighting, no horizontal overflow.
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: blueberry harvested item (a tight cluster of four plump bright cobalt-blue blueberries with icy sky-blue highlights and two tiny green leaves), blueberry seed packet (kraft paper pouch with a blue berry cluster emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -380,14 +380,14 @@ Icon sheet on a 32x32 grid: blueberry harvested item (a tight cluster of four pl
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ (`32×64`):**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of pineapple on one soil tile: seed, sprout, young spiky rosette, mature green pineapple emerging in center, ready to harvest (plump golden-amber oval pineapple with bold diamond crosshatch texture and a tall spiky teal-green crown rising upward), shown left to right on 32x64 (extending upward only, never overflowing sideways past 32px width).
+Growth stages of pineapple, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout, young spiky rosette, mature green pineapple emerging in center, ready to harvest (plump golden-amber oval pineapple with bold diamond crosshatch texture and a tall spiky teal-green crown rising upward), shown left to right on 32x64 (extending upward only, never overflowing sideways past 32px width).
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: pineapple harvested item (plump golden-amber pineapple with crisp diamond scale pattern and bold spiky teal-green leaf crown), pineapple seed packet (kraft paper pouch with a golden pineapple emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -408,14 +408,14 @@ Icon sheet on a 32x32 grid: pineapple harvested item (plump golden-amber pineapp
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of garlic on one soil tile: seed, sprout, young flat green shoots, mature swelling white base, ready to harvest (plump sculpted ivory-white multi-clove garlic bulb with soft lilac crease accents peeking clearly above soil and a slightly curled green stem neck), shown left to right on 32x32. Bright ivory bulb reads sharply against dark soil, no horizontal overflow.
+Growth stages of garlic, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout, young flat green shoots, mature swelling white base, ready to harvest (plump sculpted ivory-white multi-clove garlic bulb with soft lilac crease accents peeking clearly above soil and a slightly curled green stem neck), shown left to right on 32x32. Bright ivory bulb reads sharply against dark soil, no horizontal overflow.
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: garlic harvested item (sculpted ivory-white garlic bulb with three clearly defined lobed cloves, soft lavender-cream shading, and a pointed dried neck), garlic seed packet (kraft paper pouch with an ivory garlic bulb emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -434,14 +434,14 @@ Icon sheet on a 32x32 grid: garlic harvested item (sculpted ivory-white garlic b
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ (`32×64`):**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of jasmine rice on one soil tile: seed, sprout, young bright green rice clump, mature heading stalks, ready to harvest (lush tall clump of golden honey-amber rice stalks with heavy grain panicles arching gracefully downward like a golden fountain), shown left to right on 32x64 (extending upward only, never overflowing sideways past 32px width).
+Growth stages of jasmine rice, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout, young bright green rice clump, mature heading stalks, ready to harvest (lush tall clump of golden honey-amber rice stalks with heavy grain panicles arching gracefully downward like a golden fountain), shown left to right on 32x64 (extending upward only, never overflowing sideways past 32px width).
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: jasmine rice harvested item (a tied golden sheaf of drooping heavy honey-gold rice stalks bound cleanly at the waist with a small red twine), jasmine rice seed packet (kraft paper pouch with a golden rice sheaf emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -460,14 +460,14 @@ Icon sheet on a 32x32 grid: jasmine rice harvested item (a tied golden sheaf of 
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ (`32×64`):**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of grape trellis vine on one soil tile: seed (bare rectangular wooden trellis stake), sprout, young climbing vine, mature full leafy trellis, ready to harvest (rectangular wooden trellis covered in autumn-tinted vine leaves with three distinct triangular clusters of vivid violet-purple grapes with bright lavender highlights hanging visibly), shown left to right on 32x64 (extending upward only, never overflowing sideways past 32px width).
+Growth stages of grape trellis vine, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed (bare rectangular wooden trellis stake), sprout, young climbing vine, mature full leafy trellis, ready to harvest (rectangular wooden trellis covered in autumn-tinted vine leaves with three distinct triangular clusters of vivid violet-purple grapes with bright lavender highlights hanging visibly), shown left to right on 32x64 (extending upward only, never overflowing sideways past 32px width).
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: grape harvested item (full triangular bunch of glossy vivid violet-purple grapes with bright lavender highlights and a tiny brown woody stem with one curled leaf), grape seed packet (kraft paper pouch with a purple grape bunch emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -486,14 +486,14 @@ Icon sheet on a 32x32 grid: grape harvested item (full triangular bunch of gloss
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of pumpkin on one soil tile: seed, sprout, young spreading vine, mature unripe green-orange gourd, ready to harvest (wide plump deeply-ribbed vibrant burnt-orange pumpkin with a chunky twisted woody brown stem and curled green tendril), shown left to right on 32x32. Warm orange highlights stay bright against dark soil, no horizontal overflow.
+Growth stages of pumpkin, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout, young spreading vine, mature unripe green-orange gourd, ready to harvest (wide plump deeply-ribbed vibrant burnt-orange pumpkin with a chunky twisted woody brown stem and curled green tendril), shown left to right on 32x32. Warm orange highlights stay bright against dark soil, no horizontal overflow.
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: pumpkin harvested item (wide squat deeply-ribbed bright burnt-orange pumpkin with a thick curved woody brown stem), pumpkin seed packet (kraft paper pouch with an orange pumpkin emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -514,14 +514,14 @@ Icon sheet on a 32x32 grid: pumpkin harvested item (wide squat deeply-ribbed bri
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of bok choy on one soil tile: seed, sprout, young leafy rosette, mature upright stalks, ready to harvest (compact vase-shaped bok choy with chunky luminous porcelain-white curved stalks flaring into glossy dark-emerald spoon-shaped leaves), shown left to right on 32x32. Bright white stalk base contrasts strongly with dark soil, no horizontal overflow.
+Growth stages of bok choy, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout, young leafy rosette, mature upright stalks, ready to harvest (compact vase-shaped bok choy with chunky luminous porcelain-white curved stalks flaring into glossy dark-emerald spoon-shaped leaves), shown left to right on 32x32. Bright white stalk base contrasts strongly with dark soil, no horizontal overflow.
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: bok choy harvested item (crisp hourglass vase-shaped bok choy with plump porcelain-white stalks and glossy emerald spoon leaves tilted slightly), bok choy seed packet (kraft paper pouch with a white-and-emerald bok choy emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -540,14 +540,14 @@ Icon sheet on a 32x32 grid: bok choy harvested item (crisp hourglass vase-shaped
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of beetroot on one soil tile: seed, sprout with pink stems, young leafy tuft, mature heart-shaped leaves with bright magenta veins, ready to harvest (plump bright ruby-magenta beetroot bulb peeking boldly halfway out of the soil topped by upright green leaves with vivid pink stems and veins), shown left to right on 32x32. Bright pink highlights keep it clearly visible at night, no horizontal overflow.
+Growth stages of beetroot, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout with pink stems, young leafy tuft, mature heart-shaped leaves with bright magenta veins, ready to harvest (plump bright ruby-magenta beetroot bulb peeking boldly halfway out of the soil topped by upright green leaves with vivid pink stems and veins), shown left to right on 32x32. Bright pink highlights keep it clearly visible at night, no horizontal overflow.
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: beetroot harvested item (plump top-shaped bright ruby-magenta beetroot with a short tapered root tail and three crisp magenta-veined green leaves on top), beetroot seed packet (kraft paper pouch with a ruby beetroot emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -566,14 +566,14 @@ Icon sheet on a 32x32 grid: beetroot harvested item (plump top-shaped bright rub
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ (`32×64`):**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of snow pea vine on one soil tile: seed (bare conical wooden teepee tripod poles), sprout, young climbing vine, mature vine with tiny white pea blossoms, ready to harvest (tall conical wooden teepee covered in frost-hardy vine displaying three bright pastel-lime flat crescent snow pea pods and tiny white blossoms), shown left to right on 32x64 (extending upward only, never overflowing sideways past 32px width).
+Growth stages of snow pea vine, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed (bare conical wooden teepee tripod poles), sprout, young climbing vine, mature vine with tiny white pea blossoms, ready to harvest (tall conical wooden teepee covered in frost-hardy vine displaying three bright pastel-lime flat crescent snow pea pods and tiny white blossoms), shown left to right on 32x64 (extending upward only, never overflowing sideways past 32px width).
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: snow pea harvested item (three crisp flat crescent-shaped bright pastel-lime snow pea pods fanned together showing subtle pea bumps), snow pea seed packet (kraft paper pouch with a lime snow pea pods emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -592,14 +592,14 @@ Icon sheet on a 32x32 grid: snow pea harvested item (three crisp flat crescent-s
 
 **Prompt ด่าน 2 — ระยะโต 5 ระยะ (`32×64`):**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Growth stages of giant winter daikon radish on one soil tile: seed, sprout, young jagged green rosette, mature thick pale shoulder peeking out, ready to harvest (massive plump snow-white cylindrical daikon root rising boldly out of the soil with a subtle pale-green top shoulder and a tall lush crown of jagged bright-green leaves), shown left to right on 32x64 (extending upward only, never overflowing sideways past 32px width).
+Growth stages of giant winter daikon radish, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout, young jagged green rosette, mature thick pale shoulder peeking out, ready to harvest (massive plump snow-white cylindrical daikon root rising boldly out of the soil with a subtle pale-green top shoulder and a tall lush crown of jagged bright-green leaves), shown left to right on 32x64 (extending upward only, never overflowing sideways past 32px width).
 ```
 
 **Prompt ด่าน 2 — ไอคอนผลผลิต + ซองเมล็ด:**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 Icon sheet on a 32x32 grid: giant daikon harvested item (long plump snow-white tapered daikon radish placed diagonally with a subtle pale-green shoulder and lively jagged green leaf crown), giant daikon seed packet (kraft paper pouch with a white daikon radish emblem). One item per cell, strong silhouette, 1-pixel outline.
 ```
@@ -625,9 +625,9 @@ Icon sheet on a 32x32 grid: giant daikon harvested item (long plump snow-white t
 
 **Prompt ด่าน 2 — ไอคอนผักเน่า + Overlay + ต้นเหี่ยวเปลี่ยนฤดู (Shared Icon Sheet):**
 ```text
-Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, 32x32 pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
-Icon sheet on a 32x32 grid: (1) generic spoiled rotten crop bundle (slumped olive-green and muted-purple mushy vegetable lump with tiny green stink curls and two tiny cartoon flies, light-hearted not gross), (2) spoilage warning corner overlay icon (small green stink cloud with a wilted leaf droplet for the top-right corner of a 32x32 slot), (3) withered dried plant on one soil tile for season change (pale tan curled dry leaves that still contrast against dark soil). One item per cell, strong silhouette, 1-pixel outline.
+Icon sheet on a 32x32 grid: (1) generic spoiled rotten crop bundle (slumped olive-green and muted-purple mushy vegetable lump with tiny green stink curls and two tiny cartoon flies, light-hearted not gross), (2) spoilage warning corner overlay icon (small green stink cloud with a wilted leaf droplet for the top-right corner of a 32x32 slot), (3) withered dried plant, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil) for season change (pale tan curled dry leaves that still contrast against dark soil). One item per cell, strong silhouette, 1-pixel outline.
 ```
 
 ### 8.2 ป้ายดาวคุณภาพ 1★–5★ (Shared Quality Overlay — อัปเดตตาม #69)

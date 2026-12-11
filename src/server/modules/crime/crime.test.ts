@@ -34,6 +34,7 @@ let theft: ReturnType<typeof createTheft>;
 let now: number;
 let sent: { to: number; type: string; p: RaidAlert | RaidEnded | CastEnded | Swatted }[];
 let ground: ReturnType<typeof createGround>;
+let groundRemoved: number[] = [];
 const slowed = new Map<number, number>();
 const bodies = new Map<number, TheftBody | null>();
 
@@ -86,7 +87,8 @@ beforeEach(async () => {
   bodies.clear();
   slowed.clear();
   await db.delete(groundItems);
-  ground = createGround({ maps, farm, listener: { added() {}, removed() {} } });
+  groundRemoved = [];
+  ground = createGround({ maps, farm, listener: { added() {}, removed: (id) => void groundRemoved.push(id) } });
   const map = maps.get("dev-sandbox")!;
   const STEP: Record<Facing, [number, number]> = { up: [0, -TILE], down: [0, TILE], left: [-TILE, 0], right: [TILE, 0] };
   theft = createTheft({
@@ -363,6 +365,21 @@ describe("หวดไล่ (D3) + ของหล่น", () => {
     await hit3(1_000);
     expect(await code(pick(thief, now + BALANCE.theft.dropOwnerOnlyPickupSeconds * 1000))).toBe("ok");
   });
+  it("ของบนพื้นไม่มีใครเก็บ หายเมื่อครบ 5 นาที (เก็บไม่ได้ · ล้างออกจาก DB + แจ้งห้อง)", async () => {
+    await stolenOne();
+    await hit3(1_000);
+    const t0 = now, life = BALANCE.theft.groundDespawnSeconds * 1000;
+    const [g] = await db.select().from(groundItems);
+    const pick = (t: number) => ground.pickup(db, { playerId: thief2, body: facingTo(13, 10), tileX: 13, tileY: 10 }, t);
+    expect(await ground.sweep(db, t0 + life - 1)).toBe(0);
+    expect(await ground.list(db, t0 + life - 1)).toHaveLength(1);
+    expect(await code(pick(t0 + life))).toBe("inventory.nothing_here");
+    expect(await ground.list(db, t0 + life)).toHaveLength(0);
+    expect(await ground.sweep(db, t0 + life)).toBe(1);
+    expect(groundRemoved).toEqual([g!.id]);
+    expect(await db.select().from(groundItems)).toEqual([]);
+  });
+
   async function stolenAgain() {
     now += BALANCE.theft.farmDamageCapWindowHours * H;
     await ripe([17], 10, 8);

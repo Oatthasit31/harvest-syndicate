@@ -56,8 +56,6 @@ export interface TheftDeps {
   /** ส่วน 2 (หวดไล่/ของหล่น) — ไม่ส่ง = หวดไม่ได้ */
   world?: CrimeWorld;
   ground?: Pick<Ground, "dropTx" | "announce">;
-  /** ของที่ขโมยมานานกว่านี้ไม่หล่นแล้ว (ms) — 0/ไม่ส่ง = ไม่จำกัด (ยังไม่เคาะ "ช่วงของที่เพิ่งขโมย") */
-  dropWindowMs?: number;
   /**
    * เกณฑ์ Q4 "ใช้ Stamina ผลิตจริง ≥ `antiAlt.minStaminaLast24h` ใน 24 ชม." — ยังไม่มีบันทึกการใช้ Stamina (#75)
    * ไม่ส่ง = ยังไม่ตรวจข้อนี้ (ตรวจแค่อายุบัญชี)
@@ -299,7 +297,6 @@ export function createTheft(deps: TheftDeps) {
         .where(and(eq(inventoryItems.playerId, thiefId), eq(inventoryItems.container, "backpack")))
         .orderBy(desc(inventoryItems.star), asc(inventoryItems.slot)).for("update");
       const conds = [eq(theftEvents.thiefId, thiefId), eq(theftEvents.victimId, ownerId), eq(theftEvents.outcome, "success"), lt(theftEvents.recoveredQty, theftEvents.qty)];
-      if (deps.dropWindowMs) conds.push(gt(theftEvents.createdAt, new Date(now - deps.dropWindowMs)));
       const evs = await tx.select().from(theftEvents).where(and(...conds)).orderBy(asc(theftEvents.id)).for("update");
       const out: { itemId: string; star: number | null; qty: number }[] = [];
       const rows: GroundRow[] = [];

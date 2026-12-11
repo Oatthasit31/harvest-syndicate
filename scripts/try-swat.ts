@@ -148,6 +148,17 @@ await swat(white, 1000); await swat(white, 1000);
 const again = await swat(white, 1000);
 check("16) หวดครบ 3 ทีอีกรอบ → ไม่มีอะไรหล่นซ้ำ", typeof again === "object" && again.dropped, []);
 
+now += SW.hitsWindowSeconds * 1000;
+check("17) แดงขโมยช่อง (17,10) (ต้นที่ 2 — ยังไม่เต็มเพดาน)", await steal(17), "ok");
+now += CAST;
+for (const j of theft.tick(now, (id) => bodies.get(id) ?? null)) await j.run(db);
+await swat(white, 1000); await swat(white, 1000); await swat(white, 1000);
+const [g2] = await db.select().from(groundItems);
+const life = BALANCE.theft.groundDespawnSeconds * 1000;
+now = g2!.createdAt.getTime() + life;
+check(`18) ไม่มีใครเก็บ ${BALANCE.theft.groundDespawnSeconds / 60} นาที → ของหายจากพื้น`, await pickup(black, g2!.tx, g2!.ty), "inventory.nothing_here");
+check("   ...ห้องล้างแถวออกจาก DB", await ground.sweep(db, now), 1);
+
 console.log(`\nผล: ${fail ? "ไม่ผ่าน" : "ผ่าน"} ${pass}/${pass + fail}`);
 await close();
 process.exit(fail ? 1 : 0);

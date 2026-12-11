@@ -20,3 +20,7 @@
 # Small README/Wiki images live in plain git (LFS budget is locked with account billing;
 # LFS files also don't render via raw URLs). Keep each file < 500 KB.
 docs/assets/** !filter !diff !merge binary
+
+# ภาพเกมและต้นฉบับงานภาพก็เก็บใน git ปกติ (LFS ติด billing · มติ 2026-12-11 #88) — ไฟล์ละไม่เกิน 500 KB
+public/game/** !filter !diff !merge binary
+art/** !filter !diff !merge binary

@@ -78,11 +78,13 @@ Do not invent gameplay numbers. Do not mention or imitate any existing game, art
 ## ด่าน 2 — Prompt ภาพอ้างอิง (เจนภาพ)
 
 > 🧪 **ผลทดลองจริง (กะหล่ำ 5 ระยะ, 2026-12-10):** ภาพสวยและใช้เป็น ref เรื่องทรง/ลำดับโต/สีได้ดี แต่วัดแล้ว **1 ช่องมี ~9,600 สี** (noise + ไล่สี), รายละเอียดจริงราว **32px ไม่ใช่ 16px**, ขนาดพิกเซลไม่สม่ำเสมอ และระยะสุดท้าย **ล้นช่อง** — ลองย่อเป็น 16×16 จริงแล้วต้นกล้าและเส้นขอบหายเกือบหมด → ยืนยันว่า **ต้องวาดใหม่บน grid** โดยเน้นทรงให้อ่านออกมากกว่ารายละเอียด · *(หลังเปลี่ยนสเปกเป็น 32px ระดับรายละเอียดของภาพนี้ใกล้เป้าหมายแล้ว แต่ยังต้องวาดใหม่เพราะสี/grid/การล้นช่อง)*
+>
+> ✅ **มติ 2026-12-11:** ภาพนิ่ง (ผัก/ไอคอน) แก้ 3 ปัญหานี้ด้วย `pnpm pixelize` แทนการวาดใหม่ (ลดสี ≤ 24 / ย่อลง grid / เว้นขอบช่อง 1 px + ใช้สเกลเดียวทุกระยะ) — ขั้นตอนใน [`22`](22-ai-art-prompt-guide.md) ข้อ 5 · prompt ทุกอันเปลี่ยนพื้นหลังเป็นบานเย็น `#FF00FF` ให้สคริปต์ตัดพื้นหลังได้ (พื้นสีอ่อนจะกินโคนขาวของต้นหอม/กระเทียม)
 
 ### 2.1 ก้อนล็อกสไตล์ (วางหน้าทุก prompt)
 
 ```text
-Pixel art game asset reference, {TILE}x{TILE} pixel grid, 3/4 top-down view, crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid background in a single plain color, no text, no watermark, centered, front-lit, readable silhouette.
+Pixel art game asset reference, {TILE}x{TILE} pixel grid, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, {OUTLINE}, flat solid pure magenta (#FF00FF) background, no text, no watermark, centered, front-lit, readable silhouette.
 Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.
 ```
 
@@ -104,7 +106,7 @@ Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly
 | อาคารภายนอก (`buildings/`) | `Exterior of a small {BUILDING} seen from 3/4 top-down, footprint {W}x{H} tiles, visible front wall and door, roof readable from above.` |
 | ภายในอาคาร (`interiors/`) | `Interior room layout from 3/4 top-down: {ROOM}, wall and floor tiles plus separate furniture pieces laid out on a grid.` |
 | ไอคอนไอเทม/พืช (`items/`) | `Icon sheet on a 32x32 grid: {ITEMS}. One item per cell, strong silhouette, 1-pixel outline.` |
-| ระยะโตของพืช (`items/` + `tiles/`) | `Growth stages of {CROP} on one soil tile: seed, sprout, young, mature, ready to harvest, shown left to right on 32x32 (tall crops 32x64).` |
+| ระยะโตของพืช (`items/` + `tiles/`) | `Growth stages of {CROP}, plant only (at most a small dirt mound hugging the base; no ground tile, no square or diamond patch of soil): seed, sprout, young, mature, ready to harvest, shown left to right on 32x32 (tall crops 32x64).` |
 | UI (`ui/`) | `Pixel UI kit: 9-slice wooden panel, button normal/hover/pressed, hotbar slot, selected slot, small HUD icons for {ICONS}. Flat front view.` |
 | เอฟเฟกต์/อีโมต | `Small pixel effect sprite sheet: {FX: rain drops / snow / falling leaves / emote bubbles ! ? heart coin}, 4–6 frames per row.` |
 

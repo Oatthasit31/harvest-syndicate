@@ -1,4 +1,4 @@
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, gt, lte } from "drizzle-orm";
 import { BALANCE } from "../../../shared/balance-config.js";
 import { frontTile, standingTile, type Facing, type GameMap, type TileXY } from "../../../shared/tilemap.js";
 import { GameError } from "../../core/errors.js";
@@ -28,6 +28,9 @@ export interface GroundDeps {
 const fail = (code: ConstructorParameters<typeof GameError>[0]): never => { throw new GameError(code); };
 const same = (a: TileXY, b: TileXY) => a.tx === b.tx && a.ty === b.ty;
 
+/** ของที่หล่นก่อนเวลานี้ถือว่าหายแล้ว (`groundDespawnSeconds`) */
+const expiredAt = (now: number) => new Date(now - BALANCE.theft.groundDespawnSeconds * 1000);
+
 export function createGround(deps: GroundDeps) {
   /** วางของลงพื้น (อยู่ใน Tx ของคนเรียก) — แจ้งห้องหลัง Tx สำเร็จด้วย `announce` */
   async function dropTx(tx: Tx, v: Omit<typeof groundItems.$inferInsert, "id">): Promise<GroundRow> {
@@ -45,7 +48,7 @@ export function createGround(deps: GroundDeps) {
     if (!same(t, frontTile(map, a.body, a.body.facing, BALANCE.actions.rangeTiles)) && !same(t, standingTile(map, a.body))) fail("farm.out_of_range");
     const taken = await withTx(db, async (tx) => {
       const rows = await tx.select().from(groundItems)
-        .where(and(eq(groundItems.zone, map.id), eq(groundItems.tx, t.tx), eq(groundItems.ty, t.ty)))
+        .where(and(eq(groundItems.zone, map.id), eq(groundItems.tx, t.tx), eq(groundItems.ty, t.ty), gt(groundItems.createdAt, expiredAt(now))))
         .orderBy(asc(groundItems.id)).for("update");
       if (!rows.length) return fail("inventory.nothing_here");
       const row = rows.find((r) => r.reservedFor == null || r.reservedFor === a.playerId || !r.reservedUntil || r.reservedUntil.getTime() <= now);
@@ -64,7 +67,13 @@ export function createGround(deps: GroundDeps) {
     /** แจ้งห้องว่ามีของใหม่บนพื้น (เรียกหลัง Tx ที่ dropTx สำเร็จ) */
     announce: (rows: GroundRow[]) => rows.forEach((r) => deps.listener.added(r)),
     pickup,
-    list: (db: Database) => db.select().from(groundItems).orderBy(asc(groundItems.id)),
+    /** ลบของที่ไม่มีใครเก็บจนหมดเวลา (ห้องเรียกเป็นระยะ) · คืนจำนวนกองที่ลบ */
+    async sweep(db: Database, now: number) {
+      const gone = await db.delete(groundItems).where(lte(groundItems.createdAt, expiredAt(now))).returning({ id: groundItems.id });
+      gone.forEach((r) => deps.listener.removed(r.id));
+      return gone.length;
+    },
+    list: (db: Database, now = Date.now()) => db.select().from(groundItems).where(gt(groundItems.createdAt, expiredAt(now))).orderBy(asc(groundItems.id)),
   };
 }
 export type Ground = ReturnType<typeof createGround>;
