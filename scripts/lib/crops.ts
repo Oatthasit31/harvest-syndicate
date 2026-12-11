@@ -8,8 +8,15 @@ export const INBOX = "art/inbox";
 export const OUT_DIR = "public/game/sprites/crops";
 export const PALETTE_FILE = "art/palette.hex";
 
+export type Anchor = { from: string; comment: string; stages: string; icons: string };
+
 export function loadCrops(): CropArt[] {
   return (JSON.parse(readFileSync(CROPS_FILE, "utf8")) as { crops: CropArt[] }).crops;
+}
+
+/** ภาพแม่แบบที่ทุกคนแนบเข้า Gemini (art/crops.json → anchor) */
+export function loadAnchor(): Anchor | undefined {
+  return (JSON.parse(readFileSync(CROPS_FILE, "utf8")) as { anchor?: Anchor }).anchor;
 }
 
 /** หาผักจาก slug หรือชื่อไทย หรือเลข issue */
@@ -27,7 +34,7 @@ export function cropList(): string {
 // เส้นขอบ: UX ยังไม่เลือก (docs/references/23 🟡) — ใช้แนวใน docs/05 (เส้นขอบสี ไม่ใช่ดำ) ไปก่อน
 const OUTLINE = "colored outlines, darker shade of each object";
 const SEPARATE =
-  "Each stage or item is drawn separately with clear empty background space between them, all on one horizontal row, nothing overlapping. Every stage uses the exact same camera angle and scale.";
+  "Each stage or item is drawn separately with clear empty background space between them, all on one horizontal row, nothing overlapping. Every stage uses the exact same camera angle and scale.\nIf a reference image is attached: match its camera angle, pixel size, outline style, shading and lighting exactly, but draw the crop described above (do not copy the reference crop).";
 // สีพื้นหลังที่ไม่มีในผักชนิดนั้น — สคริปต์ตัดพื้นหลังจากสีขอบภาพเอง ใช้สีไหนก็ได้
 const BG = { magenta: "pure magenta (#FF00FF)", cyan: "pure cyan (#00FFFF)" };
 

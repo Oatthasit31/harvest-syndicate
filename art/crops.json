@@ -1,5 +1,12 @@
 {
   "_note": "ข้อมูลผัก 16 ชนิดสำหรับ pnpm art / pnpm art:prompt — ขนาดจากบรีฟ docs/proposals/issue-49-crop-16-names-and-briefs.md (หัวข้อ brief) · เพิ่มผักใหม่ที่นี่ · bg = สีพื้นหลังใน prompt (ค่าเริ่ม magenta · บีตรูตเป็นสีบานเย็นเองเลยใช้ cyan)",
+  "anchor": {
+    "_note": "ภาพแม่แบบ (มติเจ้าของงาน 2026-12-11): ทุกคนแนบเข้า Gemini พร้อม prompt ให้มุม/เส้นขอบ/แสงเหมือนกัน · รูปดิบจาก AI ไม่เก็บใน repo (docs/references/22 ข้อ 4) จึงลิงก์ไปที่คอมเมนต์",
+    "from": "#90 กะหล่ำปลี",
+    "comment": "https://github.com/eakkaphop-242/harvest-syndicate/issues/90#issuecomment-7616767096",
+    "stages": "https://github.com/user-attachments/assets/5bf0419c-5ca6-454d-a667-fcf778537522",
+    "icons": "https://github.com/user-attachments/assets/66597902-361a-44de-88b6-e222141f8b56"
+  },
   "crops": [
     {
       "slug": "green-onion",
