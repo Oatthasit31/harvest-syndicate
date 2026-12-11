@@ -39,6 +39,16 @@ const SEPARATE =
 const BG = { magenta: "pure magenta (#FF00FF)", cyan: "pure cyan (#00FFFF)" };
 
 /** prompt 2 อัน (ระยะโต, ไอคอน) ของผักจากบรีฟ พร้อมวางใน Gemini */
+/**
+ * บทเรียนจากรอบกวาดแรก (2026-12-11):
+ * - แตงกวา #93 / ถั่วลันเตา #103: ผลสีเขียวกลืนกับใบเมื่อย่อเหลือ 32 px → บังคับผลใหญ่ สีอ่อนกว่าใบ อยู่หน้าใบ
+ * - ผักเก็บซ้ำ (6 เฟรม) ได้มาแค่ 5 ระยะเพราะ prompt ไม่ได้ขอเฟรมหลังเก็บผล → เติมระยะที่ 6 ให้อัตโนมัติ
+ */
+const READABLE =
+  "Keep it readable when shrunk to a tiny game sprite: in the ready-to-harvest stage the crop itself must be large, clearly lighter or brighter than the leaves, and placed in FRONT of the leaves (leaves a darker green), so it is obvious which stage is ready.";
+const REGROW =
+  "Draw SIX stages, not five: after the ready-to-harvest stage add a sixth stage at the far right, regrowing after harvest (the same full-grown plant with its leaves and a few blossoms, but no fruit).";
+
 export function cropPrompts(crop: CropArt): { stages: string; icons: string } {
   const doc = readFileSync(BRIEF_FILE, "utf8");
   const start = doc.indexOf(`### ${crop.brief} `);
@@ -48,5 +58,6 @@ export function cropPrompts(crop: CropArt): { stages: string; icons: string } {
   if (start < 0 || blocks.length < 2) throw new Error(`หา prompt ของ ${crop.th} ในบรีฟหัวข้อ ${crop.brief} ไม่เจอ (${BRIEF_FILE})`);
   const fill = (p: string) =>
     `${p.replaceAll("{OUTLINE}", OUTLINE).replaceAll(BG.magenta, BG[crop.bg ?? "magenta"])}\n${SEPARATE}`;
-  return { stages: fill(blocks[0]), icons: fill(blocks[1]) };
+  const stageExtra = [READABLE, ...(crop.frames === 6 ? [REGROW] : [])].join("\n");
+  return { stages: fill(blocks[0]).replace(SEPARATE, `${stageExtra}\n${SEPARATE}`), icons: fill(blocks[1]) };
 }
