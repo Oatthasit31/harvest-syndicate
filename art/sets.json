@@ -7,13 +7,83 @@
       "issue": 163,
       "dir": "furniture",
       "sheets": [
-        { "slug": "bed", "th": "เตียง", "cell": "64x96", "variants": ["light oak wood", "dark walnut wood", "white painted wood"], "what": "a single bed for a cozy farmhouse: wooden headboard at the back, pillow, folded patchwork blanket" },
-        { "slug": "table", "th": "โต๊ะ", "cell": "64x64", "variants": ["light oak wood", "dark walnut wood", "white painted wood"], "what": "a small square four-legged wooden table, empty top" },
-        { "slug": "chair", "th": "เก้าอี้", "cell": "32x64", "variants": ["light oak wood", "dark walnut wood", "white painted wood"], "what": "a simple wooden chair with a tall backrest, facing the camera" },
-        { "slug": "window", "th": "หน้าต่าง", "cell": "64x64", "variants": ["light oak frame", "dark walnut frame", "white painted frame"], "what": "an interior wall window with a wooden frame, four glass panes showing pale sky, small sill" },
-        { "slug": "door", "th": "ประตู", "cell": "32x64", "variants": ["light oak wood", "dark walnut wood", "white painted wood"], "what": "an interior wooden door with a round brass knob, closed, seen straight from the front" },
-        { "slug": "rug", "th": "พรม", "cell": "96x64", "variants": ["warm red with cream border", "sage green with cream border", "dusty blue with cream border"], "what": "a flat rectangular woven floor rug with a simple border pattern, lying flat on the floor" },
-        { "slug": "lamp", "th": "โคมไฟ", "cell": "32x64", "variants": ["cream lampshade", "pale yellow lampshade", "soft green lampshade"], "what": "a standing floor lamp with a thin wooden pole and a fabric lampshade, light switched on" }
+        {
+          "slug": "bed",
+          "th": "เตียง",
+          "cell": "64x96",
+          "variants": [
+            "light oak wood",
+            "dark walnut wood",
+            "white painted wood"
+          ],
+          "what": "a single bed for a cozy farmhouse: wooden headboard at the back, pillow, folded patchwork blanket"
+        },
+        {
+          "slug": "table",
+          "th": "โต๊ะ",
+          "cell": "64x64",
+          "variants": [
+            "light oak wood",
+            "dark walnut wood",
+            "white painted wood"
+          ],
+          "what": "a small square four-legged wooden table, empty top"
+        },
+        {
+          "slug": "chair",
+          "th": "เก้าอี้",
+          "cell": "32x64",
+          "variants": [
+            "light oak wood",
+            "dark walnut wood",
+            "white painted wood"
+          ],
+          "what": "a simple wooden chair with a tall backrest, facing the camera"
+        },
+        {
+          "slug": "window",
+          "th": "หน้าต่าง",
+          "cell": "64x64",
+          "variants": [
+            "light oak frame",
+            "dark walnut frame",
+            "white painted frame"
+          ],
+          "what": "an interior wall window with a wooden frame, four glass panes showing pale sky, small sill"
+        },
+        {
+          "slug": "door",
+          "th": "ประตู",
+          "cell": "32x64",
+          "variants": [
+            "light oak wood",
+            "dark walnut wood",
+            "white painted wood"
+          ],
+          "what": "an interior wooden door with a round brass knob, closed, seen straight from the front"
+        },
+        {
+          "slug": "rug",
+          "th": "พรม",
+          "cell": "96x64",
+          "variants": [
+            "warm red with cream border",
+            "sage green with cream border",
+            "dusty blue with cream border"
+          ],
+          "what": "a flat rectangular woven floor rug with a simple border pattern, lying flat on the floor"
+        },
+        {
+          "slug": "lamp",
+          "th": "โคมไฟ",
+          "cell": "32x64",
+          "variants": [
+            "cream lampshade",
+            "pale yellow lampshade",
+            "soft green lampshade"
+          ],
+          "what": "a standing floor lamp with a thin wooden pole and a fabric lampshade, light switched on"
+        }
       ]
     },
     {
@@ -22,13 +92,159 @@
       "issue": 164,
       "dir": "nature",
       "sheets": [
-        { "slug": "tall-grass", "th": "หญ้าสูง", "cell": "32x32", "seasons": true, "variants": ["small tuft", "medium tuft", "wide tuft"], "what": "a clump of tall wild grass that can be cut with a sickle, no flowers" },
-        { "slug": "weeds", "th": "วัชพืช", "cell": "32x32", "seasons": true, "variants": ["broad-leaf weed", "spiky weed", "weed with a tiny bud"], "what": "a small scruffy farm weed growing out of the ground" },
-        { "slug": "bush-small", "th": "พุ่มไม้เล็ก", "cell": "32x32", "seasons": true, "variants": ["round bush", "slightly taller bush", "wider flatter bush"], "what": "a small leafy bush" },
-        { "slug": "bush-large", "th": "พุ่มไม้ใหญ่", "cell": "64x64", "seasons": true, "variants": ["round large bush", "large bush leaning slightly left"], "what": "a large dense leafy bush, two tiles wide" },
-        { "slug": "stone-small", "th": "หินเล็ก", "cell": "32x32", "variants": ["round grey stone", "flat grey stone", "two small stacked stones"], "what": "a small grey field stone that can be broken with a pickaxe" },
-        { "slug": "boulder", "th": "หินใหญ่", "cell": "64x64", "variants": ["rounded boulder", "craggy boulder"], "what": "a big grey boulder with a few cracks, two tiles wide" },
-        { "slug": "twig", "th": "กิ่งไม้", "cell": "32x32", "variants": ["single fallen branch", "forked branch", "two crossed twigs"], "what": "a fallen dry wooden branch lying on the ground, collectible as wood" }
+        {
+          "slug": "tall-grass",
+          "th": "หญ้าสูง",
+          "cell": "32x32",
+          "seasons": true,
+          "variants": [
+            "small tuft",
+            "medium tuft",
+            "wide tuft"
+          ],
+          "what": "a clump of tall wild grass that can be cut with a sickle, no flowers"
+        },
+        {
+          "slug": "weeds",
+          "th": "วัชพืช",
+          "cell": "32x32",
+          "seasons": true,
+          "variants": [
+            "broad-leaf weed",
+            "spiky weed",
+            "weed with a tiny bud"
+          ],
+          "what": "a small scruffy farm weed growing out of the ground"
+        },
+        {
+          "slug": "bush-small",
+          "th": "พุ่มไม้เล็ก",
+          "cell": "32x32",
+          "seasons": true,
+          "variants": [
+            "round bush",
+            "slightly taller bush",
+            "wider flatter bush"
+          ],
+          "what": "a small leafy bush"
+        },
+        {
+          "slug": "bush-large",
+          "th": "พุ่มไม้ใหญ่",
+          "cell": "64x64",
+          "seasons": true,
+          "variants": [
+            "round large bush",
+            "large bush leaning slightly left"
+          ],
+          "what": "a large dense leafy bush, two tiles wide"
+        },
+        {
+          "slug": "stone-small",
+          "th": "หินเล็ก",
+          "cell": "32x32",
+          "variants": [
+            "round grey stone",
+            "flat grey stone",
+            "two small stacked stones"
+          ],
+          "what": "a small grey field stone that can be broken with a pickaxe"
+        },
+        {
+          "slug": "boulder",
+          "th": "หินใหญ่",
+          "cell": "64x64",
+          "variants": [
+            "rounded boulder",
+            "craggy boulder"
+          ],
+          "what": "a big grey boulder with a few cracks, two tiles wide"
+        },
+        {
+          "slug": "twig",
+          "th": "กิ่งไม้",
+          "cell": "32x32",
+          "variants": [
+            "single fallen branch",
+            "forked branch",
+            "two crossed twigs"
+          ],
+          "what": "a fallen dry wooden branch lying on the ground, collectible as wood"
+        }
+      ]
+    },
+    {
+      "slug": "buildings-demo",
+      "th": "อาคาร Demo (ภายนอก)",
+      "issue": 170,
+      "dir": "buildings",
+      "sheets": [
+        {
+          "slug": "player-house",
+          "th": "บ้านผู้เล่น",
+          "cell": "224x160",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a cozy small wooden farmhouse, footprint 7 tiles wide and 3 tiles deep, pitched roof, one front door in the middle, two windows, small porch step"
+        },
+        {
+          "slug": "storage-barn",
+          "th": "คลังของ",
+          "cell": "160x160",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a small wooden storage barn for farm goods, footprint 5 tiles wide and 3 deep, big double door, hay sticking out of the loft"
+        },
+        {
+          "slug": "silo",
+          "th": "ไซโล",
+          "cell": "64x128",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a tall round farm silo with a domed metal top, footprint 2x2 tiles, small door at the bottom"
+        },
+        {
+          "slug": "shipping-bin",
+          "th": "กล่องส่งของ",
+          "cell": "64x64",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a wooden shipping crate for selling crops, 2 tiles wide and 1 deep, hinged lid slightly open"
+        },
+        {
+          "slug": "seed-shop",
+          "th": "ร้านเมล็ด",
+          "cell": "224x160",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a friendly village seed and farm supply shop, footprint 7 tiles wide and 3 deep, shop sign with a sprout emblem (no text), awning over the front, seed sacks by the door"
+        },
+        {
+          "slug": "npc-home-family",
+          "th": "บ้านมิ้นท์",
+          "cell": "192x160",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a village family house, footprint 6 tiles wide and 3 deep, painted walls, flower box under the windows, one front door"
+        }
       ]
     }
   ]

@@ -75,7 +75,7 @@ export function sheetPrompt(sh: Sheet): string {
   return [
     `Pixel art game asset reference, each item fits a ${w}x${h} pixel cell, 3/4 top-down view (camera in front of the subject, tilted down about 30–45 degrees: we see its front side and a little of its top; NOT isometric, NOT diamond-shaped tiles, NOT straight overhead), crisp hard-edged pixels, limited palette of about 24–32 colors, colored outlines, darker shade of each object, flat solid ${BG[sh.bg ?? "magenta"]} background, no text, no watermark, front-lit, readable silhouette.`,
     "Avoid: 3D render, realism, photo, blur, soft gradients, anti-aliasing, painterly texture, logos, any existing game characters or styles.",
-    `Subject: ${sh.what}. Object only, no floor tile, no wall, no ground patch under it (at most a tiny contact shadow).`,
+    `Subject: ${sh.what}. Object only, no floor tile, no background wall or scenery, no ground patch under it (at most a tiny contact shadow).`,
     `Draw ${n} small variations of this same object side by side in one row, left to right: ${sh.variants.map((v, i) => `(${i + 1}) ${v}`).join(", ")}. Same size, same camera angle, same pixel scale; only the listed details change.`,
     ...(sh.seasons ? [SEASON_ROWS] : []),
     "Each item is drawn separately with clear empty background space around it, nothing overlapping, nothing touching the image edge.",
