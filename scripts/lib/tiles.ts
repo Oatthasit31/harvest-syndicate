@@ -20,6 +20,9 @@ export const PAIRS: [Terrain, Terrain][] = [
   ["sand", "shallow"],
   ["shallow", "sea"],
 ];
+/** คู่ที่เพิ่มทีหลัง ต่อท้าย tileset (เลขช่องเดิมไม่เลื่อน) — ตลิ่งแม่น้ำ: หญ้าติดน้ำตื้นตรง ๆ (มติน้ำ 2026-12-11) */
+export const RIVER_PAIRS: [Terrain, Terrain][] = [["grass", "shallow"]];
+export const ALL_PAIRS: [Terrain, Terrain][] = [...PAIRS, ...RIVER_PAIRS];
 const WATER: ReadonlySet<string> = new Set(["shallow", "sea"]);
 export const VARIANTS = 3;
 /** ดอกไม้เล็กในหญ้าลายที่ 2 (สีนอก palette ที่ยอมให้มี) */
@@ -213,6 +216,7 @@ const RIM: Record<string, { rimA?: [number, number]; foam?: number; lip?: number
   "grass/sand": { rimA: [0.045, 0], lip: 0.06 },
   "sand/shallow": { rimA: [0.09, 1], foam: 0.06, tide: 0.035 },
   "shallow/sea": { dither: 0.14 },
+  "grass/shallow": { rimA: [0.05, 0], lip: 0.09 },
 };
 
 /** ค่าเส้นขอบ (ต่อเนื่องข้ามช่อง เพราะมุมที่ใช้ร่วมกันมีค่าเดียวกัน และ noise วนทุก 32 px) */
@@ -238,6 +242,42 @@ export function edgeTile(pal: GroundPalette, a: Terrain, b: Terrain, c: Corners,
       else if (r.lip && dfdy < 0 && g > 0.5 - r.lip) col = pal[b][0];
       else col = color(pal, b, texture(b, x, y, 0, f));
       put(img, x, y, col);
+    }
+  return img;
+}
+
+// ---------- น้ำตก (มติน้ำ 2026-12-11: สคริปต์สร้าง ขยับ 4 เฟรม สีตามฤดูจาก ramp น้ำตื้น) ----------
+export const WATERFALL_PARTS = ["top", "body", "foam"] as const;
+/** สายน้ำตก: ทุกคอลัมน์มีเฟสสุ่มของตัวเอง ไหลลง 8 px/เฟรม → 4 เฟรมวนครบ 32 px · ต่อกันได้ทั้งแนวตั้งและแนวนอน */
+function fallShade(x: number, y: number, f: number): number {
+  const c = ph(x, 0, 131), c2 = ph(x >> 1, 3, 137);
+  const phase = wrap(y - f * 8 + Math.floor(c * T), T);
+  const base = c2 < 0.33 ? 1 : c2 < 0.75 ? 2 : 3;
+  if (phase < 3) return 4; // หัวสายน้ำสว่าง
+  if (phase < 10) return Math.min(4, base + 1);
+  return base;
+}
+export function waterfallTile(pal: GroundPalette, part: (typeof WATERFALL_PARTS)[number], f: number): Rgba {
+  const ramp = pal.shallow;
+  const img = blank(T, T);
+  for (let y = 0; y < T; y++)
+    for (let x = 0; x < T; x++) {
+      let s = fallShade(x, y, f);
+      if (part === "top") {
+        // ครึ่งบน: น้ำตื้นไหลเข้าหาขอบ · เส้นสันน้ำสว่าง · ครึ่งล่าง: เริ่มตก
+        if (y < 12) s = (texture("shallow", x, y, 0, f) as number);
+        else if (y < 15) s = 4;
+        else if (y === 15) s = 0;
+      } else if (part === "foam") {
+        // ครึ่งล่าง: ฟองกระแทก → น้ำตื้น
+        // ฟองหนาสุดราว y≈14 แล้วจางลงเป็นจุดฟองกระจาย จนเหลือแต่น้ำตื้น (ไม่มีขอบตัดตรง)
+        const k = Math.max(0, 1 - Math.abs(y - 14) / 12);
+        const n = fbm(x + f * 8, y - f * 8, 141) + bayer(x, y) * 0.2;
+        if (y >= 8 && n > 1 - k * 0.75) s = 4;
+        else if (y >= 8 && n > 0.92 - k * 0.6) s = 3;
+        else if (y >= 12) s = texture("shallow", x, y, 0, f) as number;
+      }
+      put(img, x, y, ramp[s]);
     }
   return img;
 }
@@ -274,6 +314,13 @@ export function buildTileset(pal: GroundPalette): TileInfo[] {
       else add({ name, wang, img: edgeTile(pal, a, b, c, 0) });
     }
   }
+  // ---- ต่อท้าย (เพิ่ม 2026-12-11) — ห้ามแทรกข้างบน เลขช่องเดิมต้องไม่เลื่อน ----
+  for (const [a, b] of RIVER_PAIRS)
+    for (const c of CORNER_SETS) {
+      const wang = c.map((v) => (v ? a : b)) as TileInfo["wang"];
+      animated({ name: `${a}/${b}-${c.join("")}`, wang }, (f) => edgeTile(pal, a, b, c, f));
+    }
+  for (const part of WATERFALL_PARTS) animated({ name: `waterfall-${part}` }, (f) => waterfallTile(pal, part, f));
   return tiles;
 }
 
@@ -345,6 +392,6 @@ export function resolveCell(tiles: TileInfo[], c: [Terrain, Terrain, Terrain, Te
     return ids[r < 15 || ids.length === 1 ? 0 : 1 + (r % (ids.length - 1))];
   }
   const id = tiles.findIndex((t) => t.wang && t.wang.every((w, k) => w === c[k]));
-  if (id < 0) throw new Error(`ไม่มีขอบต่อสำหรับ ${uniq.join(" + ")} (มุม ${c.join(",")}) — คู่ที่มี: ${PAIRS.map((p) => p.join("/")).join(", ")}`);
+  if (id < 0) throw new Error(`ไม่มีขอบต่อสำหรับ ${uniq.join(" + ")} (มุม ${c.join(",")}) — คู่ที่มี: ${ALL_PAIRS.map((p) => p.join("/")).join(", ")}`);
   return id;
 }

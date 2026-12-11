@@ -82,7 +82,36 @@ await sharp(strip, { raw: { width: big[0].w, height: big[0].h * FRAMES, channels
   .gif({ delay: Array(FRAMES).fill(FRAME_MS), loop: 0 })
   .toFile(`${INBOX}/ground-scene.gif`);
 
+// ---------- ฉากน้ำตก + แม่น้ำ 10×10 (มติน้ำ 2026-12-11) ----------
+const RW = 10, RH = 10;
+function riverCorner(i: number, j: number): Terrain {
+  if (j >= 7 && j <= 9) return i >= 2 && i <= 8 ? "shallow" : "grass";
+  if (j > 9) return i >= 4 && i <= 6 ? "shallow" : "grass";
+  return i >= 4 && i <= 6 ? "shallow" : "grass";
+}
+const fallAt = (i: number, j: number) => (i === 4 || i === 5) && j <= 3 ? ["top", "body", "body", "foam"][j] : undefined;
+function waterScene(ts: TileInfo[], frame: number) {
+  const img = blank(RW * T, RH * T);
+  for (let j = 0; j < RH; j++)
+    for (let i = 0; i < RW; i++) {
+      const part = fallAt(i, j);
+      let id = part
+        ? ts.findIndex((t) => t.name === `waterfall-${part}`)
+        : resolveCell(ts, [riverCorner(i, j), riverCorner(i + 1, j), riverCorner(i + 1, j + 1), riverCorner(i, j + 1)], hash(i, j));
+      if (ts[id].anim) id = ts[id].anim![frame];
+      blit(img, ts[id].img, i * T, j * T);
+    }
+  return img;
+}
+const wf = [];
+for (let f = 0; f < FRAMES; f++) wf.push(preview(waterScene(tiles, f), 3, RW * T));
+await sharp(Buffer.concat(wf.map((f) => Buffer.from(f.data))), { raw: { width: wf[0].w, height: wf[0].h * FRAMES, channels: 4, pageHeight: wf[0].h } as never })
+  .gif({ delay: Array(FRAMES).fill(FRAME_MS), loop: 0 })
+  .toFile(`${INBOX}/water-scene.gif`);
+await writePng(`${INBOX}/water-scene.png`, wf[0]);
+await writePng(`${INBOX}/water-scene-winter.png`, preview(waterScene(seasonTiles.winter, 0), 3, RW * T));
+
 const anim = tiles.filter((t) => t.anim).length;
 console.log(`ground.png: ${tiles.length} ช่อง (${anim} ช่องขยับ ${FRAMES} เฟรม) · ${OUT}/ground.tsj`);
 console.log(`ฤดูอื่น: ${SEASONS.slice(1).map((s) => `${OUT}/ground-${s}.png`).join(" · ")} (ช่องเลขเดียวกัน)`);
-console.log(`ดูภาพ: ${INBOX}/ground-sheet-4x.png · ${INBOX}/ground-scene.png · ${INBOX}/ground-scene.gif`);
+console.log(`ดูภาพ: ${INBOX}/ground-sheet-4x.png · ${INBOX}/ground-scene.png · ${INBOX}/ground-scene.gif · น้ำตก ${INBOX}/water-scene.gif / water-scene-winter.png`);
