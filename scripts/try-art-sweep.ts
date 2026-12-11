@@ -1,5 +1,6 @@
 // ลองตัวแยกรูปจากคอมเมนต์ (pnpm try:art-sweep) — ไม่ต่อเน็ต ไม่แตะ GitHub
-import { parseImages } from "./lib/sweep.js";
+import { parseImages, parseLabelled } from "./lib/sweep.js";
+import { loadSets, sheetLabels, sheetPrompt, validateSets, framesOf } from "./lib/sets.js";
 
 const A = "https://github.com/user-attachments/assets/aaa";
 const B = "https://github.com/user-attachments/assets/bbb";
@@ -20,5 +21,37 @@ for (const [name, body, want] of cases) {
   if (ok) pass++;
   console.log(`${ok ? "PASS" : "FAIL"}  ${name}${ok ? "" : ` (ได้ ${got || "-"} ต้องการ ${want || "-"})`}`);
 }
-console.log(`\n${pass}/${cases.length} ผ่าน`);
-process.exit(pass === cases.length ? 0 : 1);
+
+// งานกลุ่ม (art/sets.json)
+const sets = loadSets();
+const furn = sets.find((s) => s.slug === "furniture-home")!;
+const nat = sets.find((s) => s.slug === "map-nature")!;
+const L = sheetLabels(furn);
+const NL = sheetLabels(nat);
+const groupCases: [string, string, ReturnType<typeof sheetLabels>, string][] = [
+  ["กลุ่ม: ป้ายชื่อไทยเหนือรูป", `เตียง\n![image](${A})\nโต๊ะ\n![image](${B})`, L, "bed,table"],
+  ["กลุ่ม: ป้าย slug อังกฤษ", `chair\n<img alt="x" src="${A}">`, L, "chair"],
+  ["กลุ่ม: ไม่มีป้าย → ไม่เดา", `ส่งครับ\n![image](${A})`, L, "-"],
+  ["กลุ่ม: ชื่อยาวชนะ (หินใหญ่ ไม่ใช่ หินเล็ก)", `หินใหญ่ครับ\n![image](${A})`, NL, "boulder"],
+  ["กลุ่ม: พุ่มไม้ใหญ่ vs พุ่มไม้เล็ก", `พุ่มไม้เล็ก\n![image](${A})\nพุ่มไม้ใหญ่\n![image](${B})`, NL, "bush-small,bush-large"],
+];
+for (const [name, body, labels, want] of groupCases) {
+  const got = parseLabelled(body, labels).map((i) => i.key ?? "-").join(",");
+  const ok = got === want;
+  if (ok) pass++;
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}${ok ? "" : ` (ได้ ${got} ต้องการ ${want})`}`);
+}
+const bad = validateSets(sets);
+const checks: [string, boolean][] = [
+  [`art/sets.json ถูกรูปแบบ${bad.length ? ` (${bad.join(" · ")})` : ""}`, bad.length === 0],
+  ["prompt ฤดูมีคำสั่ง 4 แถว", sheetPrompt(nat.sheets[0]).includes("FOUR rows")],
+  ["prompt ของไม่มีฤดูไม่มีคำสั่งแถว", !sheetPrompt(furn.sheets[0]).includes("FOUR rows")],
+  ["หญ้าสูง 3 แบบ × 4 ฤดู = 12 ช่อง", framesOf(nat.sheets[0]) === 12],
+];
+for (const [name, ok] of checks) {
+  if (ok) pass++;
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}`);
+}
+const total = cases.length + groupCases.length + checks.length;
+console.log(`\n${pass}/${total} ผ่าน`);
+process.exit(pass === total ? 0 : 1);
