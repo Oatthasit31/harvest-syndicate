@@ -119,7 +119,7 @@ function splitRuns(occupied: boolean[], n: number): [number, number][] | null {
 
 type Box = { x0: number; y0: number; x1: number; y1: number };
 
-function findFrames(mask: Uint8Array, w: number, h: number, frames: number, rows: number): Box[] {
+function findFrames(mask: Uint8Array, w: number, h: number, frames: number, rows: number, warnings: string[] = []): Box[] {
   const rowOcc = Array.from({ length: h }, (_, y) => {
     for (let x = 0; x < w; x++) if (mask[y * w + x]) return true;
     return false;
@@ -135,6 +135,10 @@ function findFrames(mask: Uint8Array, w: number, h: number, frames: number, rows
     });
     const need = Math.min(perRow, frames - boxes.length);
     // วัตถุติดกันจนแยกไม่ได้ → แบ่งความกว้างแถวเท่า ๆ กันแทน (Gemini มักวางเป็นช่องเท่ากัน)
+    const natural = colOcc.filter((on, i) => on && !colOcc[i - 1]).length;
+    if (natural >= 2 && natural < need)
+      // บทเรียน 2026-12-11: ผักเก็บซ้ำได้มา 5 ระยะแต่ต้องการ 6 → ตัดเท่า ๆ กันผ่าครึ่งต้น
+      warnings.push(`ภาพมีวัตถุแยกกัน ${natural} ชิ้น แต่ต้องการ ${need} — Gemini น่าจะวาดไม่ครบระยะ (ตัดเท่า ๆ กันจะผ่าครึ่งต้น) ให้เจนใหม่หรือใช้ --frames ${natural}`);
     const colRuns =
       splitRuns(colOcc, need) ??
       Array.from({ length: need }, (_, i): [number, number] => [
@@ -334,7 +338,7 @@ export function pixelize(img: Rgba, opt: PixelizeOptions): PixelizeResult {
 
   const bg = detectBackground(img);
   const mask = foregroundMask(img, bg, opt.bgTolerance ?? 48);
-  const boxes = findFrames(mask, img.w, img.h, opt.frames, rows);
+  const boxes = findFrames(mask, img.w, img.h, opt.frames, rows, warnings);
 
   // เว้นขอบซ้าย-ขวาช่องละ 1px กันปลายใบล้นช่อง (บรีฟข้อ 5) · วางชิดล่าง (ดิน) กึ่งกลางแนวนอน
   const innerW = cellW - 2;
