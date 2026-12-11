@@ -39,6 +39,7 @@
 | 27 | [`27-crop-time-and-price-references.md`](references/27-crop-time-and-price-references.md) | ข้อมูลเวลาโต/ราคา/คุณภาพ/การเน่าของพืชจาก Heartopia, Harvest Moon, Coral Island, Stardew ฯลฯ แปลงเข้าสเกลเรา + ผลการเคาะ (มติอยู่ใน `14` ข้อ 1.1) |
 | **`proposals/`** | | **ข้อเสนอที่รอเจ้าของงานเคาะ (ไม่ใช่มติ — ห้ามใส่ `balance-config.ts` จนกว่าจะเคาะ)** |
 | — | [`proposals/README.md`](proposals/README.md) | สารบัญข้อเสนอ + สถานะ (🟡 รอเคาะ / ✅ เคาะแล้ว / ❌ ไม่เอา) |
+| — | [`proposals/issue-121-pending-numbers.md`](proposals/issue-121-pending-numbers.md) | ข้อเสนอ 3 ค่าที่ยังไม่เคาะของ #121 ข้อ ก (K ตลาด NPC · โอกาส 2★/5★ · `μ_stale`) พร้อมอ้างอิง ≥3 เกม + ป้ายความน่าเชื่อถือ |
 | **งานภาพ (ทีม UX ดูแล)** | | |
 | 05 | [`05-art-controls-ui-spec.md`](05-art-controls-ui-spec.md) | สเปกภาพ การควบคุม UI |
 | — | [`art-direction/index.html`](art-direction/index.html) | Art Direction Board 8 แนวภาพ |
