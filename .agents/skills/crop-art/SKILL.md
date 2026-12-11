@@ -8,6 +8,8 @@ description: >-
   and attach the images as an issue comment; the AI runs `pnpm art:sweep`,
   looks at every preview, judges it against the brief, replies on the issue,
   and opens the PR that closes the crop's issue with the teammate as co-author.
+  Also covers grouped art issues from art/sets.json (furniture, map objects —
+  one issue per group, one image per piece, variants and season rows).
 ---
 
 # crop-art — ภาพผักจาก Gemini → ไฟล์เกม → PR
@@ -69,6 +71,18 @@ pnpm art                     # แปลงทุกรูปที่ตั้�
 2. `git add public/game/sprites/crops/<slug>-stages.png public/game/sprites/crops/<slug>-icons.png` — **ห้าม add อะไรใน `art/inbox/`** (รูปดิบ AI ห้าม commit · โฟลเดอร์นี้ถูก ignore อยู่แล้ว)
 3. PR: ชื่อ `art(<slug>): <ชื่อไทย> ระยะโต + ไอคอน` · body มี `Closes #<issue>`, แนบภาพ preview (ลากใส่ใน PR บนเว็บ หรือบอกน้องให้แนบ), ตอบคำถามเฉพาะชิ้นในบรีฟข้อ 6 ถ้ามี, ระบุว่า palette เป็นแบบอัตโนมัติ (ถ้ายังไม่มี `art/palette.hex`)
 4. รอเจ้าของงาน OK ก่อน merge · เพิ่มชื่อน้องใน `CONTRIBUTORS.md` ตอน merge (ชื่ออยู่ใน `source.json` ถ้ามาจากคอมเมนต์)
+
+## B. งานกลุ่ม (เฟอร์นิเจอร์, ของบนแมพ ฯลฯ — `art/sets.json`)
+**1 issue ต่อกลุ่ม · 1 รูป Gemini ต่อชิ้น** · ในรูปมีหลายแบบเรียงซ้าย→ขวา (`variants`) และถ้า `seasons: true` มี 4 แถว บน→ล่าง ใบไม้ผลิ/ร้อน/ใบไม้ร่วง/หนาว
+```bash
+pnpm art:prompt furniture-home          # prompt ทุกชิ้นของกลุ่ม (หรือเลข issue) · ต่อท้ายชื่อชิ้นเพื่อดูชิ้นเดียว
+pnpm art:sweep furniture-home           # กวาดเฉพาะกลุ่มนี้ · ไม่ใส่ = ผัก + ทุกกลุ่มที่มีเลข issue
+```
+- น้องต้อง**พิมพ์ชื่อชิ้น (เช่น "เตียง") ไว้เหนือรูปทุกรูป** — ไม่มีป้าย สคริปต์ข้ามรูปนั้น (ไม่เดา เพราะเดาผิดจะทับชิ้นอื่น) → ตอบน้องให้ส่งใหม่พร้อมชื่อ
+- ไฟล์เกม `public/game/sprites/<dir>/<ชิ้น>.png` เป็นแถบเดียว: ช่องที่ = แถวฤดู × จำนวนแบบ + แบบ · preview `art/inbox/<กลุ่ม>--<ชิ้น>-preview.png` · `source.json` ต่อชิ้น
+- **เกณฑ์ดูภาพ** (เพิ่มจากข้อ 3): มุม 3/4 เท่ากันทุกแบบ · แต่ละแบบ**ต่างกันเล็กน้อยตามที่สั่ง** แต่ยังดูออกว่าเป็นของชิ้นเดียวกัน (ขนาดเท่ากัน) · 4 ฤดู คอลัมน์เดียวกันต้องเป็นต้นเดียวกัน · เฟอร์นิเจอร์ไม่มีพื้น/ผนังติดมา · จำนวนช่องครบ (⚠️ "เจอ N ชิ้น แต่ต้องการ M" = ไม่ผ่าน)
+- **PR ต่อกลุ่ม** (ไม่ใช่ต่อชิ้น): branch `art/<กลุ่ม>-<รอบ>` · add เฉพาะไฟล์ชิ้นที่ผ่าน · ใส่ co-author ทุกคนที่ส่งชิ้นที่ผ่าน · ยังไม่ครบทุกชิ้น → ใช้ `Refs #<issue>` ไม่ปิด issue · ครบแล้วค่อย `Closes`
+- ขนาดช่องใน `sets.json` เป็นร่าง — เปลี่ยนแล้ว `pnpm art:sweep <กลุ่ม> --all` แปลงใหม่จากรูปเดิมได้ ไม่ต้องให้น้องเจนใหม่ (ถ้าสัดส่วนไม่เปลี่ยนมาก)
 
 ## ห้าม
 - ห้ามใช้ prompt ที่ใส่ชื่อเกม/ศิลปิน/แบรนด์อื่น (`22` ข้อ 3)
