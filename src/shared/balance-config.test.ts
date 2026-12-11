@@ -55,3 +55,24 @@ describe("BALANCE Stamina & บิล", () => {
     expect(BALANCE.absentPlayer.lateFeePerDay[0].fromDay).toBe(graceDays + 1);
   });
 });
+
+// ค่าที่เคาะแล้วใน PR #117 (มติ 2026-12-11) ย้ายเข้า config ตาม issue #121 ข้อ ข
+describe("BALANCE ค่ามติ 2026-12-11 (issue #121 ข้อ ข)", () => {
+  it("ผ่อนผันหว่าน → รดน้ำครั้งแรก = 5 นาที", () => {
+    expect(BALANCE.crops.firstWaterGraceRealMinutes).toBe(5);
+  });
+
+  it("ตัวคูณความสด สด 1.0 / ลดดาว 0.5 / เน่า 0 และเรียงจากมากไปน้อย", () => {
+    const m = BALANCE.spoilage.freshnessValueMultiplier;
+    expect(m).toEqual({ fresh: 1, downgraded: 0.5, rotten: 0 });
+    expect(m.fresh).toBeGreaterThan(m.downgraded);
+    expect(m.downgraded).toBeGreaterThan(m.rotten);
+  });
+
+  it("ของที่ไม่ใช่ผักกองละ 30 เท่าผัก · เครื่องมือกองไม่ได้ (1 ชิ้น/ช่อง)", () => {
+    const b = BALANCE.storage.backpack;
+    expect(b.nonCropStackSize).toBe(30);
+    expect(b.nonCropStackSize).toBe(b.stackSize);
+    expect(b.toolStackSize).toBe(1);
+  });
+});
