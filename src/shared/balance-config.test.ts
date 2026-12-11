@@ -38,6 +38,48 @@ describe("BALANCE คุณภาพ & ปุ๋ย", () => {
     expect(sum(BALANCE.crops.fertilizer.manure.chanceWatered)).toBeLessThanOrEqual(cap);
     expect(sum(BALANCE.crops.fertilizer.fishEmulsion.chanceWatered)).toBeLessThanOrEqual(cap);
   });
+
+  // มติ #121 ข้อ ก: โบนัสทักษะเต็มดึงจาก 1★ ก่อน · ถ้า ≥3★ เต็มเพดาน ส่วน 5★ ดึงจาก 3★ — ตรวจว่าทุกตารางยังเป็นความน่าจะเป็นที่ถูกต้อง
+  it("โบนัสทักษะเต็มซ้อนทุกตารางได้ โดย 1★ ไม่ติดลบ และ ≥3★ ไม่เกินเพดาน", () => {
+    const cap = BALANCE.crops.fertilizer.highStarChanceCap;
+    const { star2, star5 } = BALANCE.crops.skillStarBonusAtMax;
+    const tables = [
+      BALANCE.crops.qualityChanceWatered,
+      BALANCE.crops.fertilizer.manure.chanceWatered,
+      BALANCE.crops.fertilizer.fishEmulsion.chanceWatered,
+    ].map((t): { star3: number; star4: number; star5: number } => ({ star5: 0, ...t }));
+    for (const t of tables) {
+      const high = t.star3 + t.star4 + t.star5;
+      const room = Math.max(0, cap - high); // 5★ ที่ยังบวกได้โดยไม่เกินเพดาน
+      const fromStar1 = Math.min(star5, room);
+      const fromStar3 = star5 - fromStar1;
+      const star1 = 1 - high - star2 - fromStar1;
+      expect(star1).toBeGreaterThanOrEqual(0);
+      expect(t.star3 - fromStar3).toBeGreaterThanOrEqual(0);
+      expect(high + fromStar1).toBeLessThanOrEqual(cap + 1e-9);
+    }
+  });
+
+  it("ปุ๋ยปลา + ทักษะเต็ม เฉลี่ยราคา ≈ 1.388 ตามข้อเสนอ #145 (ตัวเลือก ข)", () => {
+    const m = BALANCE.crops.starPriceMultiplier;
+    const { star2, star5 } = BALANCE.crops.skillStarBonusAtMax;
+    const f = BALANCE.crops.fertilizer.fishEmulsion.chanceWatered; // เต็มเพดานพอดี → 5★ ดึงจาก 3★
+    const dist = [1 - f.star3 - f.star4 - f.star5 - star2, star2, f.star3 - star5, f.star4, f.star5 + star5];
+    const avg = dist.reduce((a, p, i) => a + p * m[i], 0);
+    expect(avg).toBeCloseTo(1.388, 3);
+  });
+});
+
+describe("BALANCE ตลาด NPC (มติ #121 ข้อ ก)", () => {
+  const k = (price: number) => Math.round(BALANCE.market.depthGold.cropAndLivestock / price);
+  it("K = D ÷ ราคาฐาน ได้ตามตารางในข้อเสนอ (S1–S4 = 30/150/120/600)", () => {
+    expect([k(30), k(150), k(120), k(600)]).toEqual([3333, 667, 833, 167]);
+  });
+  it("ของต้นทุน 0 (ป่า/ปลา) ตลาดตื้นกว่าพืช · แปรรูปอยู่ระหว่างกลาง", () => {
+    const d = BALANCE.market.depthGold;
+    expect(d.wildAndFish).toBeLessThan(d.processed);
+    expect(d.processed).toBeLessThan(d.cropAndLivestock);
+  });
 });
 
 describe("BALANCE Stamina & บิล", () => {
