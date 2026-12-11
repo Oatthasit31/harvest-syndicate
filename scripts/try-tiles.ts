@@ -1,0 +1,88 @@
+/** pnpm try:tiles — ตรวจตัวสร้างพื้น (ไม่เขียนไฟล์) */
+import { readFileSync } from "node:fs";
+import { CORNER_SETS, EXTRA_COLORS, FRAMES, PAIRS, T, TERRAINS, buildTileset, field, parseGround, sheet, tsj, type Terrain } from "./lib/tiles.js";
+
+const pal = parseGround(JSON.parse(readFileSync("art/ground.json", "utf8")));
+const tiles = buildTileset(pal);
+let fail = 0;
+const check = (name: string, ok: boolean, info = "") => {
+  console.log(`${ok ? "✅" : "❌"} ${name}${info ? ` — ${info}` : ""}`);
+  if (!ok) fail++;
+};
+const px = (img: { w: number; data: Uint8Array }, x: number, y: number) => {
+  const i = (y * img.w + x) * 4;
+  return img.data.slice(i, i + 4).join(",");
+};
+
+// 1. รันซ้ำได้ภาพเดิม
+check("รันซ้ำได้ผลเหมือนเดิม", Buffer.compare(Buffer.from(sheet(tiles).data), Buffer.from(sheet(buildTileset(pal)).data)) === 0);
+
+// 2. ใช้แค่สีใน palette
+const allowed = new Set([...Object.values(pal).flat(), ...EXTRA_COLORS].map((c) => c.join(",")));
+const bad = new Set<string>();
+for (const t of tiles)
+  for (let i = 0; i < t.img.data.length; i += 4) if (t.img.data[i + 3]) {
+    const c = `${t.img.data[i]},${t.img.data[i + 1]},${t.img.data[i + 2]}`;
+    if (!allowed.has(c)) bad.add(c);
+  }
+check("ใช้แค่สีใน art/ground.json", bad.size === 0, bad.size ? [...bad].slice(0, 3).join(" ") : "");
+
+// 3. ลายต่าง ๆ ของพื้นเดียวกัน ขอบ 3 px เหมือนกัน → สลับกันวางได้ไม่เห็นรอย
+let varOk = true;
+for (const m of ["grass", "dirt", "path", "sand"]) {
+  const v = tiles.filter((t) => t.name.startsWith(`${m}-`));
+  for (const t of v.slice(1))
+    for (let y = 0; y < T; y++)
+      for (let x = 0; x < T; x++) if ((x < 3 || x >= T - 3 || y < 3 || y >= T - 3) && px(t.img, x, y) !== px(v[0].img, x, y)) varOk = false;
+}
+check("ลายสลับ (variant) ขอบตรงกับลายหลัก", varOk);
+
+// 4. พื้นเดี่ยววางต่อกันไม่เห็นตะเข็บ: ความต่างข้ามขอบช่อง ไม่มากกว่าความต่างในช่องเกิน 1.6 เท่า
+for (const m of TERRAINS) {
+  const t = tiles.find((x) => x.wang?.every((w) => w === m))!.img;
+  const diff = (a: number, b: number, horiz: boolean) => {
+    let s = 0;
+    for (let k = 0; k < T; k++) {
+      const p = horiz ? px(t, a, k) : px(t, k, a), q = horiz ? px(t, b, k) : px(t, k, b);
+      if (p !== q) s++;
+    }
+    return s;
+  };
+  let inside = 0;
+  for (let a = 0; a < T - 1; a++) inside += diff(a, a + 1, true) + diff(a, a + 1, false);
+  inside /= 2 * (T - 1);
+  const seam = (diff(T - 1, 0, true) + diff(T - 1, 0, false)) / 2;
+  check(`${m}: ไม่มีตะเข็บ`, seam <= inside * 1.6 + 2, `ข้ามขอบ ${seam.toFixed(1)} · ในช่อง ${inside.toFixed(1)} px ต่างสี`);
+}
+
+// 5. ขอบต่อครบ 14 แบบต่อคู่ (+ พื้นเดี่ยว 2 แบบ = 16) และอยู่ใน wangset
+const ts = tsj(tiles, pal, "ground.png");
+const wang = ts.wangsets[0].wangtiles;
+for (const [a, b] of PAIRS) {
+  const n = tiles.filter((t) => t.wang && t.name.startsWith(`${a}/${b}-`)).length;
+  check(`${a}/${b}: ขอบต่อครบ`, n === CORNER_SETS.length, `${n}/${CORNER_SETS.length}`);
+}
+check("wangset มีทุกช่องที่มีมุม", wang.length === tiles.filter((t) => t.wang).length);
+
+// 6. เส้นขอบต่อเนื่องข้ามช่อง: ช่องซ้าย-ขวาที่มุมร่วมตรงกัน ฝั่งพื้นบน/ล่างของพิกเซลชิดขอบต้องตรงกันเกือบทุกแถว
+let worst = 0;
+for (const L of CORNER_SETS)
+  for (const R of CORNER_SETS) {
+    if (L[1] !== R[0] || L[2] !== R[3]) continue;
+    let miss = 0;
+    for (let y = 0; y < T; y++) if ((field(L, T - 1, y).g >= 0.5) !== (field(R, 0, y).g >= 0.5)) miss++;
+    worst = Math.max(worst, miss);
+  }
+check("เส้นขอบต่อเนื่องข้ามช่อง", worst <= 2, `แถวที่ไม่ตรงมากสุด ${worst}/${T}`);
+
+// 7. น้ำขยับครบ 4 เฟรมและแต่ละเฟรมไม่ซ้ำกัน
+const sea = tiles.find((t) => t.name === "sea")!;
+const frames = sea.anim!.map((id) => Buffer.from(tiles[id].img.data).toString("base64"));
+check("ทะเลขยับ 4 เฟรม ไม่ซ้ำกัน", sea.anim!.length === FRAMES && new Set(frames).size === FRAMES);
+
+// 8. ดินพรวนมุมโปร่ง (วางทับพื้นได้)
+const till = tiles.find((t) => t.name === "tilled")!.img;
+check("ดินพรวนมุมโปร่ง", till.data[3] === 0 && till.data[(T * 16 + 16) * 4 + 3] === 255);
+
+console.log(fail ? `\n${fail} ข้อไม่ผ่าน` : `\nผ่านทั้งหมด · ${tiles.length} ช่อง · พื้น ${TERRAINS.length} ชนิด (${(TERRAINS as readonly Terrain[]).join(", ")}) + ดินพรวน/เปียก`);
+process.exit(fail ? 1 : 0);
