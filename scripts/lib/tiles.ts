@@ -1,0 +1,344 @@
+/**
+ * สร้าง tile พื้นจาก palette (ไม่ใช้ AI) — ทุกลายเป็นฟังก์ชันที่วนซ้ำทุก 32 px จึงต่อกันไร้รอยเสมอ
+ * - พื้นเดี่ยว: หญ้า ดิน ทางเดิน ทราย (3 ลายต่อชนิด ขอบ 3 px เหมือนกันทุกลาย สลับกันได้)
+ * - ดินพรวน / ดินพรวนเปียก (ช่องเดี่ยว มีขอบ วางบนเลเยอร์ทับพื้น)
+ * - น้ำตื้น / ทะเลลึก (ขยับ 4 เฟรม)
+ * - ขอบต่อ (autotile แบบมุม 4 มุม = 16 แบบต่อคู่) ส่งออกเป็น wangset ของ Tiled → ระบายพื้นด้วยแปรง Terrain ได้เลย
+ */
+import type { Rgba, Rgb } from "./pixelize.js";
+
+export const T = 32;
+export const FRAMES = 4;
+export const FRAME_MS = 250;
+export const TERRAINS = ["grass", "dirt", "path", "sand", "shallow", "sea"] as const;
+export type Terrain = (typeof TERRAINS)[number];
+/** [บน, ล่าง] — คู่ที่มีขอบต่อ · คู่อื่นห้ามติดกันในแมพ (ให้มีพื้นอื่นคั่น) */
+export const PAIRS: [Terrain, Terrain][] = [
+  ["grass", "dirt"],
+  ["grass", "path"],
+  ["grass", "sand"],
+  ["sand", "shallow"],
+  ["shallow", "sea"],
+];
+const WATER: ReadonlySet<string> = new Set(["shallow", "sea"]);
+export const VARIANTS = 3;
+/** ดอกไม้เล็กในหญ้าลายที่ 2 (สีนอก palette ที่ยอมให้มี) */
+export const EXTRA_COLORS: Rgb[] = [
+  [244, 240, 222],
+  [240, 200, 84],
+];
+
+export type Ramp = Rgb[];
+export type GroundPalette = Record<string, Ramp>;
+
+export function parseGround(json: { materials: Record<string, string[]> }): GroundPalette {
+  const out: GroundPalette = {};
+  for (const [k, list] of Object.entries(json.materials)) {
+    out[k] = list.map((h) => {
+      const m = /^#?([0-9a-f]{6})$/i.exec(h.trim());
+      if (!m) throw new Error(`สีไม่ถูกต้อง ${k}: ${h}`);
+      const n = parseInt(m[1], 16);
+      return [(n >> 16) & 255, (n >> 8) & 255, n & 255] as Rgb;
+    });
+    if (out[k].length !== 5) throw new Error(`${k} ต้องมี 5 สี (มืด → สว่าง)`);
+  }
+  for (const k of [...TERRAINS, "tilled", "wet"]) if (!out[k]) throw new Error(`ground.json ขาดวัสดุ ${k}`);
+  return out;
+}
+
+// ---------- noise ที่วนซ้ำทุก 32 px ----------
+const wrap = (v: number, p: number) => ((v % p) + p) % p;
+function hash(x: number, y: number, s: number) {
+  let h = (Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(s, 1442695041)) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  h ^= h >>> 16;
+  return (h >>> 0) / 4294967296;
+}
+const ph = (x: number, y: number, s: number) => hash(wrap(x, T), wrap(y, T), s);
+function vnoise(x: number, y: number, cells: number, s: number) {
+  const cs = T / cells;
+  const gx = x / cs, gy = y / cs;
+  const x0 = Math.floor(gx), y0 = Math.floor(gy);
+  const fx = gx - x0, fy = gy - y0;
+  const sx = fx * fx * (3 - 2 * fx), sy = fy * fy * (3 - 2 * fy);
+  const h = (i: number, j: number) => hash(wrap(i, cells), wrap(j, cells), s);
+  const a = h(x0, y0), b = h(x0 + 1, y0), c = h(x0, y0 + 1), d = h(x0 + 1, y0 + 1);
+  return a + (b - a) * sx + (c - a) * sy + (a - b - c + d) * sx * sy;
+}
+const fbm = (x: number, y: number, s: number) =>
+  vnoise(x, y, 4, s) * 0.55 + vnoise(x, y, 8, s + 1) * 0.3 + vnoise(x, y, 16, s + 2) * 0.15;
+const BAYER = [
+  [0, 8, 2, 10],
+  [12, 4, 14, 6],
+  [3, 11, 1, 9],
+  [15, 7, 13, 5],
+];
+const bayer = (x: number, y: number) => (BAYER[wrap(y, 4)][wrap(x, 4)] + 0.5) / 16 - 0.5;
+const step3 = (t: number, a: number, b: number) => (t < a ? 1 : t < b ? 2 : 3);
+
+/** ผลของ 1 พิกเซล: เลขเฉด (0 มืด … 4 สว่าง) ใน ramp ของวัสดุ หรือสีตรง */
+type Px = number | Rgb;
+/** ลายในช่วงนี้จากขอบเหมือนกันทุก variant */
+const SAFE = 3;
+const inner = (x: number, y: number) => {
+  const lx = wrap(x, T), ly = wrap(y, T);
+  return lx >= SAFE && lx < T - SAFE && ly >= SAFE && ly < T - SAFE;
+};
+
+function grass(x: number, y: number, v: number): Px {
+  if (v === 1 && inner(x, y) && inner(x, y - 1)) {
+    const fl = (yy: number) => ph(x, yy, 301) < 0.01;
+    if (fl(y)) return EXTRA_COLORS[ph(x, y, 302) < 0.5 ? 0 : 1];
+    if (fl(y - 1)) return 1;
+  }
+  if (v === 2 && inner(x, y) && inner(x, y + 2)) {
+    // กอหญ้ารก
+    const tuft = (xx: number, yy: number) => ph(xx, yy, 311) < 0.012;
+    if (tuft(x, y) || tuft(x - 1, y + 1) || tuft(x + 1, y + 1)) return 4;
+    if (tuft(x, y - 1) || tuft(x - 1, y) || tuft(x + 1, y)) return 3;
+    if (tuft(x, y - 2) || tuft(x - 1, y - 1) || tuft(x + 1, y - 1)) return 0;
+  }
+  const blade = (yy: number) => ph(x, yy, 21) < 0.07;
+  if (blade(y)) return 4;
+  if (blade(y - 1)) return 1;
+  return step3(fbm(x, y, 11) + bayer(x, y) * 0.12, 0.33, 0.68);
+}
+
+function dirt(x: number, y: number, v: number): Px {
+  const p = v > 0 && inner(x, y) && inner(x, y - 1) ? 0.02 + 0.015 * v : 0.012;
+  const peb = (yy: number) => ph(x, yy, 41 + (inner(x, yy) ? v : 0) * 7) < p;
+  if (peb(y)) return 4;
+  if (peb(y - 1)) return 0;
+  return step3(fbm(x, y, 43) + bayer(x, y) * 0.14, 0.34, 0.66);
+}
+
+const PATH_POINTS = 7;
+function pathCell(x: number, y: number) {
+  let d1 = 1e9, d2 = 1e9;
+  for (let i = 0; i < PATH_POINTS; i++) {
+    const px = hash(i, 0, 51) * T, py = hash(i, 1, 51) * T;
+    let dx = Math.abs(wrap(x, T) + 0.5 - px), dy = Math.abs(wrap(y, T) + 0.5 - py);
+    dx = Math.min(dx, T - dx);
+    dy = Math.min(dy, T - dy);
+    const d = Math.hypot(dx, dy);
+    if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d;
+  }
+  return d2 - d1 < 1.3;
+}
+function path(x: number, y: number, v: number): Px {
+  if (pathCell(x, y)) return 0;
+  if (pathCell(x, y - 1)) return 4;
+  if (pathCell(x, y + 1)) return 1;
+  if (v > 0 && inner(x, y) && ph(x, y, 55 + v) < 0.03) return 1;
+  return step3(fbm(x, y, 53) + bayer(x, y) * 0.2, 0.45, 0.6);
+}
+
+function sand(x: number, y: number, v: number): Px {
+  const r = ph(x, y, inner(x, y) ? 61 + v : 61);
+  if (r < 0.025) return 1;
+  if (r > 0.985) return 4;
+  return step3(fbm(x, y, 63) + bayer(x, y) * 0.16, 0.4, 0.62);
+}
+
+/** น้ำ: ชั้นลายสองชั้นไหลสวนกัน 8 px/เฟรม → 4 เฟรมวนครบ 32 px พอดี */
+function water(x: number, y: number, f: number, seed: number, deep: boolean): Px {
+  const a = fbm(x - f * 8, y, seed), b = fbm(x + f * 8, y + 11, seed + 9);
+  const t = (a + b) / 2;
+  if (Math.abs(a - b) < 0.012 && t > 0.5) return deep ? 4 : 3;
+  const s = step3(t + bayer(x, y) * 0.08, 0.41, 0.6);
+  return deep ? s - 1 + (t > 0.56 ? 1 : 0) : s;
+}
+
+export function texture(m: Terrain, x: number, y: number, v: number, f: number): Px {
+  switch (m) {
+    case "grass": return grass(x, y, v);
+    case "dirt": return dirt(x, y, v);
+    case "path": return path(x, y, v);
+    case "sand": return sand(x, y, v);
+    case "shallow": return water(x, y, f, 71, false);
+    case "sea": return water(x, y, f, 81, true);
+  }
+}
+
+// ---------- ประกอบภาพ ----------
+export function blank(w: number, h: number): Rgba {
+  return { w, h, data: new Uint8Array(w * h * 4) };
+}
+function put(img: Rgba, x: number, y: number, c: Rgb, a = 255) {
+  const i = (y * img.w + x) * 4;
+  img.data[i] = c[0]; img.data[i + 1] = c[1]; img.data[i + 2] = c[2]; img.data[i + 3] = a;
+}
+const color = (pal: GroundPalette, m: string, p: Px): Rgb => (typeof p === "number" ? pal[m][p] : p);
+
+export function pureTile(pal: GroundPalette, m: Terrain, v: number, f: number): Rgba {
+  const img = blank(T, T);
+  for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) put(img, x, y, color(pal, m, texture(m, x, y, v, f)));
+  return img;
+}
+
+/** ดินพรวน: ร่องแนวนอนทุก 8 px แสงจากด้านบน · ขอบ 1 px มุมโปร่ง (วางบนเลเยอร์ทับพื้น) */
+export function soilTile(pal: GroundPalette, wet: boolean): Rgba {
+  const ramp = pal[wet ? "wet" : "tilled"];
+  const img = blank(T, T);
+  for (let y = 0; y < T; y++)
+    for (let x = 0; x < T; x++) {
+      const edgeX = x === 0 || x === T - 1, edgeY = y === 0 || y === T - 1;
+      if (edgeX && edgeY) continue;
+      let s: number;
+      if (edgeX || y === T - 1) s = 0;
+      else if (y === 0) s = 1;
+      else {
+        const r = (y + 4) % 8;
+        s = r === 0 ? 0 : r === 1 ? 1 : r <= 3 ? 3 : r <= 5 ? 2 : 1;
+        const n = ph(x, y, wet ? 91 : 93);
+        if (r >= 2 && r <= 5 && n < 0.08) s = 4;
+        else if (n > 0.93) s = Math.max(0, s - 1);
+        if (r === 2 && x % 2 === 0) s = 4;
+      }
+      put(img, x, y, ramp[s]);
+    }
+  return img;
+}
+
+type Corners = [number, number, number, number]; // tl tr br bl, 1 = พื้นบน
+const RIM: Record<string, { rimA?: [number, number]; foam?: number; lip?: number; dither?: number; tide?: number }> = {
+  "grass/dirt": { rimA: [0.045, 0], lip: 0.07 },
+  "grass/path": { rimA: [0.045, 0], lip: 0.07 },
+  "grass/sand": { rimA: [0.045, 0], lip: 0.06 },
+  "sand/shallow": { rimA: [0.09, 1], foam: 0.06, tide: 0.035 },
+  "shallow/sea": { dither: 0.14 },
+};
+
+/** ค่าเส้นขอบ (ต่อเนื่องข้ามช่อง เพราะมุมที่ใช้ร่วมกันมีค่าเดียวกัน และ noise วนทุก 32 px) */
+export function field(c: Corners, x: number, y: number, frame = 0, tide = 0) {
+  const u = (x + 0.5) / T, v = (y + 0.5) / T;
+  const top = c[0] + (c[1] - c[0]) * u, bot = c[3] + (c[2] - c[3]) * u;
+  const g = top + (bot - top) * v + (fbm(x, y, 99) - 0.5) * 0.5 + tide * Math.sin((2 * Math.PI * frame) / FRAMES);
+  const dfdy = bot - top;
+  return { g, dfdy };
+}
+
+export function edgeTile(pal: GroundPalette, a: Terrain, b: Terrain, c: Corners, f: number): Rgba {
+  const r = RIM[`${a}/${b}`];
+  const img = blank(T, T);
+  for (let y = 0; y < T; y++)
+    for (let x = 0; x < T; x++) {
+      const { g, dfdy } = field(c, x, y, f, r.tide ?? 0);
+      const d = r.dither ? bayer(x, y) * r.dither : 0;
+      let col: Rgb;
+      if (g + d >= 0.5) {
+        col = r.rimA && g < 0.5 + r.rimA[0] ? pal[a][r.rimA[1]] : color(pal, a, texture(a, x, y, 0, f));
+      } else if (r.foam && g > 0.5 - r.foam) col = pal.shallow[4];
+      else if (r.lip && dfdy < 0 && g > 0.5 - r.lip) col = pal[b][0];
+      else col = color(pal, b, texture(b, x, y, 0, f));
+      put(img, x, y, col);
+    }
+  return img;
+}
+
+// ---------- tileset ----------
+export type TileInfo = { name: string; img: Rgba; wang?: [Terrain, Terrain, Terrain, Terrain]; anim?: number[]; probability?: number };
+
+/** 16 แบบมุม ตัด 0000 / 1111 (= พื้นเดี่ยว) เหลือ 14 */
+export const CORNER_SETS: Corners[] = Array.from({ length: 16 }, (_, i) => [(i >> 3) & 1, (i >> 2) & 1, (i >> 1) & 1, i & 1] as Corners).filter(
+  (c) => c.some((v) => v) && c.some((v) => !v),
+);
+
+export function buildTileset(pal: GroundPalette): TileInfo[] {
+  const tiles: TileInfo[] = [];
+  const add = (t: TileInfo) => tiles.push(t) - 1;
+  const animated = (base: Omit<TileInfo, "img" | "anim">, frame: (f: number) => Rgba) => {
+    const first = add({ ...base, img: frame(0) });
+    const ids = [first];
+    for (let f = 1; f < FRAMES; f++) ids.push(add({ name: `${base.name}@${f}`, img: frame(f) }));
+    tiles[first].anim = ids;
+  };
+  for (const m of ["grass", "dirt", "path", "sand"] as Terrain[])
+    for (let v = 0; v < VARIANTS; v++)
+      add({ name: `${m}-${v}`, img: pureTile(pal, m, v, 0), wang: [m, m, m, m], probability: v === 0 ? 1 : 0.25 });
+  add({ name: "tilled", img: soilTile(pal, false) });
+  add({ name: "tilled-wet", img: soilTile(pal, true) });
+  for (const m of ["shallow", "sea"] as Terrain[]) animated({ name: m, wang: [m, m, m, m] }, (f) => pureTile(pal, m, 0, f));
+  for (const [a, b] of PAIRS) {
+    const anim = WATER.has(a) || WATER.has(b);
+    for (const c of CORNER_SETS) {
+      const wang = c.map((v) => (v ? a : b)) as TileInfo["wang"];
+      const name = `${a}/${b}-${c.join("")}`;
+      if (anim) animated({ name, wang }, (f) => edgeTile(pal, a, b, c, f));
+      else add({ name, wang, img: edgeTile(pal, a, b, c, 0) });
+    }
+  }
+  return tiles;
+}
+
+export const COLUMNS = 16;
+export function sheet(tiles: TileInfo[]): Rgba {
+  const rows = Math.ceil(tiles.length / COLUMNS);
+  const out = blank(COLUMNS * T, rows * T);
+  tiles.forEach((t, i) => blit(out, t.img, (i % COLUMNS) * T, Math.floor(i / COLUMNS) * T));
+  return out;
+}
+
+export function blit(dst: Rgba, src: Rgba, dx: number, dy: number, sx = 0, sy = 0, w = src.w, h = src.h) {
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const tx = dx + x, ty = dy + y;
+      if (tx < 0 || ty < 0 || tx >= dst.w || ty >= dst.h) continue;
+      const si = ((sy + y) * src.w + sx + x) * 4;
+      if (src.data[si + 3] < 128) continue;
+      const di = (ty * dst.w + tx) * 4;
+      dst.data[di] = src.data[si]; dst.data[di + 1] = src.data[si + 1]; dst.data[di + 2] = src.data[si + 2]; dst.data[di + 3] = 255;
+    }
+}
+
+const hex = (c: Rgb) => "#" + c.map((v) => v.toString(16).padStart(2, "0")).join("");
+
+/** tileset ของ Tiled (.tsj) + wangset แบบมุม → ใช้แปรง Terrain ระบายพื้นได้ */
+export function tsj(tiles: TileInfo[], pal: GroundPalette, image: string) {
+  const rows = Math.ceil(tiles.length / COLUMNS);
+  const colorId = (t: Terrain) => TERRAINS.indexOf(t) + 1;
+  return {
+    type: "tileset",
+    version: "1.10",
+    name: "ground",
+    tilewidth: T,
+    tileheight: T,
+    tilecount: tiles.length,
+    columns: COLUMNS,
+    image,
+    imagewidth: COLUMNS * T,
+    imageheight: rows * T,
+    margin: 0,
+    spacing: 0,
+    tiles: tiles.map((t, id) => ({
+      id,
+      ...(t.probability !== undefined && t.probability !== 1 ? { probability: t.probability } : {}),
+      properties: [{ name: "name", type: "string", value: t.name }],
+      ...(t.anim ? { animation: t.anim.map((tileid) => ({ tileid, duration: FRAME_MS })) } : {}),
+    })),
+    wangsets: [
+      {
+        name: "ground",
+        type: "corner",
+        tile: -1,
+        colors: TERRAINS.map((m) => ({ name: m, color: hex(pal[m][2]), tile: tiles.findIndex((t) => t.wang?.every((w) => w === m)), probability: 1 })),
+        wangtiles: tiles.flatMap((t, tileid) =>
+          t.wang ? [{ tileid, wangid: [0, colorId(t.wang[1]), 0, colorId(t.wang[2]), 0, colorId(t.wang[3]), 0, colorId(t.wang[0])] }] : [],
+        ),
+      },
+    ],
+  };
+}
+
+/** เลือก tile จากพื้นที่มุมทั้ง 4 (ใช้ทำภาพตัวอย่าง และให้ client/เครื่องมือแมพใช้ต่อได้) */
+export function resolveCell(tiles: TileInfo[], c: [Terrain, Terrain, Terrain, Terrain], pick = 0): number {
+  const uniq = [...new Set(c)];
+  if (uniq.length === 1) {
+    const ids = tiles.flatMap((t, i) => (t.wang && t.wang.every((w) => w === uniq[0]) ? [i] : []));
+    const r = pick % 20;
+    return ids[r < 15 || ids.length === 1 ? 0 : 1 + (r % (ids.length - 1))];
+  }
+  const id = tiles.findIndex((t) => t.wang && t.wang.every((w, k) => w === c[k]));
+  if (id < 0) throw new Error(`ไม่มีขอบต่อสำหรับ ${uniq.join(" + ")} (มุม ${c.join(",")}) — คู่ที่มี: ${PAIRS.map((p) => p.join("/")).join(", ")}`);
+  return id;
+}
