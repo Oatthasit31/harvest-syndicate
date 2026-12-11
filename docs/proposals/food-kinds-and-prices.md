@@ -1,6 +1,6 @@
 # อาหาร: มีกี่ชนิด และราคากี่บาท (ข้อเสนอ 2026-12-11)
 
-> **ไม่ใช่มติ** — ห้ามใส่ตัวเลขลง `balance-config.ts` หรือเอกสารหลักจนกว่าเจ้าของงานจะเคาะ
+> ✅ **เคาะแล้ว 2026-12-11 — เจ้าของงานเลือกชุด ⭐ ทั้งหมด** (กันหิว 10 · แผงเมย์ 60 · 8 เมนูหมุนฤดู · ทำเอง ×1.0) ลง `docs/core/14` แล้ว · ตัวเลขลง `balance-config.ts` ตอนทำ `B5`
 > ราคาทุกตัวคิดเทียบกับราคาผักของเราที่เคาะแล้ว (`src/shared/balance-config.ts` → `crops.slots`): ผักโตเร็ว เมล็ด **10** ขาย **30** · โตกลาง 50 → 150 · เก็บซ้ำ 150 → 120 ×3 · โตนาน 200 → 600 · เงินเริ่มต้น **50**
 > **ค่าความอิ่ม (Hunger) ยังไม่เคาะ** (doc 16 ข้อ 4: เคาะตอนเริ่มทำ `B5` ใน MVP) → ไฟล์นี้บอกเป็น "ระดับความอิ่ม" แทนตัวเลข
 
@@ -45,6 +45,7 @@ Demo ไม่มีหลอดหิว (doc 16 ข้อ 4) → **Demo ไม
 | :--- | :--- | :---: | :--- |
 | Stardew Valley | ไข่ดาว (Fried Egg) ขาย 35g, ร้าน Saloon ขาย 70g, ฟื้นพลัง 50 | ✅ | [Fried Egg](https://stardewvalleywiki.com/Fried_Egg) · [The Stardrop Saloon](https://stardewvalleywiki.com/The_Stardrop_Saloon) |
 | Stardew Valley | ผักต้นฤดู (Parsnip) เมล็ด 20g ขาย 35g | ✅ | [Parsnip Seeds](https://stardewvalleywiki.com/Parsnip_Seeds) |
+| Fields of Mistria | ร้านอาหาร (Sleeping Dragon Inn) ขาย 150–800, เมนูหลังอัปเกรดร้าน 1,500–1,600 | ⚠️ ผลค้นหา (Destructoid เปิดไม่ได้ 403) | [Destructoid](https://www.destructoid.com/everything-sold-at-the-sleeping-dragon-inn-in-fields-of-mistria/) |
 | Coral Island | ขนมปังในร้านขาย 50 เหรียญ ฟื้น 25 จาก 450 | ⚠️ เว็บไกด์ ไม่ใช่วิกิ | [Destructoid](https://www.destructoid.com/how-to-restore-stamina-in-coral-island/) · [Stamina](https://coralisland.wiki/wiki/Stamina) |
 | Story of Seasons: Pioneers of Olive Town | มีคาเฟ่/ร้านอาหารขายอาหารฟื้นพลัง มีวันปิดร้าน | ⚠️ ไม่ได้ตัวเลขราคา | [Gull's Rest](https://wiki.ranchstory.farm/index.php/Gull%27s_Rest_(Story_of_Seasons:_Pioneers_of_Olive_Town)) |
 
