@@ -246,6 +246,132 @@
           "what": "a village family house, footprint 6 tiles wide and 3 deep, painted walls, flower box under the windows, one front door"
         }
       ]
+    },
+    {
+      "slug": "buildings-town-mvp",
+      "th": "อาคารเมือง MVP (ภายนอก)",
+      "issue": 172,
+      "dir": "buildings",
+      "sheets": [
+        {
+          "slug": "npc-home-single",
+          "th": "บ้าน NPC เดี่ยว",
+          "cell": "160x160",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a small cozy village cottage for one person, footprint 5 tiles wide and 3 deep, one front door, one window"
+        },
+        {
+          "slug": "blacksmith",
+          "th": "ช่างเหล็ก",
+          "cell": "256x160",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a village blacksmith workshop, building footprint 6 tiles wide and 3 deep with an outdoor stone forge and anvil attached on its right side (2x2 tiles), chimney, no text sign"
+        },
+        {
+          "slug": "carpenter",
+          "th": "ช่างไม้",
+          "cell": "256x160",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a village carpenter workshop, footprint 8 tiles wide and 3 deep, wide wooden building with a neat stack of logs beside the door, saw emblem on the sign (no text)"
+        },
+        {
+          "slug": "livestock-shop",
+          "th": "ร้านปศุสัตว์",
+          "cell": "256x192",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a village livestock and farm-water supply shop, footprint 8 tiles wide and 4 deep, barn-style roof, a tiny fenced pen with a feed trough in front, sign with a cow emblem (no text)"
+        },
+        {
+          "slug": "pet-fashion-shop",
+          "th": "ร้านสัตว์เลี้ยง",
+          "cell": "192x160",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a cute village pet and fashion boutique, footprint 6 tiles wide and 3 deep, large display window with a small dress and a pet bed, awning, sign with a paw emblem (no text)"
+        },
+        {
+          "slug": "food-stall",
+          "th": "แผงข้าวแกง",
+          "cell": "96x96",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a small open-air Thai curry-and-rice food stall in a village square, 3 tiles wide and 2 deep, cloth canopy, pots on the counter, no walls, no text"
+        },
+        {
+          "slug": "town-hall",
+          "th": "ศาลากลาง",
+          "cell": "320x224",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a village town hall, footprint 10 tiles wide and 4 deep, front steps and two pillars at the entrance, a small clock or bell on the roof, notice board by the door, no text"
+        },
+        {
+          "slug": "police-station",
+          "th": "สถานีตำรวจ",
+          "cell": "256x192",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a small village police station, footprint 8 tiles wide and 4 deep, sturdy brick walls, a blue lamp above the door, badge emblem on the sign (no text)"
+        }
+      ]
+    },
+    {
+      "slug": "buildings-farm-mvp",
+      "th": "อาคารฟาร์ม MVP — โรงสัตว์ (ภายนอก ระดับ 1)",
+      "issue": 173,
+      "dir": "buildings",
+      "sheets": [
+        {
+          "slug": "coop",
+          "th": "เล้าไก่",
+          "cell": "192x160",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a small wooden chicken coop, footprint 6 tiles wide and 3 deep, little ramp to a chicken door, nesting window, level 1 (simple)"
+        },
+        {
+          "slug": "barn",
+          "th": "โรงวัว",
+          "cell": "224x192",
+          "variants": [
+            "normal look for spring, summer and autumn",
+            "winter: the exact same building with a thick layer of white snow on the roof and a little snow on ledges and the ground edge",
+            "night lights: the exact same daytime building and colors, only the windows glow warm yellow from inside (no dark sky, no tint)"
+          ],
+          "what": "a red wooden barn for cows, footprint 7 tiles wide and 4 deep, big sliding double door, hay loft window, level 1 (simple)"
+        }
+      ]
     }
   ]
 }
