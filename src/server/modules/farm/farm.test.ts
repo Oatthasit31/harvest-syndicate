@@ -233,7 +233,9 @@ describe("กติกายังไม่ merge", () => {
     expect(await db.select().from(farmPlots).where(eq(farmPlots.ownerId, me))).toHaveLength(1);
   });
 
-  it("farmRulesWith({ spend }) → Stamina ใช้ของจริง · ตัวอื่นยังพังพร้อมบอก issue", () => {
+  it("farmRulesWith({ spend }) → Stamina ใช้ของจริง · ตัวอื่นยังพังพร้อมบอก issue", async () => {
+    const { farmRules } = await import("./index.js"); // ตัวที่ getFarm() ใช้จริง
+    expect(farmRules.spend).toBe(spend);
     const r = farmRulesWith({ spend });
     expect(r.spend).toBe(spend);
     expect(() => r.plotState({} as never, 0)).toThrow("รอ #51");

@@ -9,12 +9,14 @@ import { createFarm, type Farm, type FarmAction } from "./service.js";
 
 let farm: Farm | null = null;
 
+/** กติกาที่ใช้จริงใน server: #75 Stamina ต่อแล้ว · ที่เหลือยังรอ — ต่อเพิ่มเมื่อ #51/#52/#77/#79 merge */
+export const farmRules = farmRulesWith({ spend });
+
 /**
  * สร้างตอนใช้ครั้งแรก (หลังบูต: ต้องมีแมปและสถานะโลกแล้ว)
- * กติกาที่ต่อของจริงแล้ว: #75 Stamina · ที่เหลือยังรอ (`farmRulesWith`) — ต่อเพิ่มเมื่อ #51/#52/#77/#79 merge
  */
 export function getFarm(): Farm {
-  return (farm ??= createFarm({ maps: getMovement().maps, rules: farmRulesWith({ spend }), world: runtime().world }));
+  return (farm ??= createFarm({ maps: getMovement().maps, rules: farmRules, world: runtime().world }));
 }
 
 const handler = (action: FarmAction) => async (ctx: MessageContext, d: { tileX: number; tileY: number; itemId?: string }) => {
